@@ -10,9 +10,17 @@ Skill plugins that teach Copilot Cowork how architecture, engineering and constr
 > [!IMPORTANT]
 > **Independent community project, pilot quality.** It isn't affiliated with, endorsed by or supported by Microsoft. Every output is a draft for review by the responsible professional. The plugins never approve, certify, seal or sign anything. See [Status](docs/status.md) and [Limitations](docs/limitations.md).
 
-![AEC plugins for Cowork: AEC expertise, repeatable work, measurable value. Project Delivery turns every meeting into owned actions and recorded decisions. Construction Ops explains cost and schedule variance with sources. Design Production spends coordination time on design, not issue admin. Building Systems catches MEP document conflicts before they reach site. Civil Engineering turns site inputs and published rules into a cited screening matrix.](assets/brand/aec-cowork-value.jpg)
+![A concrete bridge pier, steel reinforcement and tower cranes on a construction site at sunset](site/assets/images/share.jpg)
 
 *The construction photo is an illustrative AI-generated image. To see Cowork at work, go to [Getting started](docs/getting-started.md) or the [worked examples](examples/README.md).*
+
+## What your team gets
+
+- **Project Delivery:** turn every meeting into owned actions and recorded decisions.
+- **Construction Ops:** explain cost and schedule variance with sources.
+- **Design Production:** spend coordination time on design, not issue admin.
+- **Building Systems:** catch MEP document conflicts before they reach site.
+- **Civil Engineering:** turn site inputs and published rules into a cited screening matrix.
 
 ## What's included
 
