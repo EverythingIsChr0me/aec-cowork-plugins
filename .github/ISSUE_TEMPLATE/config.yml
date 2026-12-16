@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/EverythingIsChr0me/aec-cowork-plugins/security/advisories/new
+    about: Report vulnerabilities privately. Don't open a public issue.
+  - name: Microsoft 365, Copilot or Cowork product support
+    url: https://learn.microsoft.com/microsoft-365/admin/get-help-support
+    about: Problems with Microsoft's products themselves aren't handled here.

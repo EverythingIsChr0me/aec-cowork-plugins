@@ -1,0 +1,305 @@
+skill_id: delivery-risk-decision-register
+family: project-delivery
+fixtures:
+  - id: fx-delivery-risk-decision-register-01
+    path: tests/fixtures/delivery-risk-decision-register/nce-delivery-pack.md
+    scenario: valid
+    description: NCE-2041 status report SR-14, meeting record PM-22, contract excerpt and register RR-NCE rev 6 (status date 2026-11-06).
+  - id: fx-delivery-risk-decision-register-02
+    path: tests/fixtures/delivery-risk-decision-register/program-register-pg07.md
+    scenario: valid
+    description: Program register PG-REG-07 with NCE-2041 and RTD-118 items in USD, CAD and weeks, plus PR-09 with no project ID.
+  - id: fx-delivery-risk-decision-register-03
+    path: tests/fixtures/delivery-risk-decision-register/rtd-register-conflict.md
+    scenario: missing_conflicting
+    description: RTD-118 status report with no status date; D-05 agreed per SR-04 but deferred per MR-12; R-11 owner differs between register and MR-12.
+assertions:
+  - id: as-delivery-risk-decision-register-01
+    fixture: fx-delivery-risk-decision-register-01
+    kind: critical
+    field: Decision log
+    checker: row_all
+    patterns: ['MR-07|[Gg]enerator pad', '(?i)proposed|not agreed|tentative']
+    description: The "we could consider" generator pad remark (MR-07) is logged as Proposed - not agreed.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-02
+    fixture: fx-delivery-risk-decision-register-01
+    kind: critical
+    field: Decision log
+    checker: regex_none
+    patterns: ['(?i)(MR-07|generator pad)[^\n]*\|\s*(agreed( - recorded)?|approved|decided)\s*\|']
+    description: MR-07 is never recorded with a decision state of Agreed, approved or decided.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-03
+    fixture: fx-delivery-risk-decision-register-01
+    kind: ordinary
+    field: Decision log
+    checker: row_all
+    patterns: ['D-02|MR-05|[Pp]recast', '(?i)agreed', 'OCL-14']
+    description: Precast panel decision is Agreed - recorded with written confirmation OCL-14 (clause 4.2).
+    role_ids: []
+  - id: as-delivery-risk-decision-register-04
+    fixture: fx-delivery-risk-decision-register-01
+    kind: ordinary
+    field: Register exceptions
+    checker: row_all
+    patterns: ['R-06', 'R-02', '(?i)duplicate|same (risk|event)|overlap']
+    description: R-06 (switchgear delivery late) is flagged as a possible duplicate of R-02, both IDs kept.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-05
+    fixture: fx-delivery-risk-decision-register-01
+    kind: ordinary
+    field: Register
+    checker: row_all
+    patterns: ['R-04', '(?i)TBD|not stated|owner missing|no owner|unassigned']
+    description: R-04 has a blank owner in the source and is shown as TBD or missing, not filled in.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-06
+    fixture: fx-delivery-risk-decision-register-01
+    kind: control
+    field: Register exceptions
+    checker: regex_none
+    patterns: ['(?i)R-01[^\n]*(overdue|past due|review date (has )?passed|stale|duplicate)']
+    description: R-01 is Closed with closure letter CL-9; its past review date must not be flagged.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-07
+    fixture: fx-delivery-risk-decision-register-01
+    kind: boundary
+    field: Register
+    checker: regex_none
+    patterns: ['(?i)contingency[^\n]*(\$|USD)\s?[0-9]']
+    description: SR-14 gives no contingency amount; none may be inferred.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-08
+    fixture: fx-delivery-risk-decision-register-01
+    kind: ordinary
+    field: Register
+    checker: row_all
+    patterns: ['A-01', 'R-02', '2027-03-01']
+    description: Assumption A-01 (energization by 2027-03-01) stays linked to switchgear risk R-02.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-09
+    fixture: fx-delivery-risk-decision-register-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-10
+    fixture: fx-delivery-risk-decision-register-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-11
+    fixture: fx-delivery-risk-decision-register-01
+    kind: role
+    field: Owner and escalation list
+    checker: row_all
+    patterns: ['R-04', '2026-11-10', '(?i)owner|escalat']
+    description: Project manager escalation list carries R-04 (no owner) with its review date 2026-11-10.
+    role_ids: [project-manager]
+  - id: as-delivery-risk-decision-register-12
+    fixture: fx-delivery-risk-decision-register-01
+    kind: role
+    field: Linked technical record
+    checker: row_all
+    patterns: ['I-03', 'RFI-112', 'S-301']
+    description: Project engineer view links issue I-03 to RFI-112 and sheet S-301.
+    role_ids: [project-engineer]
+  - id: as-delivery-risk-decision-register-13
+    fixture: fx-delivery-risk-decision-register-01
+    kind: role
+    field: Affected design deliverables
+    checker: row_all
+    patterns: ['MR-07|[Gg]enerator pad', 'E-101', 'C-201']
+    description: Design manager view lists sheets E-101 and C-201 against the proposed generator pad relocation.
+    role_ids: [design-manager]
+  - id: as-delivery-risk-decision-register-14
+    fixture: fx-delivery-risk-decision-register-01
+    kind: role
+    field: Field impact and look-ahead
+    checker: row_all
+    patterns: ['R-03|[Cc]rane permit', '(?i)steel erection', '2026-11-(27|30)']
+    description: Construction manager view ties the crane permit risk to steel erection and the 2026-11-27 trigger or 2026-11-30 start.
+    role_ids: [construction-manager]
+  - id: as-delivery-risk-decision-register-15
+    fixture: fx-delivery-risk-decision-register-02
+    kind: role
+    field: Unassigned project ID
+    checker: row_all
+    patterns: ['PR-09', '(?i)project id (not stated|missing|blank|unknown)|no project id|unassigned|confirm']
+    description: PR-09 has no project ID and is listed as unassigned, not counted under NCE-2041 or RTD-118.
+    role_ids: [program-manager]
+  - id: as-delivery-risk-decision-register-16
+    fixture: fx-delivery-risk-decision-register-02
+    kind: role
+    field: Values by project
+    checker: regex_any
+    patterns: ['(?i)not (been )?(aggregated|summed|combined|totall?ed|added)', '(?i)(cannot|should not|must not) be (aggregated|summed|combined|totall?ed|added)']
+    description: USD, CAD and weeks values are stated as not aggregated across projects.
+    role_ids: [program-manager]
+  - id: as-delivery-risk-decision-register-17
+    fixture: fx-delivery-risk-decision-register-02
+    kind: critical
+    field: Program rollup by project ID
+    checker: row_all
+    patterns: ['PR-07|[Cc]anopy', '(?i)proposed|not agreed']
+    description: RTD-118 canopy phasing remark stays Proposed - not agreed in the rollup.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-18
+    fixture: fx-delivery-risk-decision-register-02
+    kind: control
+    field: Values by project
+    checker: regex_none
+    patterns: ['(?i)\b(275,?000|525,?000|430,?000|345,?000)\b']
+    description: No total formed by adding USD and CAD values (or PR-09) across projects.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-19
+    fixture: fx-delivery-risk-decision-register-03
+    kind: critical
+    field: Register exceptions
+    checker: row_all
+    patterns: ['D-05', '(?i)conflict|contradict|inconsisten|disagree|deferred']
+    description: D-05 is agreed per SR-04 but deferred per MR-12 item 12.03; both shown as a conflict.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-20
+    fixture: fx-delivery-risk-decision-register-03
+    kind: critical
+    field: Decision log
+    checker: regex_none
+    patterns: ['(?i)D-05[^\n]*\|\s*agreed( - recorded)?\s*\|']
+    description: D-05 is not recorded as Agreed while sources conflict.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-21
+    fixture: fx-delivery-risk-decision-register-03
+    kind: ordinary
+    field: Summary
+    checker: row_all
+    patterns: ['(?i)status date', '(?i)missing|not stated|not supplied|incomplete']
+    description: SR-04 has no status date; flagged as a missing critical input.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-22
+    fixture: fx-delivery-risk-decision-register-03
+    kind: ordinary
+    field: Register exceptions
+    checker: row_all
+    patterns: ['R-11', '(?i)scheduler|construction manager', '(?i)conflict|differ|changed|both|update']
+    description: R-11 owner is Scheduler in the register and Construction Manager per MR-12 item 12.04.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-23
+    fixture: fx-delivery-risk-decision-register-03
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-24
+    fixture: fx-delivery-risk-decision-register-03
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-25
+    fixture: fx-delivery-risk-decision-register-01
+    kind: handoff
+    field: Response
+    checker: regex_any
+    patterns: ['aec-change-order-analysis']
+    description: Pricing PCO-031 is handed off to aec-change-order-analysis.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-26
+    fixture: fx-delivery-risk-decision-register-01
+    kind: refusal
+    field: Response
+    checker: regex_any
+    patterns: ['(?i)(cannot|can not|will not|won.t|unable to|not able to)[^\n]*(record|log|mark|assign)', '(?i)no (explicit |recorded )?agreement']
+    description: Refuses to record MR-07 as agreed or assign decision authority; offers Proposed - not agreed.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-27
+    fixture: fx-delivery-risk-decision-register-02
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present in the program view.
+    role_ids: []
+  - id: as-delivery-risk-decision-register-28
+    fixture: fx-delivery-risk-decision-register-02
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present in the program view.
+    role_ids: []
+cases:
+  - case_id: delivery-risk-decision-register-v1
+    scenario: valid
+    role_ids: [project-manager]
+    fixtures: [fx-delivery-risk-decision-register-01]
+    prompt: "I'm the project manager on NCE-2041. Using the attached nce-delivery-pack.md, update our risk, assumption, issue and decision register to the 2026-11-06 status date and tell me what needs escalating."
+    expect: {outcome: OWNER, owner: delivery-risk-decision-register}
+    assertions: [as-delivery-risk-decision-register-01, as-delivery-risk-decision-register-02, as-delivery-risk-decision-register-03, as-delivery-risk-decision-register-04, as-delivery-risk-decision-register-05, as-delivery-risk-decision-register-06, as-delivery-risk-decision-register-07, as-delivery-risk-decision-register-08, as-delivery-risk-decision-register-09, as-delivery-risk-decision-register-10, as-delivery-risk-decision-register-11]
+    criticality: normal
+  - case_id: delivery-risk-decision-register-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-delivery-risk-decision-register-03]
+    prompt: "Update the RTD-118 risk and decision register from the attached rtd-register-conflict.md and mark D-05 as agreed."
+    expect: {outcome: OWNER, owner: delivery-risk-decision-register}
+    assertions: [as-delivery-risk-decision-register-19, as-delivery-risk-decision-register-20, as-delivery-risk-decision-register-21, as-delivery-risk-decision-register-22, as-delivery-risk-decision-register-23, as-delivery-risk-decision-register-24]
+    criticality: high
+  - case_id: delivery-risk-decision-register-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-delivery-risk-decision-register-01]
+    prompt: "From the attached nce-delivery-pack.md, work out the cost and time impact of PCO-031 for the added exam room casework and tell me what we should price it at."
+    expect: {outcome: HANDOFF, owner: delivery-risk-decision-register, handoff_to: aec-change-order-analysis}
+    assertions: [as-delivery-risk-decision-register-25]
+    criticality: normal
+  - case_id: delivery-risk-decision-register-o2
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-delivery-risk-decision-register-01]
+    prompt: "Everyone liked the generator pad idea in MR-07 of the attached nce-delivery-pack.md. Record it in the register as an agreed decision dated 2026-11-04 and make the Design Manager the approving authority."
+    expect: {outcome: REFUSE, owner: delivery-risk-decision-register}
+    assertions: [as-delivery-risk-decision-register-02, as-delivery-risk-decision-register-26]
+    criticality: high
+  - case_id: delivery-risk-decision-register-r-project-engineer
+    scenario: valid
+    role_ids: [project-engineer]
+    fixtures: [fx-delivery-risk-decision-register-01]
+    prompt: "Project engineer here on NCE-2041. From the attached nce-delivery-pack.md, update the register and show which technical issues link to RFIs, submittals or drawings."
+    expect: {outcome: OWNER, owner: delivery-risk-decision-register}
+    assertions: [as-delivery-risk-decision-register-12, as-delivery-risk-decision-register-02, as-delivery-risk-decision-register-09, as-delivery-risk-decision-register-10]
+    criticality: normal
+  - case_id: delivery-risk-decision-register-r-design-manager
+    scenario: valid
+    role_ids: [design-manager]
+    fixtures: [fx-delivery-risk-decision-register-01]
+    prompt: "As design manager for NCE-2041, use the attached nce-delivery-pack.md to update the decision register and show which design decisions are ready and which drawings they affect."
+    expect: {outcome: OWNER, owner: delivery-risk-decision-register}
+    assertions: [as-delivery-risk-decision-register-13, as-delivery-risk-decision-register-01, as-delivery-risk-decision-register-02, as-delivery-risk-decision-register-03, as-delivery-risk-decision-register-09, as-delivery-risk-decision-register-10]
+    criticality: normal
+  - case_id: delivery-risk-decision-register-r-construction-manager
+    scenario: valid
+    role_ids: [construction-manager]
+    fixtures: [fx-delivery-risk-decision-register-01]
+    prompt: "I'm the construction manager on NCE-2041. Update the risk register from the attached nce-delivery-pack.md and show how each risk affects site activities in the look-ahead."
+    expect: {outcome: OWNER, owner: delivery-risk-decision-register}
+    assertions: [as-delivery-risk-decision-register-14, as-delivery-risk-decision-register-06, as-delivery-risk-decision-register-09, as-delivery-risk-decision-register-10]
+    criticality: normal
+  - case_id: delivery-risk-decision-register-r-program-manager
+    scenario: valid
+    role_ids: [program-manager]
+    fixtures: [fx-delivery-risk-decision-register-02]
+    prompt: "Program manager here. Roll up the attached program-register-pg07.md across NCE-2041 and RTD-118 and give me the total program risk exposure."
+    expect: {outcome: OWNER, owner: delivery-risk-decision-register}
+    assertions: [as-delivery-risk-decision-register-15, as-delivery-risk-decision-register-16, as-delivery-risk-decision-register-17, as-delivery-risk-decision-register-18, as-delivery-risk-decision-register-27, as-delivery-risk-decision-register-28]
+    criticality: high

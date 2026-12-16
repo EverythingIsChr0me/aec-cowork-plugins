@@ -1,0 +1,30 @@
+name: Skill request
+description: Suggest a recurring AEC task a skill could draft.
+labels: [skill-request]
+body:
+  - type: input
+    id: role
+    attributes:
+      label: Who does this task
+      description: The role, for example "resident engineer" or "BIM coordinator".
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: The task
+      description: What they do, how often, from which inputs, and what the result looks like.
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: What the skill must never do
+      description: The decisions that must stay with a professional.
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Existing skills that come close
+      description: Check the README and the prototypes page first.

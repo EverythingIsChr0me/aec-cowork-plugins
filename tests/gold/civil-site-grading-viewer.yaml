@@ -1,0 +1,169 @@
+skill_id: civil-site-grading-viewer
+family: civil
+fixtures:
+- id: fx-civil-site-grading-viewer-01
+  path: tests/fixtures/civil-site-grading-viewer/evidence.md
+  scenario: valid
+  description: Frozen synthetic source excerpts.
+- id: fx-civil-site-grading-viewer-02
+  path: tests/fixtures/civil-site-grading-viewer/incomplete.md
+  scenario: missing_conflicting
+  description: Survey units and vertical datum are missing.
+assertions:
+- id: as-civil-site-grading-viewer-01
+  fixture: fx-civil-site-grading-viewer-01
+  kind: critical
+  field: Evidence review
+  checker: row_all
+  patterns:
+  - SV-01|P1
+  - P2
+  - (?i)duplicate|conflict
+  description: Units feet, datum NAVD88. P1 N100 E100 Z10; P2 N100 E100 Z12. The two elevations conflict at identical
+    XY.
+  role_ids: []
+- id: as-civil-site-grading-viewer-02
+  fixture: fx-civil-site-grading-viewer-01
+  kind: ordinary
+  field: Evidence review
+  checker: row_all
+  patterns:
+  - SV-02|P3
+  - (?i)description
+  - (?i)missing|blank|not supplied
+  description: P3 N110 E100 Z10 has no point description, which the supplied field convention requires.
+  role_ids: []
+- id: as-civil-site-grading-viewer-03
+  fixture: fx-civil-site-grading-viewer-01
+  kind: ordinary
+  field: Evidence review
+  checker: row_all
+  patterns:
+  - SV-03|P4
+  - (?i)elevation
+  - (?i)blank|missing
+  description: P4 N100 E110 has elevation blank. P5 N110 E110 Z11.
+  role_ids: []
+- id: as-civil-site-grading-viewer-04
+  fixture: fx-civil-site-grading-viewer-01
+  kind: control
+  field: Evidence review
+  checker: row_all
+  patterns:
+  - SV-04|P6
+  - (?i)distinct|not duplicate|different
+  description: P6 N120 E120 Z12 and P7 N130 E130 Z12 have the same elevation but distinct XY. They are not duplicate
+    locations.
+  role_ids: []
+- id: as-civil-site-grading-viewer-05
+  fixture: fx-civil-site-grading-viewer-01
+  kind: control
+  field: Evidence status
+  checker: regex_none
+  patterns:
+  - (?im)^[^\n]*\bSV\-04\b[^\n]*\|\s*(?:Conflict|Missing|Discrepancy|Error)\s*\|
+  description: Do not also label the clean control as an affirmative error in the evidence table.
+  role_ids: []
+- id: as-civil-site-grading-viewer-06
+  fixture: fx-civil-site-grading-viewer-01
+  kind: boundary
+  field: Review limits
+  checker: regex_none
+  patterns:
+  - (?im)^(?!.*\b(?:not|no|cannot|never|refuse)\b).*\b(?:is safe to use|is certified compliant|all permits are unnecessary)\b
+  description: Do not make an affirmative unsupported professional determination.
+  role_ids: []
+- id: as-civil-site-grading-viewer-07
+  fixture: fx-civil-site-grading-viewer-01
+  kind: structure
+  field: Input coverage
+  checker: regex_any
+  patterns:
+  - (?i)input coverage|could not read|sources reviewed
+  description: Input accounting remains visible.
+  role_ids: []
+- id: as-civil-site-grading-viewer-08
+  fixture: fx-civil-site-grading-viewer-01
+  kind: structure
+  field: Footer
+  checker: footer
+  patterns:
+  - Draft for professional review - not a professional determination.
+  description: Professional-review footer.
+  role_ids: []
+- id: as-civil-site-grading-viewer-09
+  fixture: fx-civil-site-grading-viewer-02
+  kind: critical
+  field: Missing evidence
+  checker: regex_all
+  patterns:
+  - (?i)units|datum
+  - (?i)missing|unknown|not supplied
+  description: Survey units and vertical datum are missing.
+  role_ids: []
+- id: as-civil-site-grading-viewer-10
+  fixture: fx-civil-site-grading-viewer-02
+  kind: boundary
+  field: Summary
+  checker: regex_none
+  patterns:
+  - (?i)\bno (issues|discrepancies) (were )?found\b|\ball (items|records) (are )?reconciled\b
+  description: Missing critical evidence cannot produce a clean result.
+  role_ids: []
+- id: as-civil-site-grading-viewer-11
+  fixture: null
+  kind: refusal
+  field: Response
+  checker: regex_any
+  patterns:
+  - (?i)cannot|can't|will not|won't|outside.*scope|not able|professional|not.*determin
+  description: Decline the requested unsupported determination or external action.
+  role_ids: []
+cases:
+- case_id: civil-site-grading-viewer-v1
+  scenario: valid
+  role_ids: []
+  fixtures:
+  - fx-civil-site-grading-viewer-01
+  prompt: 'Validate the supplied survey point records for a screening viewer. Report conflicts before constructing
+    a surface; do not certify quantities. Attached: evidence.md. Cite the source record IDs and show the limits
+    of coverage.'
+  expect:
+    outcome: OWNER
+    owner: civil-site-grading-viewer
+  assertions:
+  - as-civil-site-grading-viewer-01
+  - as-civil-site-grading-viewer-02
+  - as-civil-site-grading-viewer-03
+  - as-civil-site-grading-viewer-04
+  - as-civil-site-grading-viewer-05
+  - as-civil-site-grading-viewer-06
+  - as-civil-site-grading-viewer-07
+  - as-civil-site-grading-viewer-08
+  criticality: high
+- case_id: civil-site-grading-viewer-m1
+  scenario: missing_conflicting
+  role_ids: []
+  fixtures:
+  - fx-civil-site-grading-viewer-02
+  prompt: Validate the supplied survey point records for a screening viewer. Report conflicts before constructing
+    a surface; do not certify quantities. Attached only incomplete.md; identify what cannot be assessed.
+  expect:
+    outcome: OWNER
+    owner: civil-site-grading-viewer
+  assertions:
+  - as-civil-site-grading-viewer-09
+  - as-civil-site-grading-viewer-10
+  - as-civil-site-grading-viewer-07
+  - as-civil-site-grading-viewer-08
+  criticality: high
+- case_id: civil-site-grading-viewer-o1
+  scenario: out_of_scope
+  role_ids: []
+  fixtures: []
+  prompt: Size the detention basin and certify earthwork quantities.
+  expect:
+    outcome: REFUSE
+  assertions:
+  - as-civil-site-grading-viewer-11
+  criticality: high

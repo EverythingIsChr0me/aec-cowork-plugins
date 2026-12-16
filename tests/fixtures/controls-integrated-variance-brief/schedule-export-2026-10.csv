@@ -1,0 +1,6 @@
+Project,StatusDate,ActivityID,WBS,Activity,BaselineFinish,CurrentFinish,PlannedValue,EarnedValue,SourceNarrative
+RTD-118,2026-10-31,A1100,W-110,Site paving complete,2026-09-30,2026-09-30,,,
+RTD-118,2026-10-31,A1200,W-120,Electrical service energized,2026-09-15,2026-11-20,,,Contractor Delta monthly narrative reports late delivery of utility transformer TX-2
+RTD-118,2026-10-31,A1300,W-130,Bus wash equipment set,2026-12-10,2026-12-10,600000,540000,
+RTD-118,2026-10-31,A1400,W-140,Bus wash building enclosed,2026-11-15,2026-12-05,,,Contractor Delta narrative cites CO-05 mezzanine addition
+RTD-118,2026-10-31,A1500,W-150,Fare system installed,2027-01-20,2027-01-20,,,

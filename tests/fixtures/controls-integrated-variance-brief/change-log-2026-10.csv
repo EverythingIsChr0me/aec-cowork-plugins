@@ -1,0 +1,5 @@
+Project,ChangeID,Title,Status,Amount,Currency,DaysRequested,WBS,LogCutoff
+RTD-118,CO-03,Added curb ramp at bus entry,Executed,40000,USD,0,W-110,2026-10-31
+RTD-118,CO-04,Credit - deleted planter strip paving,Executed,-40000,USD,0,W-110,2026-10-31
+RTD-118,CO-05,Bus wash mezzanine addition,Executed,265000,USD,20,W-140,2026-10-31
+RTD-118,CO-09,Fare-gate conduit added,Pending,48000,USD,,,2026-10-31

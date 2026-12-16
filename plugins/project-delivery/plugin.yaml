@@ -1,0 +1,20 @@
+# Project Delivery for Cowork - package identity (PLAN.md section 7). Profiles override package.* per deployment.
+# Fresh app ID by decision; the legacy AEC app 5c164bd2-... is NOT reused and stays the recovery baseline.
+family: project-delivery
+status: pilot
+package:
+  id: 00000000-0000-4000-8000-000000000000
+  version: 0.1.0
+  name_short: Project Delivery for Cowork
+  name_full: Project Delivery for Cowork
+  description_short: Pursuit, RFI, meeting, lessons and risk/decision register drafts.
+  description_full: 'Project delivery workflows for project engineers, project and program managers, design managers
+    and construction managers: go/no-go, proposal compliance, RFI drafting, meeting minutes, lessons learned and
+    a linked risk, assumption, issue and decision register. Every output is a draft for review by the responsible
+    professional.'
+  developer_name: REPLACE-ME Your Firm Name
+  website_url: https://www.example.com/REPLACE-ME
+  privacy_url: https://www.example.com/REPLACE-ME/privacy
+  terms_url: https://www.example.com/REPLACE-ME/terms
+  accent_color: '#000000'
+  zip_name: project-delivery

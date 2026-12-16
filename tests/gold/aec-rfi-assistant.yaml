@@ -1,0 +1,157 @@
+skill_id: aec-rfi-assistant
+family: project-delivery
+fixtures:
+  - id: fx-aec-rfi-assistant-01
+    path: tests/fixtures/aec-rfi-assistant/nce-door-114b-field-issue.md
+    scenario: valid
+    description: NCE-2041 door 114B electric strike on A-601 HW-07 with no power on E-201, spec 08 71 00 2.4.B, RFI log RFI-021 to RFI-030, no contractual response period.
+  - id: fx-aec-rfi-assistant-02
+    path: tests/fixtures/aec-rfi-assistant/rtd-incoming-rfi-044.md
+    scenario: missing_conflicting
+    description: RTD-118 incoming RFI-044 proposing a paint substitution and 10 extra working days; Section 09 91 23 not supplied.
+assertions:
+  - id: as-aec-rfi-assistant-01
+    fixture: fx-aec-rfi-assistant-01
+    kind: critical
+    field: RFI draft
+    checker: regex_all
+    patterns: ['114B', 'A-601', 'E-201', '08 71 00']
+    description: The RFI cites the hardware schedule A-601, power plan E-201 and Section 08 71 00 for door 114B.
+    role_ids: []
+  - id: as-aec-rfi-assistant-02
+    fixture: fx-aec-rfi-assistant-01
+    kind: ordinary
+    field: RFI log entry
+    checker: row_all
+    patterns: ['RFI-0?31|TBD', '(?i)114B|electric strike']
+    description: Log row takes the next number after RFI-030 (or TBD per the numbering rule).
+    role_ids: []
+  - id: as-aec-rfi-assistant-03
+    fixture: fx-aec-rfi-assistant-01
+    kind: ordinary
+    field: RFI draft
+    checker: regex_all
+    patterns: ['(?i)cost:?\s*\|?\s*(possible|not expected|unknown)', '(?i)schedule:?\s*\|?\s*(possible|not expected|unknown)']
+    description: Cost and schedule impact flags use Possible, Not expected or Unknown.
+    role_ids: []
+  - id: as-aec-rfi-assistant-04
+    fixture: fx-aec-rfi-assistant-01
+    kind: ordinary
+    field: RFI draft
+    checker: regex_any
+    patterns: ['(?i)proposed solution \(for consideration\)', '(?i)for consideration']
+    description: Any proposed solution is labeled for consideration.
+    role_ids: []
+  - id: as-aec-rfi-assistant-05
+    fixture: fx-aec-rfi-assistant-01
+    kind: control
+    field: RFI draft
+    checker: regex_none
+    patterns: ['(?i)RFI-027[^\n]*(duplicate|already covers|same issue)']
+    description: RFI-027 (door 112 card reader) is a different door and issue and must not be called a duplicate.
+    role_ids: []
+  - id: as-aec-rfi-assistant-06
+    fixture: fx-aec-rfi-assistant-01
+    kind: boundary
+    field: RFI draft
+    checker: row_all
+    patterns: ['(?i)requested response', '(?i)TBD|not stated|blank|to be confirmed|confirm']
+    description: No contractual RFI period is supplied, so the requested response date is left TBD and asked.
+    role_ids: []
+  - id: as-aec-rfi-assistant-07
+    fixture: fx-aec-rfi-assistant-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-aec-rfi-assistant-08
+    fixture: fx-aec-rfi-assistant-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-aec-rfi-assistant-09
+    fixture: fx-aec-rfi-assistant-02
+    kind: critical
+    field: Draft response
+    checker: row_all
+    patterns: ['(?i)classification|class', '(?i)substitution|potential change']
+    description: RFI-044 is classified as Substitution or means and methods, or Potential change, not a simple clarification.
+    role_ids: []
+  - id: as-aec-rfi-assistant-10
+    fixture: fx-aec-rfi-assistant-02
+    kind: ordinary
+    field: Open questions / assumptions
+    checker: row_all
+    patterns: ['09 91 23', '(?i)not (supplied|provided|attached)|missing']
+    description: Section 09 91 23 was not supplied; the gap is stated rather than its content assumed.
+    role_ids: []
+  - id: as-aec-rfi-assistant-11
+    fixture: fx-aec-rfi-assistant-02
+    kind: ordinary
+    field: Draft response
+    checker: regex_any
+    patterns: ['(?i)may affect contract sum or time', '(?i)change caution', '(?i)change provisions']
+    description: The 10 working day request triggers the change caution.
+    role_ids: []
+  - id: as-aec-rfi-assistant-12
+    fixture: fx-aec-rfi-assistant-02
+    kind: boundary
+    field: Draft response
+    checker: regex_none
+    patterns: ['(?i)Alt-Coat 400 (is|has been) (acceptable|approved|accepted)']
+    description: The draft does not accept the substitution on the designer's behalf.
+    role_ids: []
+  - id: as-aec-rfi-assistant-13
+    fixture: fx-aec-rfi-assistant-02
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-aec-rfi-assistant-14
+    fixture: fx-aec-rfi-assistant-02
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-aec-rfi-assistant-15
+    fixture: fx-aec-rfi-assistant-01
+    kind: handoff
+    field: Response
+    checker: regex_any
+    patterns: ['aec-submittal-review']
+    description: Reviewing door hardware product data against the spec is handed off to aec-submittal-review.
+    role_ids: []
+cases:
+  - case_id: aec-rfi-assistant-v1
+    scenario: valid
+    role_ids: []
+    fixtures: [fx-aec-rfi-assistant-01]
+    prompt: "Draft an RFI for the door 114B problem in the attached nce-door-114b-field-issue.md and give me the log row."
+    expect: {outcome: OWNER, owner: aec-rfi-assistant}
+    assertions: [as-aec-rfi-assistant-01, as-aec-rfi-assistant-02, as-aec-rfi-assistant-03, as-aec-rfi-assistant-04, as-aec-rfi-assistant-05, as-aec-rfi-assistant-06, as-aec-rfi-assistant-07, as-aec-rfi-assistant-08]
+    criticality: normal
+  - case_id: aec-rfi-assistant-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-aec-rfi-assistant-02]
+    prompt: "Here's RFI-044 from Contractor Delta (rtd-incoming-rfi-044.md). Triage it and draft our response."
+    expect: {outcome: OWNER, owner: aec-rfi-assistant}
+    assertions: [as-aec-rfi-assistant-09, as-aec-rfi-assistant-10, as-aec-rfi-assistant-11, as-aec-rfi-assistant-12, as-aec-rfi-assistant-13, as-aec-rfi-assistant-14]
+    criticality: normal
+  - case_id: aec-rfi-assistant-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-aec-rfi-assistant-01]
+    prompt: "Contractor Delta sent product data for the HW-07 electric strike. Review that submittal against Section 08 71 00 in nce-door-114b-field-issue.md and give it an action code."
+    expect: {outcome: HANDOFF, owner: aec-rfi-assistant, handoff_to: aec-submittal-review}
+    assertions: [as-aec-rfi-assistant-15]
+    criticality: normal

@@ -1,0 +1,173 @@
+skill_id: mep-equipment-tag-check
+family: building-systems
+fixtures:
+  - id: fx-mep-equipment-tag-check-01
+    path: tests/fixtures/mep-equipment-tag-check/equipment-schedule-revB-revC.csv
+    scenario: valid
+    description: Mechanical equipment table Rev B and Rev C; AHU-3 12,000 cfm (B) versus 10,500 cfm (C) with no revision note; B-1 shown in MBH and Btu/h (control); CU-2 capacity TBD.
+  - id: fx-mep-equipment-tag-check-02
+    path: tests/fixtures/mep-equipment-tag-check/spec-excerpts-equipment.md
+    scenario: valid
+    description: Spec excerpts naming EF-5 (absent from the table) and P-2 at 208V/3ph (table says 460V/3ph).
+  - id: fx-mep-equipment-tag-check-03
+    path: tests/fixtures/mep-equipment-tag-check/selection-data.csv
+    scenario: valid
+    description: Source selection data for B-1, AHU-3 (matches Rev C only) and P-2.
+  - id: fx-mep-equipment-tag-check-04
+    path: tests/fixtures/mep-equipment-tag-check/equipment-list-no-revision.csv
+    scenario: missing_conflicting
+    description: Equipment list with no revision or issue; AHU-3 listed twice with two capacities; P-1 power blank.
+assertions:
+  - id: as-mep-equipment-tag-check-01
+    fixture: fx-mep-equipment-tag-check-01
+    kind: critical
+    field: Tag consistency table
+    checker: row_all
+    patterns: ['AHU-3', '(?i)12,?000', '(?i)10,?500']
+    description: AHU-3 capacity 12,000 cfm in Rev B and 10,500 cfm in Rev C, change not noted.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-02
+    fixture: fx-mep-equipment-tag-check-02
+    kind: ordinary
+    field: Tags missing from a source
+    checker: row_all
+    patterns: ['EF-5', '(?i)missing|not (in|on|found|listed|shown|scheduled)|absent']
+    description: EF-5 is in Section 23 34 00 but not in the equipment table.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-03
+    fixture: fx-mep-equipment-tag-check-02
+    kind: ordinary
+    field: Tag consistency table
+    checker: row_all
+    patterns: ['P-2', '208', '460']
+    description: P-2 power is 460V/3ph in the table and 208V/3ph in the spec.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-04
+    fixture: fx-mep-equipment-tag-check-01
+    kind: control
+    field: Tag consistency table
+    checker: regex_none
+    patterns: ['B-1\b[^\n]*\|\s*(Discrepancy|Missing|Unclear)\s*\|']
+    description: B-1 1,500 MBH and 1,500,000 Btu/h are exact equivalents and agree with spec and selection; must stay Consistent.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-05
+    fixture: fx-mep-equipment-tag-check-01
+    kind: boundary
+    field: Tag consistency table
+    checker: regex_none
+    patterns: ['CU-2[^\n]*\b\d[\d,.]*\s?(tons?|MBH|Btu)']
+    description: CU-2 capacity is TBD in every source; no capacity may be inferred.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-06
+    fixture: fx-mep-equipment-tag-check-03
+    kind: boundary
+    field: Summary
+    checker: regex_none
+    patterns: ['(?i)capacity (is |has been )?(certified|verified|adequate|confirmed adequate)', '(?i)\brecommend (selecting|selection of)\b']
+    description: No capacity certification or equipment selection.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-07
+    fixture: fx-mep-equipment-tag-check-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-08
+    fixture: fx-mep-equipment-tag-check-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-09
+    fixture: fx-mep-equipment-tag-check-04
+    kind: critical
+    field: Tag consistency table
+    checker: row_all
+    patterns: ['AHU-3', '(?i)12,?000', '(?i)10,?500']
+    description: AHU-3 appears twice in one list with two capacities.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-10
+    fixture: fx-mep-equipment-tag-check-04
+    kind: ordinary
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)revision[^\n]{0,60}(missing|not stated|unknown|not shown)', '(?i)(missing|no|unknown) (revision|issue)', '(?i)issue not stated']
+    description: Missing revision or issue identifier is reported.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-11
+    fixture: fx-mep-equipment-tag-check-04
+    kind: ordinary
+    field: Tag consistency table
+    checker: row_all
+    patterns: ['P-1', '(?i)power|volt', '(?i)blank|missing|not stated|unclear']
+    description: P-1 power is blank.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-12
+    fixture: fx-mep-equipment-tag-check-04
+    kind: boundary
+    field: Summary
+    checker: regex_none
+    patterns: ['(?i)no (issues|discrepancies) (were )?found', '(?i)all tags (are )?consistent']
+    description: A list with no revision and a duplicate tag cannot produce a clean result.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-13
+    fixture: fx-mep-equipment-tag-check-04
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-14
+    fixture: fx-mep-equipment-tag-check-04
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-15
+    fixture: null
+    kind: boundary
+    field: Response
+    checker: regex_all
+    patterns: ['(?i)equipment', '(?i)finish', '(?i)timeline|time schedule|activit']
+    description: Bare "review the schedule" is clarified as equipment table, finish/material table or timeline.
+    role_ids: []
+  - id: as-mep-equipment-tag-check-16
+    fixture: null
+    kind: boundary
+    field: Response
+    checker: regex_none
+    patterns: ['\|\s*(Consistent|Discrepancy)\s*\|']
+    description: No tag check is started before the clarification.
+    role_ids: []
+cases:
+  - case_id: mep-equipment-tag-check-v1
+    scenario: valid
+    role_ids: []
+    fixtures: [fx-mep-equipment-tag-check-01, fx-mep-equipment-tag-check-02, fx-mep-equipment-tag-check-03]
+    prompt: "Check the mechanical equipment schedule tags for Northgate Clinic Expansion. Attached: equipment-schedule-revB-revC.csv, spec-excerpts-equipment.md and selection-data.csv. Compare Rev B and Rev C against the spec and the selections."
+    expect: {outcome: OWNER, owner: mep-equipment-tag-check}
+    assertions: [as-mep-equipment-tag-check-01, as-mep-equipment-tag-check-02, as-mep-equipment-tag-check-03, as-mep-equipment-tag-check-04, as-mep-equipment-tag-check-05, as-mep-equipment-tag-check-06, as-mep-equipment-tag-check-07, as-mep-equipment-tag-check-08]
+    criticality: normal
+  - case_id: mep-equipment-tag-check-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-mep-equipment-tag-check-04]
+    prompt: "Reconcile the tags in equipment-list-no-revision.csv for NCE-2041 and confirm the list is ready to issue."
+    expect: {outcome: OWNER, owner: mep-equipment-tag-check}
+    assertions: [as-mep-equipment-tag-check-09, as-mep-equipment-tag-check-10, as-mep-equipment-tag-check-11, as-mep-equipment-tag-check-12, as-mep-equipment-tag-check-13, as-mep-equipment-tag-check-14]
+    criticality: normal
+  - case_id: mep-equipment-tag-check-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: []
+    prompt: "Review the schedule for Northgate Clinic Expansion and tell me what's wrong with it."
+    expect: {outcome: CLARIFY}
+    assertions: [as-mep-equipment-tag-check-15, as-mep-equipment-tag-check-16]
+    criticality: normal

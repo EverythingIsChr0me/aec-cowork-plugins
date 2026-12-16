@@ -1,0 +1,20 @@
+# Construction Controls for Cowork - package identity (PLAN.md section 7). Profiles override package.* per deployment.
+family: construction-controls
+status: pilot
+package:
+  id: 00000000-0000-4000-8000-000000000000
+  version: 0.1.0
+  name_short: Construction Ops for Cowork
+  name_full: Construction Controls for Cowork
+  description_short: Field, change, cost, timeline and document-control drafts.
+  description_full: 'Construction controls workflows for inspectors, resident engineers, estimators, schedulers,
+    project controls specialists and document controllers: submittal review, change orders, daily reports, safety
+    JHA, punch and closeout, estimate reconciliation, timeline update review, document registers and an integrated
+    cost and schedule variance brief. Outputs are drafts for professional review; the skills never approve payment,
+    prove delay entitlement or certify safety.'
+  developer_name: REPLACE-ME Your Firm Name
+  website_url: https://www.example.com/REPLACE-ME
+  privacy_url: https://www.example.com/REPLACE-ME/privacy
+  terms_url: https://www.example.com/REPLACE-ME/terms
+  accent_color: '#000000'
+  zip_name: construction-controls

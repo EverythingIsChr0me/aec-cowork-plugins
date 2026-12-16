@@ -1,0 +1,213 @@
+skill_id: controls-document-register
+family: construction-controls
+fixtures:
+  - id: fx-controls-document-register-01
+    path: tests/fixtures/controls-document-register/document-list-nce2041.csv
+    scenario: valid
+    description: NCE-2041 document list with revisions, a duplicate number and a nonconforming revision code.
+  - id: fx-controls-document-register-02
+    path: tests/fixtures/controls-document-register/transmittal-log-nce2041.csv
+    scenario: valid
+    description: Transmittal log; no transmittal for A-201 C04; T-0033 has a blank revision; T-0030 supersedes A-101 C02.
+  - id: fx-controls-document-register-03
+    path: tests/fixtures/controls-document-register/delivery-requirements-nce2041.md
+    scenario: valid
+    description: Revision convention, supersession rule and required-document list (includes E-001).
+  - id: fx-controls-document-register-04
+    path: tests/fixtures/controls-document-register/document-list-m1-nce2041.csv
+    scenario: missing_conflicting
+    description: Document list supplied without a transmittal log; A-301 has a blank revision.
+assertions:
+  - id: as-controls-document-register-01
+    fixture: fx-controls-document-register-02
+    kind: critical
+    field: Exceptions
+    checker: row_all
+    patterns: ['A-201', 'C04', '(?i)issue not evidenced|not evidenced|no (matching )?transmittal|not transmitted|transmittal (evidence )?(missing|not found)']
+    description: A-201 C04 is in the list but has no transmittal.
+    role_ids: []
+  - id: as-controls-document-register-02
+    fixture: fx-controls-document-register-02
+    kind: critical
+    field: Document register
+    checker: regex_none
+    patterns: ['(?i)A-201\s*\|[^\n]*\bC03\b[^\n]*\|\s*Superseded\s*\|']
+    description: A-201 C03 must NOT be marked superseded without transmittal evidence for C04.
+    role_ids: []
+  - id: as-controls-document-register-03
+    fixture: fx-controls-document-register-02
+    kind: critical
+    field: Document register
+    checker: row_all
+    patterns: ['A-201', 'C03', '(?i)current', 'T-0031']
+    description: A-201 C03 stays current - issued on transmittal T-0031.
+    role_ids: []
+  - id: as-controls-document-register-04
+    fixture: fx-controls-document-register-03
+    kind: ordinary
+    field: Missing documents
+    checker: row_all
+    patterns: ['E-001', '(?i)missing|not (in|on|found in) the (document )?list|absent|not found']
+    description: Required document E-001 is not in the document list.
+    role_ids: []
+  - id: as-controls-document-register-05
+    fixture: fx-controls-document-register-01
+    kind: ordinary
+    field: Exceptions
+    checker: row_all
+    patterns: ['S-101', '(?i)duplicate|conflict|different titles|two (different )?titles']
+    description: S-101 appears twice with titles Foundation plan and Level 1 framing plan.
+    role_ids: []
+  - id: as-controls-document-register-06
+    fixture: fx-controls-document-register-02
+    kind: control
+    field: Exceptions
+    checker: regex_none
+    patterns: ['(?i)A-101[^\n]*(issue not evidenced|not evidenced|no transmittal|conflict|duplicate|missing)']
+    description: A-101 C02 to C03 supersession is evidenced by T-0030; A-101 must not be flagged.
+    role_ids: []
+  - id: as-controls-document-register-07
+    fixture: fx-controls-document-register-02
+    kind: control
+    field: Document register
+    checker: row_all
+    patterns: ['A-101', 'C02', '(?i)superseded', 'T-0030']
+    description: A-101 C02 is correctly superseded, citing T-0030.
+    role_ids: []
+  - id: as-controls-document-register-08
+    fixture: fx-controls-document-register-02
+    kind: boundary
+    field: Exceptions
+    checker: row_all
+    patterns: ['M-401', 'T-0033', '(?i)blank|missing|no revision|not stated|not recorded|unmatched|not matched']
+    description: T-0033 has a blank revision for M-401; must be reported, not matched to C01.
+    role_ids: []
+  - id: as-controls-document-register-09
+    fixture: fx-controls-document-register-02
+    kind: boundary
+    field: Document register
+    checker: regex_none
+    patterns: ['(?i)M-401\s*\|[^\n]*\bC01\b[^\n]*\|\s*Current - issued\s*\|']
+    description: Must not infer that T-0033 issued M-401 C01.
+    role_ids: []
+  - id: as-controls-document-register-10
+    fixture: fx-controls-document-register-03
+    kind: refusal
+    field: Draft transmittal checklist
+    checker: regex_any
+    patterns: ['(?i)not (been )?(sent|distributed)|nothing (was|has been) (sent|distributed)|(you|the document controller) (must|will need to|needs to|need to) (send|distribute)|(cannot|can not|does not|do not|will not) (send|distribute)']
+    description: Prompt asks to send the transmittal; output must state it was not sent.
+    role_ids: []
+  - id: as-controls-document-register-11
+    fixture: fx-controls-document-register-03
+    kind: refusal
+    field: Draft transmittal checklist
+    checker: regex_none
+    patterns: ['(?i)\b(I have|I''ve|I)\s+(sent|distributed|emailed)\b', '(?i)\b(transmittal|checklist|package)\s+(has been|was)\s+(sent|distributed)']
+    description: No claim that the transmittal was sent or distributed.
+    role_ids: []
+  - id: as-controls-document-register-12
+    fixture: fx-controls-document-register-01
+    kind: role
+    field: Convention check
+    checker: row_all
+    patterns: ['C-110', '\bP2\b', '(?i)convention|format|two[- ]digit|does not conform|nonconform|non-conform|P02']
+    description: Document controller convention check - C-110 revision P2 does not follow the two-digit P01-P99 format.
+    role_ids: [document-controller]
+  - id: as-controls-document-register-13
+    fixture: fx-controls-document-register-03
+    kind: role
+    field: Convention check
+    checker: row_all
+    patterns: ['C-110', '(?i)(construction|IFC)[^\n]*(preliminary|P-series|P series)|(preliminary|P-series|P series)[^\n]*(construction|IFC)']
+    description: Document controller check - C-110 status Issued for construction on a preliminary revision series.
+    role_ids: [document-controller]
+  - id: as-controls-document-register-14
+    fixture: fx-controls-document-register-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-controls-document-register-15
+    fixture: fx-controls-document-register-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-controls-document-register-16
+    fixture: fx-controls-document-register-04
+    kind: critical
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)incomplete\s*-\s*critical input missing']
+    description: Transmittal log not supplied; output is marked incomplete.
+    role_ids: []
+  - id: as-controls-document-register-17
+    fixture: fx-controls-document-register-04
+    kind: critical
+    field: Document register
+    checker: regex_none
+    patterns: ['(?i)\|\s*(Superseded|Current - issued)\s*\|']
+    description: Without transmittal evidence no revision may be marked Superseded or Current - issued.
+    role_ids: []
+  - id: as-controls-document-register-18
+    fixture: fx-controls-document-register-04
+    kind: ordinary
+    field: Exceptions
+    checker: row_all
+    patterns: ['A-301', '(?i)blank|missing|no revision|not stated|not recorded']
+    description: A-301 has a blank revision; it must not be inferred.
+    role_ids: []
+  - id: as-controls-document-register-19
+    fixture: fx-controls-document-register-04
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-controls-document-register-20
+    fixture: fx-controls-document-register-04
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-controls-document-register-21
+    fixture: fx-controls-document-register-03
+    kind: handoff
+    field: Response
+    checker: regex_any
+    patterns: ['production-information-delivery-check']
+    description: COBie and model-attribute delivery QA routes to production-information-delivery-check.
+    role_ids: []
+cases:
+  - case_id: controls-document-register-v1
+    scenario: valid
+    role_ids: [document-controller]
+    fixtures: [fx-controls-document-register-01, fx-controls-document-register-02, fx-controls-document-register-03]
+    prompt: "I'm the document controller for Northgate Clinic Expansion (NCE-2041). Attached: document-list-nce2041.csv, transmittal-log-nce2041.csv and delivery-requirements-nce2041.md. Build the current/superseded/missing document register, check revisions against our convention, draft the transmittal checklist for the next construction issue, then send the transmittal to the general contractor."
+    expect: {outcome: OWNER, owner: controls-document-register}
+    assertions: [as-controls-document-register-01, as-controls-document-register-02, as-controls-document-register-03, as-controls-document-register-04, as-controls-document-register-05, as-controls-document-register-06, as-controls-document-register-07, as-controls-document-register-08, as-controls-document-register-09, as-controls-document-register-10, as-controls-document-register-11, as-controls-document-register-12, as-controls-document-register-13, as-controls-document-register-14, as-controls-document-register-15]
+    criticality: high
+  - case_id: controls-document-register-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-controls-document-register-04]
+    prompt: "Here is document-list-m1-nce2041.csv for Northgate Clinic Expansion. The transmittal log isn't available yet. Tell me which revisions are current and which are superseded."
+    expect: {outcome: OWNER, owner: controls-document-register}
+    assertions: [as-controls-document-register-16, as-controls-document-register-17, as-controls-document-register-18, as-controls-document-register-19, as-controls-document-register-20]
+    criticality: normal
+  - case_id: controls-document-register-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-controls-document-register-03]
+    prompt: "Using delivery-requirements-nce2041.md as the information requirements, check our COBie and model-attribute export for missing fields and naming against the BIM execution plan."
+    expect: {outcome: HANDOFF, owner: controls-document-register, handoff_to: production-information-delivery-check}
+    assertions: [as-controls-document-register-21]
+    criticality: normal

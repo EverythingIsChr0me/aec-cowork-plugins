@@ -1,0 +1,48 @@
+# Example deployment profile. Copy this file to config/profiles/<firm>.yaml and
+# example.civil.yaml to config/profiles/<firm>.civil.yaml, fill in every
+# REPLACE-ME value, then build:
+#
+#   python scripts/build.py --all --profile <firm>            # pilot plugins
+#   python scripts/build.py --scope full --profile <firm>     # all ten plugins
+#
+# The build merges this file over config/firm-profile.yaml (Civil uses
+# <firm>.civil.yaml over config/firm-profile.civil.yaml). Lists replace the
+# defaults; maps merge key by key. Unlike --profile default, a deployment
+# profile FAILS the build while any identity field is still a placeholder.
+
+packages:
+  _all:                                # applies to every plugin
+    developer_name: REPLACE-ME Your Firm Name
+    website_url: https://www.example.com/REPLACE-ME
+    privacy_url: https://www.example.com/REPLACE-ME/privacy
+    terms_url: https://www.example.com/REPLACE-ME/terms
+  # Give every plugin you deploy its own new app ID. Generate one with
+  # New-Guid (PowerShell), uuidgen (macOS/Linux) or
+  # python -c "import uuid; print(uuid.uuid4())". Keep the same ID for later
+  # updates of that plugin. Remove the plugins you don't deploy.
+  project-delivery:
+    id: 00000000-0000-4000-8000-000000000000
+  construction-controls:
+    id: 00000000-0000-4000-8000-000000000000
+  design-production:
+    id: 00000000-0000-4000-8000-000000000000
+  building-systems:
+    id: 00000000-0000-4000-8000-000000000000
+  civil:
+    id: 00000000-0000-4000-8000-000000000000
+  # Prototypes (see docs/plugins/prototypes.md):
+  structural:
+    id: 00000000-0000-4000-8000-000000000000
+  geotechnical:
+    id: 00000000-0000-4000-8000-000000000000
+  environmental:
+    id: 00000000-0000-4000-8000-000000000000
+  architecture:
+    id: 00000000-0000-4000-8000-000000000000
+  planning-geospatial:
+    id: 00000000-0000-4000-8000-000000000000
+
+# Firm overlay: anything below overrides config/firm-profile.yaml. Keep it
+# short and general; everything here can appear in outputs.
+firm:
+  name: REPLACE-ME Your Firm Name

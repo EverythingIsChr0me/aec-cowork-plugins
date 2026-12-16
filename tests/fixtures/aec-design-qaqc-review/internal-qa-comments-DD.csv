@@ -1,0 +1,6 @@
+Source,Reviewer,Original ID,Date,Sheet,Location,Comment,Priority
+internal-qa-comments-DD.csv,Internal QA Lead,IQ-01,2026-10-03,C-201,CB-4,Keep CB-4 and upsize it to a Type C inlet for capacity.,High
+internal-qa-comments-DD.csv,Internal QA Lead,IQ-02,2026-10-03,A-101,Door 104,Add door tag at door 104.,
+internal-qa-comments-DD.csv,Internal QA Lead,IQ-03,2026-10-03,C-201,Callout 3,Callout 3/C-305 points to a sheet that may not be in the set.,Medium
+internal-qa-comments-DD.csv,Internal QA Lead,IQ-04,2026-10-03,A-201,Grid E/7,Dimension missing to column face.,Low
+internal-qa-comments-DD.csv,Internal QA Lead,IQ-05,2026-10-03,,,General: north arrows are inconsistent between sheets.,

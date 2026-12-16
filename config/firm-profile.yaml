@@ -1,0 +1,123 @@
+# Architecture, Engineering and Construction for Cowork - firm profile (neutral default)
+#
+# This is the ONE file most firms edit. scripts\build.ps1 renders it into
+# references\firm-profile.md inside every skill, so the skills apply your
+# conventions without anyone pasting them into a prompt.
+#
+# Rules:
+#   - Keep values factual and short. Skills read this verbatim.
+#   - Never put secrets, personal data, or client-confidential details here.
+#   - App identity lives in plugins\<family>\plugin.yaml, overridden per
+#     deployment by the `packages:` block of a profile. It is never rendered
+#     into the skills.
+#   - A profile overlay (config\profiles\<name>.yaml) can override any key.
+#     Lists are replaced, not appended.
+
+firm:
+  name: "[Your Firm]"
+  perspective: >-
+    Neutral. Infer the user's role (owner, designer, contractor, or consultant)
+    from the request and documents; if it is unclear and it changes the answer,
+    ask once.
+  services:
+    - Architecture
+    - Engineering (structural, MEP, civil)
+    - Construction management / general contracting
+  market_sectors:
+    - Commercial
+    - Institutional (education, healthcare, civic)
+    - Industrial
+  regions: "[List the regions or jurisdictions you work in]"
+  units: Imperial (show metric in parentheses when a source document uses metric)
+  date_format: YYYY-MM-DD
+  currency: USD
+
+pursuit:
+  go_no_go_threshold: 70        # weighted score out of 100 that supports "Go"
+  conditional_band: 55-69       # "Go with conditions" band; below it is "No-Go"
+  criteria:
+    - { name: Strategic fit and market sector, weight: 15 }
+    - { name: Relevant experience and references, weight: 15 }
+    - { name: Client relationship and history, weight: 10 }
+    - { name: Staff capacity and key personnel availability, weight: 15 }
+    - { name: Competitive position and incumbent risk, weight: 10 }
+    - { name: Contract terms and risk allocation, weight: 15 }
+    - { name: "Fee, budget and profitability outlook", weight: 10 }
+    - { name: Schedule and delivery feasibility, weight: 10 }
+  automatic_flags:
+    - Unlimited liability or uncapped consequential damages
+    - Design responsibility shifted to the contractor without design fee
+    - Pay-when-paid or pay-if-paid with no time limit
+    - Liquidated damages without a matching early-completion provision
+    - Insurance or bonding requirements above the firm's program limits
+
+contracts:
+  families_in_use:
+    - "Owner-Designer agreement (name your standard form or in-house template)"
+    - "Owner-Contractor stipulated sum"
+    - "Construction manager at risk with guaranteed maximum price (GMP)"
+    - "Design-build"
+    - "Subcontract / subconsultant agreement"
+  note: >-
+    Skills refer to clauses only by the article or section numbers that appear
+    in the documents supplied. Never assume a standard form's numbering.
+
+numbering:
+  rfi: RFI-{###}
+  submittal: "{spec section}-{###}.{revision}"
+  potential_change_order: PCO-{###}
+  change_order: CO-{###}
+  meeting: "{project no.}-MTG-{type}-{###}"
+  daily_report: "{project no.}-DR-{YYYY-MM-DD}"
+  punch_item: "{area}-{trade}-{###}"
+  file_name: "{project no.}_{artifact}_{YYYY-MM-DD}_v{#}"
+
+specifications:
+  format: CSI MasterFormat (2018 or later), three-part SectionFormat
+  section_parts: [Part 1 General, Part 2 Products, Part 3 Execution]
+
+submittal_action_codes:
+  - { code: A, meaning: No exceptions taken }
+  - { code: B, meaning: Make corrections noted; resubmission not required }
+  - { code: C, meaning: Revise and resubmit }
+  - { code: D, meaning: Rejected }
+  - { code: E, meaning: For record only / no action required }
+
+disciplines:
+  - { code: A, name: Architectural }
+  - { code: S, name: Structural }
+  - { code: M, name: Mechanical }
+  - { code: E, name: Electrical }
+  - { code: P, name: Plumbing }
+  - { code: FP, name: Fire protection }
+  - { code: C, name: Civil }
+  - { code: L, name: Landscape }
+  - { code: T, name: Technology / low voltage }
+
+safety:
+  regulator: "[Your jurisdiction's occupational safety regulator, e.g. OSHA in the US]"
+  method: Hierarchy of controls (elimination, substitution, engineering, administrative, PPE)
+  risk_matrix: Likelihood 1-5 x Severity 1-5; 15+ high, 8-14 medium, 1-7 low
+  toolbox_talk_length: 5-10 minutes
+
+closeout:
+  typical_deliverables:
+    - Operation and maintenance manuals
+    - Warranties and guarantees
+    - As-built / record drawings
+    - Attic stock and spare parts
+    - Training sessions and sign-in sheets
+    - Commissioning reports
+    - Certificate of substantial completion
+    - Final lien waivers and consent of surety
+    - Certificate of occupancy (by the authority having jurisdiction)
+
+glossary:
+  AHJ: Authority having jurisdiction
+  ASI: Architect's supplemental instruction
+  CCD: Construction change directive
+  GMP: Guaranteed maximum price
+  OAC: Owner-architect-contractor (meeting)
+  PCO: Potential change order
+  RFI: Request for information
+  SOV: Schedule of values

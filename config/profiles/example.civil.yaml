@@ -1,0 +1,7 @@
+# Example Civil overlay. Copy to config/profiles/<firm>.civil.yaml next to
+# your <firm>.yaml. The build merges it over config/firm-profile.civil.yaml.
+# Civil's app ID and publisher details come from packages.civil and
+# packages._all in <firm>.yaml, not from this file.
+
+firm:
+  name: REPLACE-ME Your Firm Name

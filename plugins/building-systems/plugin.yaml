@@ -1,0 +1,19 @@
+# Building Systems for Cowork - package identity (PLAN.md section 7). Profiles override package.* per deployment.
+family: building-systems
+status: pilot
+package:
+  id: 00000000-0000-4000-8000-000000000000
+  version: 0.1.0
+  name_short: Building Systems for Cowork
+  name_full: Building Systems for Cowork
+  description_short: MEP coordination, equipment-tag and commissioning evidence drafts.
+  description_full: 'Building systems workflows for mechanical, electrical, plumbing, fire protection and commissioning
+    engineers: design coordination review against OPR and basis of design, design-stage equipment tag consistency
+    checks, and commissioning evidence completeness. Outputs are drafts for review by the responsible engineer;
+    the skills never size systems, select equipment, run tests or sign acceptance.'
+  developer_name: REPLACE-ME Your Firm Name
+  website_url: https://www.example.com/REPLACE-ME
+  privacy_url: https://www.example.com/REPLACE-ME/privacy
+  terms_url: https://www.example.com/REPLACE-ME/terms
+  accent_color: '#000000'
+  zip_name: building-systems

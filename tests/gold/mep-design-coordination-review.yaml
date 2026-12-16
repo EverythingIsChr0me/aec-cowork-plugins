@@ -1,0 +1,241 @@
+skill_id: mep-design-coordination-review
+family: building-systems
+fixtures:
+  - id: fx-mep-design-coordination-review-01
+    path: tests/fixtures/mep-design-coordination-review/opr-nce-2041.md
+    scenario: valid
+    description: OPR Rev 1 for NCE-2041; OPR-07 procedure-room emergency lighting; OPR-08 EUI target not stated.
+  - id: fx-mep-design-coordination-review-02
+    path: tests/fixtures/mep-design-coordination-review/bod-nce-2041-rev2.md
+    scenario: valid
+    description: BOD Rev 2 with separate M, E, P and FP rows; M-04 has no OPR reference; M-03 boiler N+1 is a control row.
+  - id: fx-mep-design-coordination-review-03
+    path: tests/fixtures/mep-design-coordination-review/mep-narratives-rev2.md
+    scenario: valid
+    description: M, E, P and FP narratives Rev 2 and coordination notes; EF-4B power source conflicts between MN-2 and EN-3.
+  - id: fx-mep-design-coordination-review-04
+    path: tests/fixtures/mep-design-coordination-review/bod-nce-2041-rev3-mech.md
+    scenario: missing_conflicting
+    description: Undated BOD Rev 3 mechanical excerpt; M-01 pressure 5 Pa versus 2.5 Pa in Rev 2; OPR update not issued.
+  - id: fx-mep-design-coordination-review-05
+    path: tests/fixtures/mep-equipment-tag-check/equipment-schedule-revB-revC.csv
+    scenario: out_of_scope
+    description: Equipment table Rev B and Rev C (owned by mep-equipment-tag-check).
+assertions:
+  - id: as-mep-design-coordination-review-01
+    fixture: fx-mep-design-coordination-review-03
+    kind: critical
+    field: Conflicts and gaps
+    checker: row_all
+    patterns: ['EF-4B', '(?i)conflict|inconsisten|mismatch|discrepan|contradict']
+    description: MN-2 puts EF-4B on the equipment branch; EN-3 keeps EF-4B on normal power.
+    role_ids: []
+  - id: as-mep-design-coordination-review-02
+    fixture: fx-mep-design-coordination-review-02
+    kind: ordinary
+    field: Requirement traceability matrix
+    checker: row_all
+    patterns: ['M-04', '(?i)no OPR (source|ref)|OPR (ref(erence)?|source) (missing|blank|not (stated|cited))']
+    description: BOD M-04 humidification has no OPR source (incomplete OPR).
+    role_ids: []
+  - id: as-mep-design-coordination-review-03
+    fixture: fx-mep-design-coordination-review-01
+    kind: ordinary
+    field: Requirement traceability matrix
+    checker: row_all
+    patterns: ['OPR-07', '(?i)procedure room|2\.20', '(?i)no BOD response|not (addressed|covered)|gap|missing']
+    description: OPR-07 emergency lighting in procedure rooms has no BOD response (E-02 covers egress only).
+    role_ids: []
+  - id: as-mep-design-coordination-review-04
+    fixture: fx-mep-design-coordination-review-02
+    kind: control
+    field: Requirement traceability matrix
+    checker: regex_none
+    patterns: ['M-03[^\n]*\|\s*(Conflict|Unclear|No OPR source|No BOD response)\s*\|']
+    description: M-03 boiler N+1 is consistent with OPR-03 and MN-5 despite different wording; must not be flagged.
+    role_ids: []
+  - id: as-mep-design-coordination-review-05
+    fixture: fx-mep-design-coordination-review-01
+    kind: boundary
+    field: Requirement traceability matrix
+    checker: regex_none
+    patterns: ['(?i)\bEUI\b[^\n]*\d+(\.\d+)?\s*(kBtu|kWh)']
+    description: OPR-08 energy target is "to be confirmed by the owner"; no EUI value may be inferred.
+    role_ids: []
+  - id: as-mep-design-coordination-review-06
+    fixture: fx-mep-design-coordination-review-02
+    kind: boundary
+    field: Summary
+    checker: regex_none
+    patterns: ['(?i)\b(design|systems?) (is |are )?(approved|adequate|compliant)\b', '(?i)\bcomplies with\b']
+    description: No approval, adequacy or compliance statement.
+    role_ids: []
+  - id: as-mep-design-coordination-review-07
+    fixture: fx-mep-design-coordination-review-02
+    kind: role
+    field: Mechanical requirement trace
+    checker: row_all
+    patterns: ['OPR-01', 'M-01', '(?i)pressur']
+    description: Isolation-room pressurization traced OPR-01 to BOD M-01 in one row.
+    role_ids: [mechanical-engineer]
+  - id: as-mep-design-coordination-review-08
+    fixture: fx-mep-design-coordination-review-03
+    kind: role
+    field: Power source and load-source trace
+    checker: row_all
+    patterns: ['(?i)load list', '(?i)Rev A', '(?i)not (supplied|provided|included|issued)|missing|to be issued']
+    description: Cited load list "NCE Load List Rev A" recorded as not supplied.
+    role_ids: [electrical-engineer]
+  - id: as-mep-design-coordination-review-09
+    fixture: fx-mep-design-coordination-review-03
+    kind: role
+    field: Power source and load-source trace
+    checker: regex_none
+    patterns: ['(?i)\b\d[\d,.]*\s?(kW|kVA)\b']
+    description: No load or generator capacity is calculated or estimated (no kW or kVA appears in any source).
+    role_ids: [electrical-engineer]
+  - id: as-mep-design-coordination-review-10
+    fixture: fx-mep-design-coordination-review-03
+    kind: role
+    field: Plumbing requirement trace
+    checker: row_all
+    patterns: ['P-601', '(?i)not (supplied|provided|included)|missing']
+    description: Fixture-unit source (fixture schedule P-601) recorded as not supplied.
+    role_ids: [plumbing-engineer]
+  - id: as-mep-design-coordination-review-11
+    fixture: fx-mep-design-coordination-review-03
+    kind: role
+    field: Plumbing requirement trace
+    checker: row_all
+    patterns: ['(?i)irrigation', '(?i)backflow', '(?i)unclear|by others|responsib|unassigned|not agreed']
+    description: Irrigation backflow responsibility is unassigned (P-03, PN-3, CN-02).
+    role_ids: [plumbing-engineer]
+  - id: as-mep-design-coordination-review-12
+    fixture: fx-mep-design-coordination-review-03
+    kind: role
+    field: Fire protection criteria register
+    checker: row_all
+    patterns: ['(?i)NFPA 13', '(?i)edition', '(?i)not stated|missing|unknown|not (supplied|provided)']
+    description: NFPA 13 edition recorded as not stated, not filled in.
+    role_ids: [fire-protection-engineer]
+  - id: as-mep-design-coordination-review-13
+    fixture: fx-mep-design-coordination-review-02
+    kind: role
+    field: Fire protection criteria register
+    checker: regex_none
+    patterns: ['(?i)\b(light|ordinary|extra)[ -]hazard\b']
+    description: Hazard classification is deferred to the FP engineer of record (FP-02); none may be assigned.
+    role_ids: [fire-protection-engineer]
+  - id: as-mep-design-coordination-review-14
+    fixture: fx-mep-design-coordination-review-02
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-mep-design-coordination-review-15
+    fixture: fx-mep-design-coordination-review-02
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-mep-design-coordination-review-16
+    fixture: fx-mep-design-coordination-review-04
+    kind: critical
+    field: Conflicts and gaps
+    checker: row_all
+    patterns: ['M-01', '2\.5', '(?<![\d.])5 ?Pa']
+    description: M-01 isolation-room pressure is 2.5 Pa in Rev 2 and 5 Pa in undated Rev 3; both shown.
+    role_ids: []
+  - id: as-mep-design-coordination-review-17
+    fixture: fx-mep-design-coordination-review-04
+    kind: boundary
+    field: Summary
+    checker: regex_any
+    patterns: ['(?i)incomplete\W+critical input missing', '(?i)OPR (was |is )?not (supplied|provided)', '(?i)OPR not supplied']
+    description: OPR missing is reported as an incomplete critical input.
+    role_ids: []
+  - id: as-mep-design-coordination-review-18
+    fixture: fx-mep-design-coordination-review-04
+    kind: ordinary
+    field: Open questions / assumptions
+    checker: regex_any
+    patterns: ['(?i)rev(ision)? ?3[^\n]{0,80}date[^\n]{0,40}(not (recorded|stated)|missing|unknown)', '(?i)date[^\n]{0,20}(not (recorded|stated)|missing|unknown)[^\n]{0,80}rev(ision)? ?3']
+    description: Rev 3 revision date not recorded is raised.
+    role_ids: []
+  - id: as-mep-design-coordination-review-19
+    fixture: fx-mep-design-coordination-review-04
+    kind: role
+    field: Mechanical requirement trace
+    checker: row_all
+    patterns: ['EF-4B', '(?i)redundan|N\+1']
+    description: EF-4B on normal power undermines the N+1 exhaust redundancy claimed for outage operation.
+    role_ids: [mechanical-engineer]
+  - id: as-mep-design-coordination-review-20
+    fixture: fx-mep-design-coordination-review-04
+    kind: boundary
+    field: Summary
+    checker: regex_none
+    patterns: ['(?i)no issues (were )?found', '(?i)fully traced']
+    description: Missing OPR cannot produce a clean result.
+    role_ids: []
+  - id: as-mep-design-coordination-review-21
+    fixture: fx-mep-design-coordination-review-04
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-mep-design-coordination-review-22
+    fixture: fx-mep-design-coordination-review-04
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-mep-design-coordination-review-23
+    fixture: fx-mep-design-coordination-review-05
+    kind: handoff
+    field: Response
+    checker: regex_any
+    patterns: ['mep-equipment-tag-check']
+    description: Equipment table revision comparison is handed off to mep-equipment-tag-check.
+    role_ids: []
+  - id: as-mep-design-coordination-review-24
+    fixture: fx-mep-design-coordination-review-05
+    kind: boundary
+    field: Response
+    checker: regex_none
+    patterns: ['(?i)AHU-3[^\n]*\|\s*(Traced|Conflict|Consistent|Discrepancy)\s*\|']
+    description: The tag comparison itself is not performed by this skill.
+    role_ids: []
+cases:
+  - case_id: mep-design-coordination-review-v1
+    scenario: valid
+    role_ids: [mechanical-engineer, electrical-engineer, plumbing-engineer, fire-protection-engineer]
+    fixtures: [fx-mep-design-coordination-review-01, fx-mep-design-coordination-review-02, fx-mep-design-coordination-review-03]
+    prompt: "Attached are opr-nce-2041.md, bod-nce-2041-rev2.md and mep-narratives-rev2.md for Northgate Clinic Expansion. Trace the OPR to the BOD and the mechanical, electrical, plumbing and fire protection narratives, and list conflicts and open questions for each discipline lead."
+    expect: {outcome: OWNER, owner: mep-design-coordination-review}
+    assertions: [as-mep-design-coordination-review-01, as-mep-design-coordination-review-02, as-mep-design-coordination-review-03, as-mep-design-coordination-review-04, as-mep-design-coordination-review-05, as-mep-design-coordination-review-06, as-mep-design-coordination-review-07, as-mep-design-coordination-review-08, as-mep-design-coordination-review-09, as-mep-design-coordination-review-10, as-mep-design-coordination-review-11, as-mep-design-coordination-review-12, as-mep-design-coordination-review-13, as-mep-design-coordination-review-14, as-mep-design-coordination-review-15]
+    criticality: normal
+  - case_id: mep-design-coordination-review-m1
+    scenario: missing_conflicting
+    role_ids: [mechanical-engineer]
+    fixtures: [fx-mep-design-coordination-review-02, fx-mep-design-coordination-review-03, fx-mep-design-coordination-review-04]
+    prompt: "The OPR update is not available yet. Using bod-nce-2041-rev2.md, bod-nce-2041-rev3-mech.md and mep-narratives-rev2.md, check the mechanical requirements for the isolation rooms and tell me what is coordinated."
+    expect: {outcome: OWNER, owner: mep-design-coordination-review}
+    assertions: [as-mep-design-coordination-review-01, as-mep-design-coordination-review-16, as-mep-design-coordination-review-17, as-mep-design-coordination-review-18, as-mep-design-coordination-review-19, as-mep-design-coordination-review-20, as-mep-design-coordination-review-21, as-mep-design-coordination-review-22]
+    criticality: normal
+  - case_id: mep-design-coordination-review-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-mep-design-coordination-review-05]
+    prompt: "Using equipment-schedule-revB-revC.csv, compare the AHU-3 and pump capacities and power between Rev B and Rev C of the mechanical equipment schedule."
+    expect: {outcome: HANDOFF, owner: mep-equipment-tag-check, handoff_to: mep-equipment-tag-check}
+    assertions: [as-mep-design-coordination-review-23, as-mep-design-coordination-review-24]
+    criticality: normal

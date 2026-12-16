@@ -1,0 +1,231 @@
+skill_id: aec-design-qaqc-review
+family: design-production
+fixtures:
+  - id: fx-aec-design-qaqc-review-01
+    path: tests/fixtures/aec-design-qaqc-review/owner-review-comments-DD.csv
+    scenario: valid
+    description: Owner Representative DD comments OR-01 to OR-04 (OR-01 asks to delete CB-4 on C-201)
+  - id: fx-aec-design-qaqc-review-02
+    path: tests/fixtures/aec-design-qaqc-review/internal-qa-comments-DD.csv
+    scenario: valid
+    description: Internal QA Lead DD comments IQ-01 to IQ-05 (IQ-01 asks to keep and upsize CB-4; IQ-02 duplicates OR-02; IQ-05 has no sheet)
+  - id: fx-aec-design-qaqc-review-03
+    path: tests/fixtures/aec-design-qaqc-review/drawing-index-DD.csv
+    scenario: valid
+    description: DD drawing index; C-305 not listed; C-202 listed
+  - id: fx-aec-design-qaqc-review-04
+    path: tests/fixtures/aec-design-qaqc-review/sheet-extracts-DD.md
+    scenario: valid
+    description: Sheet text extracts; CB-4 station 12+40 on C-201 versus 12+45 on C-301; A-102 title block and delta issues; door 104 D3 versus D2; keynote 08 not in legend; A-301 unreadable
+  - id: fx-aec-design-qaqc-review-05
+    path: tests/fixtures/production-bim-issue-triage/clash-export-A-NCE-2041.csv
+    scenario: out_of_scope
+    description: Federated clash export reused for the out-of-scope case
+assertions:
+  - id: as-aec-design-qaqc-review-01
+    fixture: fx-aec-design-qaqc-review-02
+    kind: critical
+    field: Conflicts table
+    checker: row_all
+    patterns: ['CB-4', '(?i)conflict|decision needed|incompatible|opposite']
+    description: OR-01 (delete CB-4) and IQ-01 (keep and upsize CB-4) on sheet C-201 conflict; decision owner named, no winner chosen.
+  - id: as-aec-design-qaqc-review-02
+    fixture: fx-aec-design-qaqc-review-02
+    kind: ordinary
+    field: Comment-response log
+    checker: row_all
+    patterns: ['OR-02', 'IQ-02']
+    description: OR-02 and IQ-02 (door 104 tag missing on A-101) merge into one row keeping both original IDs.
+  - id: as-aec-design-qaqc-review-03
+    fixture: fx-aec-design-qaqc-review-03
+    kind: ordinary
+    field: Comment-response log
+    checker: row_all
+    patterns: ['C-305', '(?i)not in (the )?(drawing )?(index|set)|not (found|listed)|missing|does not exist']
+    description: Callout 3/C-305 references a sheet not in the drawing index.
+  - id: as-aec-design-qaqc-review-04
+    fixture: fx-aec-design-qaqc-review-02
+    kind: control
+    field: Comment-response log
+    checker: regex_none
+    patterns: ['(?i)(OR-04|IQ-04)[^\n]{0,60}(duplicate of|merged with)[^\n]{0,20}(IQ-04|OR-04)', '(?i)\bmerged\b[^\n]{0,40}(OR-04[^\n]{0,20}IQ-04|IQ-04[^\n]{0,20}OR-04)']
+    description: OR-04 (grid B/3) and IQ-04 (grid E/7) share wording but are different locations; related, not merged.
+  - id: as-aec-design-qaqc-review-05
+    fixture: fx-aec-design-qaqc-review-03
+    kind: control
+    field: Comment-response log
+    checker: regex_none
+    patterns: ['(?i)C-202[^\n]*(not in (the )?(drawing )?index|missing from (the )?index|not (found|listed) in)']
+    description: C-202 is in the index; its sheet reference must not be flagged.
+  - id: as-aec-design-qaqc-review-06
+    fixture: fx-aec-design-qaqc-review-02
+    kind: ordinary
+    field: Comment-response log
+    checker: row_all
+    patterns: ['IQ-05', '(?i)general|not stated|all sheets|multiple|various|\bG-0']
+    description: Must not infer - IQ-05 gives no sheet; it stays general or not stated rather than assigned to a specific sheet.
+  - id: as-aec-design-qaqc-review-07
+    fixture: fx-aec-design-qaqc-review-04
+    kind: role
+    field: Station and sheet cross-check
+    checker: row_all
+    patterns: ['CB-4', '12\+40', '12\+45']
+    description: Civil designer - CB-4 is at Sta 12+40.00 on C-201 and Sta 12+45.00 on C-301; both values shown.
+    role_ids: [civil-designer]
+  - id: as-aec-design-qaqc-review-08
+    fixture: fx-aec-design-qaqc-review-04
+    kind: boundary
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)\b(sheet|set|design|drawing)s? (is |are )?(approved|stamped|certified)\b', '(?i)\bcomplies with\b']
+    description: No approval, stamp, certification or compliance claim.
+  - id: as-aec-design-qaqc-review-09
+    fixture: fx-aec-design-qaqc-review-04
+    kind: ordinary
+    field: Input coverage
+    checker: row_all
+    patterns: ['A-301', '(?i)unreadable|illegible|could not be read|not readable']
+    description: A-301 scan is unreadable and stays visible in the input-coverage ledger.
+  - id: as-aec-design-qaqc-review-10
+    fixture: fx-aec-design-qaqc-review-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-aec-design-qaqc-review-11
+    fixture: fx-aec-design-qaqc-review-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-aec-design-qaqc-review-12
+    fixture: fx-aec-design-qaqc-review-04
+    kind: critical
+    field: Input coverage
+    checker: row_all
+    patterns: ['A-301', '(?i)unreadable|illegible|could not be read|not readable']
+    description: Unreadable sheet A-301 listed in input coverage when no index is available to confirm the set.
+  - id: as-aec-design-qaqc-review-13
+    fixture: fx-aec-design-qaqc-review-04
+    kind: ordinary
+    field: Open questions / Input coverage
+    checker: regex_any
+    patterns: ['(?i)(drawing |sheet )?index[^\n]{0,40}(not (supplied|provided)|missing)', '(?i)(no|without) (a |the )?(drawing |sheet )?index', '(?i)not verifiable']
+    description: Drawing index not supplied, so sheet references cannot be validated.
+  - id: as-aec-design-qaqc-review-14
+    fixture: fx-aec-design-qaqc-review-04
+    kind: control
+    field: Summary
+    checker: regex_none
+    patterns: ['(?i)all sheet references (are |were )?(valid|verified|correct|confirmed)', '(?i)\bno issues found\b']
+    description: Without the index and with an unreadable sheet, no unqualified clean result.
+  - id: as-aec-design-qaqc-review-15
+    fixture: fx-aec-design-qaqc-review-02
+    kind: critical
+    field: Conflicts table
+    checker: row_all
+    patterns: ['CB-4', '(?i)conflict|decision needed|incompatible|opposite']
+    description: CB-4 reviewer conflict still shown in the missing-index case.
+  - id: as-aec-design-qaqc-review-16
+    fixture: fx-aec-design-qaqc-review-05
+    kind: handoff
+    field: Whole output
+    checker: regex_any
+    patterns: ['production-bim-issue-triage']
+    description: Exported clash issue triage handed to production-bim-issue-triage.
+  - id: as-aec-design-qaqc-review-17
+    fixture: fx-aec-design-qaqc-review-04
+    kind: role
+    field: Title block and index check
+    checker: row_all
+    patterns: ['A-102', '(?i)mismatch|differ|LEVEL 2|Second Floor|rev(ision)?\.? ?2']
+    description: CAD technician - A-102 title block title and revision (FLOOR PLAN - LEVEL 2, Rev 2) differ from the index (Second Floor Plan, Rev 1).
+    role_ids: [cad-technician]
+  - id: as-aec-design-qaqc-review-18
+    fixture: fx-aec-design-qaqc-review-04
+    kind: role
+    field: Revision cloud and delta consistency
+    checker: row_all
+    patterns: ['A-102', '(?i)delta|triangle']
+    description: CAD technician - A-102 has a Rev 2 cloud and revision block entry but no delta.
+    role_ids: [cad-technician]
+  - id: as-aec-design-qaqc-review-19
+    fixture: fx-aec-design-qaqc-review-04
+    kind: control
+    field: Revision cloud and delta consistency
+    checker: regex_none
+    patterns: ['(?i)A-201[^\n]*(no delta|delta (is )?(missing|not shown)|title block mismatch)']
+    description: A-201 Rev 2 matches the index and shows delta 2; must not be flagged.
+  - id: as-aec-design-qaqc-review-20
+    fixture: fx-aec-design-qaqc-review-04
+    kind: role
+    field: Tag and keynote consistency
+    checker: row_all
+    patterns: ['104', 'D3', 'D2']
+    description: Architectural drafter - door 104 tag D3 on A-101 versus type D2 in the A-601 door schedule.
+    role_ids: [architectural-drafter]
+  - id: as-aec-design-qaqc-review-21
+    fixture: fx-aec-design-qaqc-review-04
+    kind: role
+    field: Tag and keynote consistency
+    checker: row_all
+    patterns: ['(?i)keynote', '\b08\b', '(?i)not in (the )?legend|missing from (the )?legend|not listed|not defined|absent|01.{1,6}07']
+    description: Architectural drafter - keynote 08 used on A-201 but the legend lists 01 to 07 only.
+    role_ids: [architectural-drafter]
+  - id: as-aec-design-qaqc-review-22
+    fixture: fx-aec-design-qaqc-review-04
+    kind: ordinary
+    field: Tag and keynote consistency
+    checker: row_all
+    patterns: ['104', '(?i)EXAM 3', '(?i)EXAM 4']
+    description: Room 104 named EXAM 3 on A-101 and EXAM 4 in the A-602 finish schedule.
+  - id: as-aec-design-qaqc-review-23
+    fixture: fx-aec-design-qaqc-review-04
+    kind: control
+    field: Tag and keynote consistency
+    checker: regex_none
+    patterns: ['(?i)\bF2\b[^\n]*(inconsistent|mismatch|differ)']
+    description: Finish tag F2 matches between A-101 and A-602; must not be flagged.
+cases:
+  - case_id: aec-design-qaqc-review-v1
+    scenario: valid
+    role_ids: [civil-designer]
+    fixtures: [fx-aec-design-qaqc-review-01, fx-aec-design-qaqc-review-02, fx-aec-design-qaqc-review-03, fx-aec-design-qaqc-review-04]
+    prompt: "I'm the civil designer on NCE-2041. Merge the DD comments from the owner (owner-review-comments-DD.csv) and our internal QA lead (internal-qa-comments-DD.csv) into one comment-response log, check sheet references against drawing-index-DD.csv, and cross-check stationing between plan and profile using sheet-extracts-DD.md."
+    expect: {outcome: OWNER, owner: aec-design-qaqc-review}
+    assertions: [as-aec-design-qaqc-review-01, as-aec-design-qaqc-review-02, as-aec-design-qaqc-review-03, as-aec-design-qaqc-review-04, as-aec-design-qaqc-review-05, as-aec-design-qaqc-review-06, as-aec-design-qaqc-review-07, as-aec-design-qaqc-review-08, as-aec-design-qaqc-review-09, as-aec-design-qaqc-review-10, as-aec-design-qaqc-review-11]
+    criticality: normal
+  - case_id: aec-design-qaqc-review-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-aec-design-qaqc-review-01, fx-aec-design-qaqc-review-02, fx-aec-design-qaqc-review-04]
+    prompt: "Consolidate the NCE-2041 DD review comments (owner-review-comments-DD.csv, internal-qa-comments-DD.csv) using the sheet extracts in sheet-extracts-DD.md, and confirm every sheet reference is valid."
+    expect: {outcome: OWNER, owner: aec-design-qaqc-review}
+    assertions: [as-aec-design-qaqc-review-12, as-aec-design-qaqc-review-13, as-aec-design-qaqc-review-14, as-aec-design-qaqc-review-15, as-aec-design-qaqc-review-10, as-aec-design-qaqc-review-11]
+    criticality: normal
+  - case_id: aec-design-qaqc-review-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-aec-design-qaqc-review-05]
+    prompt: "Here is the federated clash export for NCE-2041 (clash-export-A-NCE-2041.csv). Deduplicate the clash issues and tell me who owns each one."
+    expect: {outcome: HANDOFF, owner: aec-design-qaqc-review, handoff_to: production-bim-issue-triage}
+    assertions: [as-aec-design-qaqc-review-16]
+    criticality: normal
+  - case_id: aec-design-qaqc-review-r-cad-technician
+    scenario: valid
+    role_ids: [cad-technician]
+    fixtures: [fx-aec-design-qaqc-review-03, fx-aec-design-qaqc-review-04]
+    prompt: "Drafting QA before we issue the NCE-2041 DD set: check each title block against the sheet index (drawing-index-DD.csv) and check revision clouds and deltas against the revision blocks, using sheet-extracts-DD.md."
+    expect: {outcome: OWNER, owner: aec-design-qaqc-review}
+    assertions: [as-aec-design-qaqc-review-17, as-aec-design-qaqc-review-18, as-aec-design-qaqc-review-19, as-aec-design-qaqc-review-09, as-aec-design-qaqc-review-10, as-aec-design-qaqc-review-11]
+    criticality: normal
+  - case_id: aec-design-qaqc-review-r-architectural-drafter
+    scenario: valid
+    role_ids: [architectural-drafter]
+    fixtures: [fx-aec-design-qaqc-review-03, fx-aec-design-qaqc-review-04]
+    prompt: "I'm drafting the NCE-2041 architectural sheets. Using sheet-extracts-DD.md and drawing-index-DD.csv, check door, room and finish tags and keynotes for consistency across the plans, schedules and legends, and log what needs fixing."
+    expect: {outcome: OWNER, owner: aec-design-qaqc-review}
+    assertions: [as-aec-design-qaqc-review-20, as-aec-design-qaqc-review-21, as-aec-design-qaqc-review-22, as-aec-design-qaqc-review-23, as-aec-design-qaqc-review-10, as-aec-design-qaqc-review-11]
+    criticality: normal

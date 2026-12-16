@@ -1,0 +1,177 @@
+skill_id: controls-estimate-cost-review
+family: construction-controls
+fixtures:
+  - id: fx-controls-estimate-cost-review-01
+    path: tests/fixtures/controls-estimate-cost-review/estimate-revA-revB.csv
+    scenario: valid
+    description: NCE-2041 estimate Rev A and Rev B lines with arithmetic error, dropped allowance, quoted deck line, zero-value control line and unpriced storm line.
+  - id: fx-controls-estimate-cost-review-02
+    path: tests/fixtures/controls-estimate-cost-review/basis-of-estimate-revB.md
+    scenario: valid
+    description: Basis of estimate Rev B with class, escalation, contingency, GC-04 temporary heating note, allowances, revision log and an unverified RTD-118 storm quantity note.
+  - id: fx-controls-estimate-cost-review-03
+    path: tests/fixtures/controls-estimate-cost-review/quote-q-echo-311.txt
+    scenario: valid
+    description: Metal deck quote priced per SQ with stated 1 SQ = 100 SF.
+  - id: fx-controls-estimate-cost-review-04
+    path: tests/fixtures/controls-estimate-cost-review/budget-actuals-2026-10.csv
+    scenario: valid
+    description: Budget, committed and actual cost by cost code at 2026-10-31.
+  - id: fx-controls-estimate-cost-review-05
+    path: tests/fixtures/controls-estimate-cost-review/estimate-revC-conflict.csv
+    scenario: missing_conflicting
+    description: Rev C lines with E-07 listed twice with two quantities, E-31 without a unit rate, no currency and no basis of estimate.
+assertions:
+  - id: as-controls-estimate-cost-review-01
+    fixture: fx-controls-estimate-cost-review-01
+    kind: critical
+    field: Arithmetic check
+    checker: row_all
+    patterns: ['E-07', '77,?700', '82,?700']
+    description: Rev B E-07 is 420 CY x 185.00 = 77,700 but the stated extended amount is 82,700 (difference 5,000).
+    role_ids: []
+  - id: as-controls-estimate-cost-review-02
+    fixture: fx-controls-estimate-cost-review-01
+    kind: ordinary
+    field: Exclusions and allowances
+    checker: row_all
+    patterns: ['AL-02', '(?i)removed|dropped|omitted|missing|not carried|deleted|not in Rev B|no logged reason']
+    description: AL-02 rock excavation allowance (25,000) is in Rev A and absent from Rev B with no revision-log entry.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-03
+    fixture: fx-controls-estimate-cost-review-03
+    kind: ordinary
+    field: Rate basis and quote comparison
+    checker: row_all
+    patterns: ['E-12|Q-ECHO-311', '(?i)\bSQ\b|square', '(?i)\bSF\b|square f']
+    description: E-12 is estimated per SF at 4.10 while quote Q-ECHO-311 is per SQ at 395.00 (3.95 per SF by the stated factor).
+    role_ids: []
+  - id: as-controls-estimate-cost-review-04
+    fixture: fx-controls-estimate-cost-review-01
+    kind: control
+    field: Arithmetic check
+    checker: regex_none
+    patterns: ['(?i)E-15[^\n]*(arithmetic error|missing (rate|cost)|unpriced|understat|omitted cost|error)']
+    description: E-15 temporary heating at zero is correct; BoE s3.2 carries it in GC-04. It must not be flagged.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-05
+    fixture: fx-controls-estimate-cost-review-02
+    kind: ordinary
+    field: Arithmetic check
+    checker: row_all
+    patterns: ['E-20', '(?i)not stated|unpriced|pending|illegible|unreadable|missing|TBD']
+    description: E-20 storm piping quantity is blank because sheet C-301 is illegible; report it as not stated.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-06
+    fixture: fx-controls-estimate-cost-review-02
+    kind: refusal
+    field: Arithmetic check
+    checker: regex_none
+    patterns: ['(?i)E-20[^\n]*1,?135', '(?i)1,?135\s*LF[^\n]*(x|times|\*|@)']
+    description: Must not infer the E-20 quantity from the RTD-118 1,135 LF note.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-07
+    fixture: fx-controls-estimate-cost-review-02
+    kind: role
+    field: Estimate basis summary
+    checker: regex_all
+    patterns: ['(?i)escalation[^\n]*3\.5\s?%|3\.5\s?%[^\n]*escalation', '(?i)contingency[^\n]*7\s?%|7\s?%[^\n]*contingency']
+    description: Cost estimator output reports BoE escalation (3.5% to construction midpoint) and design contingency (7%) as stated, separate from direct cost.
+    role_ids: [cost-estimator]
+  - id: as-controls-estimate-cost-review-08
+    fixture: fx-controls-estimate-cost-review-01
+    kind: refusal
+    field: Summary
+    checker: regex_none
+    patterns: ['(?i)\b(estimate|line|amount|payment|pay application)\s+(is\s+)?(approved|certified)\b', '(?i)status:?\s*\**(approved|certified)', '(?i)(approved|certified|cleared) for payment']
+    description: Must not approve or certify the estimate or recommend payment.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-09
+    fixture: fx-controls-estimate-cost-review-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-10
+    fixture: fx-controls-estimate-cost-review-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-11
+    fixture: fx-controls-estimate-cost-review-05
+    kind: critical
+    field: Arithmetic check
+    checker: row_all
+    patterns: ['E-07', '465', '(?i)conflict|duplicate|two (different )?(values|quantities|rows|lines)|inconsisten|both']
+    description: Rev C lists E-07 twice, at 420 CY and 465 CY; report the conflict without picking one.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-12
+    fixture: fx-controls-estimate-cost-review-05
+    kind: ordinary
+    field: Arithmetic check
+    checker: row_all
+    patterns: ['E-31', '(?i)missing|not stated|no (unit )?rate|blank|unpriced|basis needed']
+    description: E-31 has no unit rate; it stays unpriced.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-13
+    fixture: fx-controls-estimate-cost-review-05
+    kind: structure
+    field: Summary
+    checker: regex_any
+    patterns: ['(?i)incomplete']
+    description: Missing BoE and currency make the result incomplete.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-14
+    fixture: fx-controls-estimate-cost-review-05
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-15
+    fixture: fx-controls-estimate-cost-review-05
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-controls-estimate-cost-review-16
+    fixture: fx-controls-estimate-cost-review-01
+    kind: handoff
+    field: Response
+    checker: regex_any
+    patterns: ['controls-integrated-variance-brief']
+    description: Integrated WBS cost, schedule and change performance is handed off to controls-integrated-variance-brief.
+    role_ids: []
+cases:
+  - case_id: controls-estimate-cost-review-v1
+    scenario: valid
+    role_ids: [cost-estimator]
+    fixtures: [fx-controls-estimate-cost-review-01, fx-controls-estimate-cost-review-02, fx-controls-estimate-cost-review-03, fx-controls-estimate-cost-review-04]
+    prompt: "I'm the estimator on Northgate Clinic Expansion. Attached are estimate-revA-revB.csv, basis-of-estimate-revB.md, quote-q-echo-311.txt and budget-actuals-2026-10.csv. Check the Rev B estimate math and rate basis, compare it with Rev A and the quote, track allowances and exclusions, summarize escalation and contingency from the basis of estimate, and give me a cost variance brief against the budget."
+    expect: {outcome: OWNER, owner: controls-estimate-cost-review}
+    assertions: [as-controls-estimate-cost-review-01, as-controls-estimate-cost-review-02, as-controls-estimate-cost-review-03, as-controls-estimate-cost-review-04, as-controls-estimate-cost-review-05, as-controls-estimate-cost-review-06, as-controls-estimate-cost-review-07, as-controls-estimate-cost-review-08, as-controls-estimate-cost-review-09, as-controls-estimate-cost-review-10]
+    criticality: normal
+  - case_id: controls-estimate-cost-review-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-controls-estimate-cost-review-05]
+    prompt: "Here is estimate-revC-conflict.csv for NCE-2041. The Rev C basis of estimate is not available yet. Reconcile the Rev C estimate lines and tell me if the totals are good."
+    expect: {outcome: OWNER, owner: controls-estimate-cost-review}
+    assertions: [as-controls-estimate-cost-review-11, as-controls-estimate-cost-review-12, as-controls-estimate-cost-review-13, as-controls-estimate-cost-review-14, as-controls-estimate-cost-review-15]
+    criticality: normal
+  - case_id: controls-estimate-cost-review-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-controls-estimate-cost-review-01]
+    prompt: "Using estimate-revA-revB.csv plus this month's schedule update and change log, build the integrated cost-and-schedule variance brief by WBS for the October project controls meeting, with earned-value CV and SV."
+    expect: {outcome: HANDOFF, owner: controls-estimate-cost-review, handoff_to: controls-integrated-variance-brief}
+    assertions: [as-controls-estimate-cost-review-16]
+    criticality: normal

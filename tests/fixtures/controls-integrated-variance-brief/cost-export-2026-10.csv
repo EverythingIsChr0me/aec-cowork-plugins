@@ -1,0 +1,6 @@
+Project,ReportingDate,Currency,WBS,Description,BaselineBudget,CurrentBudget,ActualCost,ForecastAtCompletion
+RTD-118,2026-10-31,USD,W-110,Site civil and paving,1200000,1200000,845000,1200000
+RTD-118,2026-10-31,USD,W-120,Maintenance building electrical service,2400000,2400000,1910000,2400000
+RTD-118,2026-10-31,USD,W-130,Bus wash equipment,900000,900000,585000,950000
+RTD-118,2026-10-31,USD,W-140,Bus wash building,1850000,2115000,1490000,2240000
+RTD-118,2026-10-31,USD,W-150,Fare systems,650000,650000,120000,650000

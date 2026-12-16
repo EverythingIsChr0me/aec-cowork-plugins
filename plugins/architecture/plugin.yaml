@@ -1,0 +1,17 @@
+family: architecture
+status: prototype
+package:
+  id: 00000000-0000-4000-8000-000000000000
+  version: 0.1.0
+  name_short: Architecture for Cowork
+  name_full: Architecture for Cowork
+  description_short: Architectural program, finish register and design-review drafts.
+  description_full: Architecture source-grounded professional evidence prototypes. Live routing, practitioner value
+    and deployment readiness have not been established. Held candidates are not packaged. No professional determinations
+    or autonomous external actions.
+  developer_name: REPLACE-ME Your Firm Name
+  website_url: https://www.example.com/REPLACE-ME
+  privacy_url: https://www.example.com/REPLACE-ME/privacy
+  terms_url: https://www.example.com/REPLACE-ME/terms
+  accent_color: '#000000'
+  zip_name: architecture

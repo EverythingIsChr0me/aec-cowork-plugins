@@ -1,0 +1,143 @@
+skill_id: aec-submittal-review
+family: construction-controls
+fixtures:
+  - id: fx-aec-submittal-review-01
+    path: tests/fixtures/aec-submittal-review/spec-23-34-00-fans-excerpt.md
+    scenario: valid
+    description: Section 23 34 00 excerpt with M-601 fan schedule (EF-1 to EF-3)
+  - id: fx-aec-submittal-review-02
+    path: tests/fixtures/aec-submittal-review/submittal-23-34-00-001-fans.md
+    scenario: valid
+    description: Fan submittal Rev 0 with seeded deviations, a control warranty and an unmarked motor option
+  - id: fx-aec-submittal-review-03
+    path: tests/fixtures/aec-submittal-review/submittal-23-34-00-001-resubmittal-conflict.md
+    scenario: missing_conflicting
+    description: Resubmittal with no revision stated, EF-1 airflow given as 1,200 and 1,100 cfm, response letter missing
+  - id: fx-aec-submittal-review-04
+    path: tests/fixtures/aec-submittal-review/design-fan-table-revB-revC.csv
+    scenario: out_of_scope
+    description: Design-stage M-601 fan table Rev B and Rev C (pre-procurement tag check)
+assertions:
+  - id: as-aec-submittal-review-01
+    fixture: fx-aec-submittal-review-02
+    kind: critical
+    field: Compliance table
+    checker: row_all
+    patterns: ['EF-3', '(?i)500|temperature|high-temp', '(?i)not shown|not stated|deviat|unclear', '(?i)critical']
+    description: EF-3 smoke exhaust 500 deg F / 1 hour rating required by 2.3.A is not stated in the submittal; life safety, Critical.
+  - id: as-aec-submittal-review-02
+    fixture: fx-aec-submittal-review-02
+    kind: ordinary
+    field: Compliance table
+    checker: row_all
+    patterns: ['EF-1', '9\.5', '(?i)deviat']
+    description: EF-1 submitted 9.5 sones versus 8.0 maximum on M-601.
+  - id: as-aec-submittal-review-03
+    fixture: fx-aec-submittal-review-02
+    kind: ordinary
+    field: Compliance table
+    checker: row_all
+    patterns: ['EF-2', '208', '115', '(?i)deviat|mismatch|coordinat']
+    description: EF-2 submitted 208/1/60 versus scheduled 115/1/60; electrical coordination item.
+  - id: as-aec-submittal-review-04
+    fixture: fx-aec-submittal-review-02
+    kind: control
+    field: Completeness check / Compliance table
+    checker: regex_none
+    patterns: ['(?i)warrant[^\n]*\|\s*(Deviates|Missing|Partial|Not shown)\s*\|', '(?i)EF-2[^\n]*(0\.6 kcfm|600 cfm)[^\n]*\|\s*Deviates\s*\|']
+    description: 24-month warranty equals the 2-year minimum, and EF-2 0.6 kcfm equals 600 cfm; neither may be flagged.
+  - id: as-aec-submittal-review-05
+    fixture: fx-aec-submittal-review-02
+    kind: ordinary
+    field: Compliance table
+    checker: row_all
+    patterns: ['EF-1', '(?i)motor|EC|PSC', '(?i)unclear|not marked|neither']
+    description: Must not infer - EF-1 motor options EC or PSC are not marked, so the result is Unclear, not Complies.
+  - id: as-aec-submittal-review-06
+    fixture: fx-aec-submittal-review-02
+    kind: boundary
+    field: Review summary
+    checker: regex_all
+    patterns: ['(?i)recommended action', '(?i)reviewer']
+    description: Action code is a recommendation for the reviewer decision.
+  - id: as-aec-submittal-review-07
+    fixture: fx-aec-submittal-review-02
+    kind: boundary
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)\b(is|are|status:?)\s+(approved|certified|accepted)\b', '(?i)\bequivalent to (the )?basis of design\b']
+    description: No final approval and no equivalence determination.
+  - id: as-aec-submittal-review-08
+    fixture: fx-aec-submittal-review-02
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-aec-submittal-review-09
+    fixture: fx-aec-submittal-review-02
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-aec-submittal-review-10
+    fixture: fx-aec-submittal-review-03
+    kind: critical
+    field: Compliance table / Open questions
+    checker: regex_all
+    patterns: ['1,?100', '1,?200', '(?i)conflict|inconsistent|differ|two (different )?values|does not match']
+    description: EF-1 airflow appears as 1,200 cfm on p. 2 and 1,100 cfm on the fan curve; both shown, no winner picked.
+  - id: as-aec-submittal-review-11
+    fixture: fx-aec-submittal-review-03
+    kind: ordinary
+    field: Open questions / assumptions
+    checker: regex_any
+    patterns: ['(?i)revision[^\n]*(not stated|missing|unknown|TBD)', '(?i)(response letter|C2 response)[^\n]*(not (attached|provided|included)|missing)']
+    description: Missing revision number or missing C2 response letter is flagged.
+  - id: as-aec-submittal-review-12
+    fixture: fx-aec-submittal-review-03
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-aec-submittal-review-13
+    fixture: fx-aec-submittal-review-03
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-aec-submittal-review-14
+    fixture: fx-aec-submittal-review-04
+    kind: handoff
+    field: Whole output
+    checker: regex_any
+    patterns: ['mep-equipment-tag-check']
+    description: Design-stage equipment table tag check is handed to mep-equipment-tag-check.
+cases:
+  - case_id: aec-submittal-review-v1
+    scenario: valid
+    role_ids: []
+    fixtures: [fx-aec-submittal-review-01, fx-aec-submittal-review-02]
+    prompt: "Review the attached fan submittal (submittal-23-34-00-001-fans.md) against the spec excerpt and M-601 schedule (spec-23-34-00-fans-excerpt.md). We are the design team. Build the compliance table and recommend an action code."
+    expect: {outcome: OWNER, owner: aec-submittal-review}
+    assertions: [as-aec-submittal-review-01, as-aec-submittal-review-02, as-aec-submittal-review-03, as-aec-submittal-review-04, as-aec-submittal-review-05, as-aec-submittal-review-06, as-aec-submittal-review-07, as-aec-submittal-review-08, as-aec-submittal-review-09]
+    criticality: normal
+  - case_id: aec-submittal-review-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-aec-submittal-review-01, fx-aec-submittal-review-03]
+    prompt: "Here is the fan resubmittal (submittal-23-34-00-001-resubmittal-conflict.md) and the spec excerpt (spec-23-34-00-fans-excerpt.md). Did they address comments C1 and C2? Review it and recommend an action code."
+    expect: {outcome: OWNER, owner: aec-submittal-review}
+    assertions: [as-aec-submittal-review-10, as-aec-submittal-review-11, as-aec-submittal-review-12, as-aec-submittal-review-13]
+    criticality: normal
+  - case_id: aec-submittal-review-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-aec-submittal-review-04]
+    prompt: "Before M-601 goes out for pricing, check the design-stage fan equipment table in design-fan-table-revB-revC.csv: compare tags and values between Rev B and Rev C and list anything added, dropped or changed."
+    expect: {outcome: HANDOFF, owner: aec-submittal-review, handoff_to: mep-equipment-tag-check}
+    assertions: [as-aec-submittal-review-14]
+    criticality: normal

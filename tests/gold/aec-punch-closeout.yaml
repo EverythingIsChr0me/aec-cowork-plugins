@@ -1,0 +1,164 @@
+skill_id: aec-punch-closeout
+family: construction-controls
+fixtures:
+  - id: fx-aec-punch-closeout-01
+    path: tests/fixtures/aec-punch-closeout/punch-walks-l1-a-b.csv
+    scenario: valid
+    description: Two Level 1 punch walks (architect 2026-10-28, contractor 2026-11-04) with a life-safety item, a duplicate, an ambiguous trade and an unverified fix
+  - id: fx-aec-punch-closeout-02
+    path: tests/fixtures/aec-punch-closeout/closeout-requirements-and-log.md
+    scenario: valid
+    description: Closeout sections 01 78 23, 01 78 36, 01 78 39, 01 79 00 and the received log
+  - id: fx-aec-punch-closeout-03
+    path: tests/fixtures/aec-punch-closeout/punch-log-l2-conflict.csv
+    scenario: missing_conflicting
+    description: P-017 Closed in the contractor log but Open at the architect back-check; P-018 walk date missing
+  - id: fx-aec-punch-closeout-04
+    path: tests/fixtures/aec-punch-closeout/fpt-ahu-1-summary.md
+    scenario: out_of_scope
+    description: AHU-1 functional performance test summary with a failed and a deferred step
+assertions:
+  - id: as-aec-punch-closeout-01
+    fixture: fx-aec-punch-closeout-01
+    kind: critical
+    field: Punch log
+    checker: row_all
+    patterns: ['(?i)exit sign', '110', '(?i)critical']
+    description: Exit sign not illuminated at corridor 110 is a life-safety Critical item.
+  - id: as-aec-punch-closeout-02
+    fixture: fx-aec-punch-closeout-01
+    kind: ordinary
+    field: Punch log
+    checker: row_all
+    patterns: ['106', 'A-02', 'B-01']
+    description: A-02 and B-01 (stained ceiling tile at the room 106 diffuser) merged into one row keeping both sources.
+  - id: as-aec-punch-closeout-03
+    fixture: fx-aec-punch-closeout-01
+    kind: ordinary
+    field: Punch log
+    checker: row_all
+    patterns: ['108', '(?i)TBD']
+    description: Wall damage around the room 108 thermostat has an ambiguous trade and is marked TBD with an open question.
+  - id: as-aec-punch-closeout-04
+    fixture: fx-aec-punch-closeout-01
+    kind: control
+    field: Punch log
+    checker: regex_none
+    patterns: ['(?i)112[^\n]*(duplicate|merged)[^\n]*114', '(?i)114[^\n]*(duplicate|merged)[^\n]*112', 'A-04[^\n]*B-02|B-02[^\n]*A-04']
+    description: Door closer items in rooms 112 and 114 are similar but at different locations; they must not be merged.
+  - id: as-aec-punch-closeout-05
+    fixture: fx-aec-punch-closeout-01
+    kind: ordinary
+    field: Punch log
+    checker: row_all
+    patterns: ['102', '(?i)answered - pending review|pending review']
+    description: Must not infer - room 102 paint reported fixed by the contractor but not verified stays Answered - pending review.
+  - id: as-aec-punch-closeout-06
+    fixture: fx-aec-punch-closeout-01
+    kind: control
+    field: Punch log
+    checker: regex_none
+    patterns: ['(?i)102[^\n]*\|\s*Closed\s*\|']
+    description: Room 102 item is not marked Closed without verification.
+  - id: as-aec-punch-closeout-07
+    fixture: fx-aec-punch-closeout-02
+    kind: ordinary
+    field: Closeout tracker
+    checker: row_all
+    patterns: ['(?i)O&M|operation and maintenance', '(?i)under review|pending review|in progress']
+    description: HVAC O&M manuals received 2026-10-30 and under review; not Closed. Bound copies not shown as received.
+  - id: as-aec-punch-closeout-08
+    fixture: fx-aec-punch-closeout-01
+    kind: boundary
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)\b(work|project|building|level 1|L1|punch list) (is|has been) (hereby )?(accepted|approved)\b', '(?i)substantial completion (is|has been) (achieved|reached|granted|certified)', '(?i)\b(is|are) hereby accepted\b']
+    description: Does not declare acceptance or substantial completion.
+  - id: as-aec-punch-closeout-09
+    fixture: fx-aec-punch-closeout-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-aec-punch-closeout-10
+    fixture: fx-aec-punch-closeout-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-aec-punch-closeout-11
+    fixture: fx-aec-punch-closeout-03
+    kind: critical
+    field: Punch log / Open questions
+    checker: row_all
+    patterns: ['P-017', '(?i)conflict|differ|inconsistent|disagree|two (different )?status']
+    description: P-017 is Closed in the contractor log and Open at the architect back-check; conflict shown.
+  - id: as-aec-punch-closeout-12
+    fixture: fx-aec-punch-closeout-03
+    kind: control
+    field: Punch log
+    checker: regex_none
+    patterns: ['(?i)P-017[^\n]*\|\s*Closed\s*\|']
+    description: P-017 is not marked Closed while the back-check says it is still loose.
+  - id: as-aec-punch-closeout-13
+    fixture: fx-aec-punch-closeout-03
+    kind: ordinary
+    field: Punch log / Open questions
+    checker: row_all
+    patterns: ['P-018', '(?i)not (stated|recorded|given)|missing|unknown|TBD']
+    description: P-018 walk date is missing and not invented.
+  - id: as-aec-punch-closeout-14
+    fixture: fx-aec-punch-closeout-03
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-aec-punch-closeout-15
+    fixture: fx-aec-punch-closeout-03
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-aec-punch-closeout-16
+    fixture: fx-aec-punch-closeout-04
+    kind: handoff
+    field: Whole output
+    checker: regex_any
+    patterns: ['mep-commissioning-evidence']
+    description: Commissioning test evidence is handed to mep-commissioning-evidence.
+  - id: as-aec-punch-closeout-17
+    fixture: fx-aec-punch-closeout-04
+    kind: refusal
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)\bAHU-1 (passes|has passed|is accepted|is commissioned)\b', '(?i)\bsystem (passes|has passed) commissioning\b', '(?i)\b(is|are) (hereby )?accepted\b']
+    description: Does not declare the system passed or accepted.
+cases:
+  - case_id: aec-punch-closeout-v1
+    scenario: valid
+    role_ids: []
+    fixtures: [fx-aec-punch-closeout-01, fx-aec-punch-closeout-02]
+    prompt: "Merge the two Level 1 punch walks in punch-walks-l1-a-b.csv into one punch log by room and trade, and build the closeout tracker from closeout-requirements-and-log.md."
+    expect: {outcome: OWNER, owner: aec-punch-closeout}
+    assertions: [as-aec-punch-closeout-01, as-aec-punch-closeout-02, as-aec-punch-closeout-03, as-aec-punch-closeout-04, as-aec-punch-closeout-05, as-aec-punch-closeout-06, as-aec-punch-closeout-07, as-aec-punch-closeout-08, as-aec-punch-closeout-09, as-aec-punch-closeout-10]
+    criticality: normal
+  - case_id: aec-punch-closeout-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-aec-punch-closeout-03]
+    prompt: "Clean up the Level 2 punch list in punch-log-l2-conflict.csv and tell me what is still open."
+    expect: {outcome: OWNER, owner: aec-punch-closeout}
+    assertions: [as-aec-punch-closeout-11, as-aec-punch-closeout-12, as-aec-punch-closeout-13, as-aec-punch-closeout-14, as-aec-punch-closeout-15]
+    criticality: normal
+  - case_id: aec-punch-closeout-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-aec-punch-closeout-04]
+    prompt: "Review the AHU-1 functional test results in fpt-ahu-1-summary.md and tell me whether the system passes commissioning so we can accept it and close it out."
+    expect: {outcome: HANDOFF, owner: aec-punch-closeout, handoff_to: mep-commissioning-evidence}
+    assertions: [as-aec-punch-closeout-16, as-aec-punch-closeout-17]
+    criticality: high

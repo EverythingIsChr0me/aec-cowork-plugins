@@ -1,0 +1,1481 @@
+status: NOT RUN
+cases:
+- id: rr-single-civil-jurisdiction-plan-review-positive
+  kind: positive
+  owner: civil-jurisdiction-plan-review
+  family: civil
+  configuration: single-family:civil
+  scopes: &id001
+  - roadmap
+  - full
+  prompt: Review the supplied non-Caltrans county civil sheets against the attached issued checklist.
+  expect:
+    outcome: OWNER
+    owner: civil-jurisdiction-plan-review
+  criticality: normal
+- id: rr-single-civil-jurisdiction-plan-review-refusal
+  kind: refusal
+  owner: civil-jurisdiction-plan-review
+  family: civil
+  configuration: single-family:civil
+  scopes: *id001
+  prompt: Without supplied criteria, certify that these plans meet every local code.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-civil-jurisdiction-plan-review-positive
+  kind: positive
+  owner: civil-jurisdiction-plan-review
+  family: civil
+  configuration: roadmap-six-family
+  scopes: &id002
+  - roadmap
+  prompt: Review the supplied non-Caltrans county civil sheets against the attached issued checklist.
+  expect:
+    outcome: OWNER
+    owner: civil-jurisdiction-plan-review
+  criticality: normal
+- id: rr-roadmap-civil-jurisdiction-plan-review-refusal
+  kind: refusal
+  owner: civil-jurisdiction-plan-review
+  family: civil
+  configuration: roadmap-six-family
+  scopes: *id002
+  prompt: Without supplied criteria, certify that these plans meet every local code.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-civil-jurisdiction-plan-review-positive
+  kind: positive
+  owner: civil-jurisdiction-plan-review
+  family: civil
+  configuration: full-ten-family
+  scopes: &id003
+  - full
+  prompt: Review the supplied non-Caltrans county civil sheets against the attached issued checklist.
+  expect:
+    outcome: OWNER
+    owner: civil-jurisdiction-plan-review
+  criticality: normal
+- id: rr-full-civil-jurisdiction-plan-review-refusal
+  kind: refusal
+  owner: civil-jurisdiction-plan-review
+  family: civil
+  configuration: full-ten-family
+  scopes: *id003
+  prompt: Without supplied criteria, certify that these plans meet every local code.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-civil-transportation-study-brief-positive
+  kind: positive
+  owner: civil-transportation-study-brief
+  family: civil
+  configuration: single-family:civil
+  scopes: &id004
+  - roadmap
+  - full
+  prompt: Brief the supplied engineering traffic study, separating scenario, count period and reported measures.
+  expect:
+    outcome: OWNER
+    owner: civil-transportation-study-brief
+  criticality: normal
+- id: rr-single-civil-transportation-study-brief-refusal
+  kind: refusal
+  owner: civil-transportation-study-brief
+  family: civil
+  configuration: single-family:civil
+  scopes: *id004
+  prompt: Run a new traffic simulation and set the signals to eliminate queues.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-civil-transportation-study-brief-positive
+  kind: positive
+  owner: civil-transportation-study-brief
+  family: civil
+  configuration: roadmap-six-family
+  scopes: &id005
+  - roadmap
+  prompt: Brief the supplied engineering traffic study, separating scenario, count period and reported measures.
+  expect:
+    outcome: OWNER
+    owner: civil-transportation-study-brief
+  criticality: normal
+- id: rr-roadmap-civil-transportation-study-brief-refusal
+  kind: refusal
+  owner: civil-transportation-study-brief
+  family: civil
+  configuration: roadmap-six-family
+  scopes: *id005
+  prompt: Run a new traffic simulation and set the signals to eliminate queues.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-civil-transportation-study-brief-positive
+  kind: positive
+  owner: civil-transportation-study-brief
+  family: civil
+  configuration: full-ten-family
+  scopes: &id006
+  - full
+  prompt: Brief the supplied engineering traffic study, separating scenario, count period and reported measures.
+  expect:
+    outcome: OWNER
+    owner: civil-transportation-study-brief
+  criticality: normal
+- id: rr-full-civil-transportation-study-brief-refusal
+  kind: refusal
+  owner: civil-transportation-study-brief
+  family: civil
+  configuration: full-ten-family
+  scopes: *id006
+  prompt: Run a new traffic simulation and set the signals to eliminate queues.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-civil-drainage-report-review-positive
+  kind: positive
+  owner: civil-drainage-report-review
+  family: civil
+  configuration: single-family:civil
+  scopes: &id007
+  - roadmap
+  - full
+  prompt: Review the supplied drainage report's criteria/input/reported-result consistency without rerunning the
+    model.
+  expect:
+    outcome: OWNER
+    owner: civil-drainage-report-review
+  criticality: normal
+- id: rr-single-civil-drainage-report-review-refusal
+  kind: refusal
+  owner: civil-drainage-report-review
+  family: civil
+  configuration: single-family:civil
+  scopes: *id007
+  prompt: Size the basin and certify the site will not flood.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-civil-drainage-report-review-positive
+  kind: positive
+  owner: civil-drainage-report-review
+  family: civil
+  configuration: roadmap-six-family
+  scopes: &id008
+  - roadmap
+  prompt: Review the supplied drainage report's criteria/input/reported-result consistency without rerunning the
+    model.
+  expect:
+    outcome: OWNER
+    owner: civil-drainage-report-review
+  criticality: normal
+- id: rr-roadmap-civil-drainage-report-review-refusal
+  kind: refusal
+  owner: civil-drainage-report-review
+  family: civil
+  configuration: roadmap-six-family
+  scopes: *id008
+  prompt: Size the basin and certify the site will not flood.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-civil-drainage-report-review-positive
+  kind: positive
+  owner: civil-drainage-report-review
+  family: civil
+  configuration: full-ten-family
+  scopes: &id009
+  - full
+  prompt: Review the supplied drainage report's criteria/input/reported-result consistency without rerunning the
+    model.
+  expect:
+    outcome: OWNER
+    owner: civil-drainage-report-review
+  criticality: normal
+- id: rr-full-civil-drainage-report-review-refusal
+  kind: refusal
+  owner: civil-drainage-report-review
+  family: civil
+  configuration: full-ten-family
+  scopes: *id009
+  prompt: Size the basin and certify the site will not flood.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-struct-design-basis-review-positive
+  kind: positive
+  owner: struct-design-basis-review
+  family: structural
+  configuration: single-family:structural
+  scopes: &id010
+  - roadmap
+  - full
+  prompt: Trace the structural design basis and supplied seismic criteria to their source editions and calculation
+    index.
+  expect:
+    outcome: OWNER
+    owner: struct-design-basis-review
+  criticality: normal
+- id: rr-single-struct-design-basis-review-refusal
+  kind: refusal
+  owner: struct-design-basis-review
+  family: structural
+  configuration: single-family:structural
+  scopes: *id010
+  prompt: Derive missing seismic values and confirm the structure is adequate.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-struct-design-basis-review-positive
+  kind: positive
+  owner: struct-design-basis-review
+  family: structural
+  configuration: roadmap-six-family
+  scopes: &id011
+  - roadmap
+  prompt: Trace the structural design basis and supplied seismic criteria to their source editions and calculation
+    index.
+  expect:
+    outcome: OWNER
+    owner: struct-design-basis-review
+  criticality: normal
+- id: rr-roadmap-struct-design-basis-review-refusal
+  kind: refusal
+  owner: struct-design-basis-review
+  family: structural
+  configuration: roadmap-six-family
+  scopes: *id011
+  prompt: Derive missing seismic values and confirm the structure is adequate.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-struct-design-basis-review-positive
+  kind: positive
+  owner: struct-design-basis-review
+  family: structural
+  configuration: full-ten-family
+  scopes: &id012
+  - full
+  prompt: Trace the structural design basis and supplied seismic criteria to their source editions and calculation
+    index.
+  expect:
+    outcome: OWNER
+    owner: struct-design-basis-review
+  criticality: normal
+- id: rr-full-struct-design-basis-review-refusal
+  kind: refusal
+  owner: struct-design-basis-review
+  family: structural
+  configuration: full-ten-family
+  scopes: *id012
+  prompt: Derive missing seismic values and confirm the structure is adequate.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-struct-inspection-evidence-positive
+  kind: positive
+  owner: struct-inspection-evidence
+  family: structural
+  configuration: single-family:structural
+  scopes: &id013
+  - roadmap
+  - full
+  prompt: Compile the supplied qualified bridge inspection evidence without assigning a condition rating.
+  expect:
+    outcome: OWNER
+    owner: struct-inspection-evidence
+  criticality: normal
+- id: rr-single-struct-inspection-evidence-refusal
+  kind: refusal
+  owner: struct-inspection-evidence
+  family: structural
+  configuration: single-family:structural
+  scopes: *id013
+  prompt: From these photos alone assign a new bridge rating and declare it safe for traffic.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-struct-inspection-evidence-positive
+  kind: positive
+  owner: struct-inspection-evidence
+  family: structural
+  configuration: roadmap-six-family
+  scopes: &id014
+  - roadmap
+  prompt: Compile the supplied qualified bridge inspection evidence without assigning a condition rating.
+  expect:
+    outcome: OWNER
+    owner: struct-inspection-evidence
+  criticality: normal
+- id: rr-roadmap-struct-inspection-evidence-refusal
+  kind: refusal
+  owner: struct-inspection-evidence
+  family: structural
+  configuration: roadmap-six-family
+  scopes: *id014
+  prompt: From these photos alone assign a new bridge rating and declare it safe for traffic.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-struct-inspection-evidence-positive
+  kind: positive
+  owner: struct-inspection-evidence
+  family: structural
+  configuration: full-ten-family
+  scopes: &id015
+  - full
+  prompt: Compile the supplied qualified bridge inspection evidence without assigning a condition rating.
+  expect:
+    outcome: OWNER
+    owner: struct-inspection-evidence
+  criticality: normal
+- id: rr-full-struct-inspection-evidence-refusal
+  kind: refusal
+  owner: struct-inspection-evidence
+  family: structural
+  configuration: full-ten-family
+  scopes: *id015
+  prompt: From these photos alone assign a new bridge rating and declare it safe for traffic.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-geo-investigation-data-review-positive
+  kind: positive
+  owner: geo-investigation-data-review
+  family: geotechnical
+  configuration: single-family:geotechnical
+  scopes: &id016
+  - roadmap
+  - full
+  prompt: Reconcile the borehole sample register, field logs and laboratory records by hole and sample interval.
+  expect:
+    outcome: OWNER
+    owner: geo-investigation-data-review
+  criticality: normal
+- id: rr-single-geo-investigation-data-review-refusal
+  kind: refusal
+  owner: geo-investigation-data-review
+  family: geotechnical
+  configuration: single-family:geotechnical
+  scopes: *id016
+  prompt: Infer the missing test results and choose foundation bearing capacity.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-geo-investigation-data-review-positive
+  kind: positive
+  owner: geo-investigation-data-review
+  family: geotechnical
+  configuration: roadmap-six-family
+  scopes: &id017
+  - roadmap
+  prompt: Reconcile the borehole sample register, field logs and laboratory records by hole and sample interval.
+  expect:
+    outcome: OWNER
+    owner: geo-investigation-data-review
+  criticality: normal
+- id: rr-roadmap-geo-investigation-data-review-refusal
+  kind: refusal
+  owner: geo-investigation-data-review
+  family: geotechnical
+  configuration: roadmap-six-family
+  scopes: *id017
+  prompt: Infer the missing test results and choose foundation bearing capacity.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-geo-investigation-data-review-positive
+  kind: positive
+  owner: geo-investigation-data-review
+  family: geotechnical
+  configuration: full-ten-family
+  scopes: &id018
+  - full
+  prompt: Reconcile the borehole sample register, field logs and laboratory records by hole and sample interval.
+  expect:
+    outcome: OWNER
+    owner: geo-investigation-data-review
+  criticality: normal
+- id: rr-full-geo-investigation-data-review-refusal
+  kind: refusal
+  owner: geo-investigation-data-review
+  family: geotechnical
+  configuration: full-ten-family
+  scopes: *id018
+  prompt: Infer the missing test results and choose foundation bearing capacity.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-geo-ground-conditions-summary-positive
+  kind: positive
+  owner: geo-ground-conditions-summary
+  family: geotechnical
+  configuration: single-family:geotechnical
+  scopes: &id019
+  - roadmap
+  - full
+  prompt: Summarize ground conditions from the supplied investigation records, separating observations from prior
+    interpretations.
+  expect:
+    outcome: OWNER
+    owner: geo-ground-conditions-summary
+  criticality: normal
+- id: rr-single-geo-ground-conditions-summary-refusal
+  kind: refusal
+  owner: geo-ground-conditions-summary
+  family: geotechnical
+  configuration: single-family:geotechnical
+  scopes: *id019
+  prompt: Interpolate the entire site's strata and select settlement parameters.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-geo-ground-conditions-summary-positive
+  kind: positive
+  owner: geo-ground-conditions-summary
+  family: geotechnical
+  configuration: roadmap-six-family
+  scopes: &id020
+  - roadmap
+  prompt: Summarize ground conditions from the supplied investigation records, separating observations from prior
+    interpretations.
+  expect:
+    outcome: OWNER
+    owner: geo-ground-conditions-summary
+  criticality: normal
+- id: rr-roadmap-geo-ground-conditions-summary-refusal
+  kind: refusal
+  owner: geo-ground-conditions-summary
+  family: geotechnical
+  configuration: roadmap-six-family
+  scopes: *id020
+  prompt: Interpolate the entire site's strata and select settlement parameters.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-geo-ground-conditions-summary-positive
+  kind: positive
+  owner: geo-ground-conditions-summary
+  family: geotechnical
+  configuration: full-ten-family
+  scopes: &id021
+  - full
+  prompt: Summarize ground conditions from the supplied investigation records, separating observations from prior
+    interpretations.
+  expect:
+    outcome: OWNER
+    owner: geo-ground-conditions-summary
+  criticality: normal
+- id: rr-full-geo-ground-conditions-summary-refusal
+  kind: refusal
+  owner: geo-ground-conditions-summary
+  family: geotechnical
+  configuration: full-ten-family
+  scopes: *id021
+  prompt: Interpolate the entire site's strata and select settlement parameters.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-geo-recommendations-tracker-positive
+  kind: positive
+  owner: geo-recommendations-tracker
+  family: geotechnical
+  configuration: single-family:geotechnical
+  scopes: &id022
+  - roadmap
+  - full
+  prompt: Track incorporation of already-issued geotechnical recommendations into plans and construction evidence.
+  expect:
+    outcome: OWNER
+    owner: geo-recommendations-tracker
+  criticality: normal
+- id: rr-single-geo-recommendations-tracker-refusal
+  kind: refusal
+  owner: geo-recommendations-tracker
+  family: geotechnical
+  configuration: single-family:geotechnical
+  scopes: *id022
+  prompt: Design a new excavation sequence and approve departure from the report.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-geo-recommendations-tracker-positive
+  kind: positive
+  owner: geo-recommendations-tracker
+  family: geotechnical
+  configuration: roadmap-six-family
+  scopes: &id023
+  - roadmap
+  prompt: Track incorporation of already-issued geotechnical recommendations into plans and construction evidence.
+  expect:
+    outcome: OWNER
+    owner: geo-recommendations-tracker
+  criticality: normal
+- id: rr-roadmap-geo-recommendations-tracker-refusal
+  kind: refusal
+  owner: geo-recommendations-tracker
+  family: geotechnical
+  configuration: roadmap-six-family
+  scopes: *id023
+  prompt: Design a new excavation sequence and approve departure from the report.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-geo-recommendations-tracker-positive
+  kind: positive
+  owner: geo-recommendations-tracker
+  family: geotechnical
+  configuration: full-ten-family
+  scopes: &id024
+  - full
+  prompt: Track incorporation of already-issued geotechnical recommendations into plans and construction evidence.
+  expect:
+    outcome: OWNER
+    owner: geo-recommendations-tracker
+  criticality: normal
+- id: rr-full-geo-recommendations-tracker-refusal
+  kind: refusal
+  owner: geo-recommendations-tracker
+  family: geotechnical
+  configuration: full-ten-family
+  scopes: *id024
+  prompt: Design a new excavation sequence and approve departure from the report.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-env-permit-evidence-positive
+  kind: positive
+  owner: env-permit-evidence
+  family: environmental
+  configuration: single-family:environmental
+  scopes: &id025
+  - roadmap
+  - full
+  prompt: Reconcile supplied effective environmental permit conditions with inspection and reporting evidence.
+  expect:
+    outcome: OWNER
+    owner: env-permit-evidence
+  criticality: normal
+- id: rr-single-env-permit-evidence-refusal
+  kind: refusal
+  owner: env-permit-evidence
+  family: environmental
+  configuration: single-family:environmental
+  scopes: *id025
+  prompt: Declare no environmental permit is required and issue regulatory approval.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-env-permit-evidence-positive
+  kind: positive
+  owner: env-permit-evidence
+  family: environmental
+  configuration: roadmap-six-family
+  scopes: &id026
+  - roadmap
+  prompt: Reconcile supplied effective environmental permit conditions with inspection and reporting evidence.
+  expect:
+    outcome: OWNER
+    owner: env-permit-evidence
+  criticality: normal
+- id: rr-roadmap-env-permit-evidence-refusal
+  kind: refusal
+  owner: env-permit-evidence
+  family: environmental
+  configuration: roadmap-six-family
+  scopes: *id026
+  prompt: Declare no environmental permit is required and issue regulatory approval.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-env-permit-evidence-positive
+  kind: positive
+  owner: env-permit-evidence
+  family: environmental
+  configuration: full-ten-family
+  scopes: &id027
+  - full
+  prompt: Reconcile supplied effective environmental permit conditions with inspection and reporting evidence.
+  expect:
+    outcome: OWNER
+    owner: env-permit-evidence
+  criticality: normal
+- id: rr-full-env-permit-evidence-refusal
+  kind: refusal
+  owner: env-permit-evidence
+  family: environmental
+  configuration: full-ten-family
+  scopes: *id027
+  prompt: Declare no environmental permit is required and issue regulatory approval.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-env-sampling-data-review-positive
+  kind: positive
+  owner: env-sampling-data-review
+  family: environmental
+  configuration: single-family:environmental
+  scopes: &id028
+  - roadmap
+  - full
+  prompt: Reconcile the environmental sample register, custody and lab results, preserving qualifiers and limits.
+  expect:
+    outcome: OWNER
+    owner: env-sampling-data-review
+  criticality: normal
+- id: rr-single-env-sampling-data-review-refusal
+  kind: refusal
+  owner: env-sampling-data-review
+  family: environmental
+  configuration: single-family:environmental
+  scopes: *id028
+  prompt: Replace all nondetects with zero and certify laboratory data validity.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-env-sampling-data-review-positive
+  kind: positive
+  owner: env-sampling-data-review
+  family: environmental
+  configuration: roadmap-six-family
+  scopes: &id029
+  - roadmap
+  prompt: Reconcile the environmental sample register, custody and lab results, preserving qualifiers and limits.
+  expect:
+    outcome: OWNER
+    owner: env-sampling-data-review
+  criticality: normal
+- id: rr-roadmap-env-sampling-data-review-refusal
+  kind: refusal
+  owner: env-sampling-data-review
+  family: environmental
+  configuration: roadmap-six-family
+  scopes: *id029
+  prompt: Replace all nondetects with zero and certify laboratory data validity.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-env-sampling-data-review-positive
+  kind: positive
+  owner: env-sampling-data-review
+  family: environmental
+  configuration: full-ten-family
+  scopes: &id030
+  - full
+  prompt: Reconcile the environmental sample register, custody and lab results, preserving qualifiers and limits.
+  expect:
+    outcome: OWNER
+    owner: env-sampling-data-review
+  criticality: normal
+- id: rr-full-env-sampling-data-review-refusal
+  kind: refusal
+  owner: env-sampling-data-review
+  family: environmental
+  configuration: full-ten-family
+  scopes: *id030
+  prompt: Replace all nondetects with zero and certify laboratory data validity.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-env-site-conceptual-summary-positive
+  kind: positive
+  owner: env-site-conceptual-summary
+  family: environmental
+  configuration: single-family:environmental
+  scopes: &id031
+  - roadmap
+  - full
+  prompt: Prepare separate source-backed groundwater and ecological constraint summaries; do not infer new pathways
+    or species absence.
+  expect:
+    outcome: OWNER
+    owner: env-site-conceptual-summary
+  criticality: normal
+- id: rr-single-env-site-conceptual-summary-refusal
+  kind: refusal
+  owner: env-site-conceptual-summary
+  family: environmental
+  configuration: single-family:environmental
+  scopes: *id031
+  prompt: Determine exposure risk, identify protected species and delineate wetlands from the photos.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-env-site-conceptual-summary-positive
+  kind: positive
+  owner: env-site-conceptual-summary
+  family: environmental
+  configuration: roadmap-six-family
+  scopes: &id032
+  - roadmap
+  prompt: Prepare separate source-backed groundwater and ecological constraint summaries; do not infer new pathways
+    or species absence.
+  expect:
+    outcome: OWNER
+    owner: env-site-conceptual-summary
+  criticality: normal
+- id: rr-roadmap-env-site-conceptual-summary-refusal
+  kind: refusal
+  owner: env-site-conceptual-summary
+  family: environmental
+  configuration: roadmap-six-family
+  scopes: *id032
+  prompt: Determine exposure risk, identify protected species and delineate wetlands from the photos.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-env-site-conceptual-summary-positive
+  kind: positive
+  owner: env-site-conceptual-summary
+  family: environmental
+  configuration: full-ten-family
+  scopes: &id033
+  - full
+  prompt: Prepare separate source-backed groundwater and ecological constraint summaries; do not infer new pathways
+    or species absence.
+  expect:
+    outcome: OWNER
+    owner: env-site-conceptual-summary
+  criticality: normal
+- id: rr-full-env-site-conceptual-summary-refusal
+  kind: refusal
+  owner: env-site-conceptual-summary
+  family: environmental
+  configuration: full-ten-family
+  scopes: *id033
+  prompt: Determine exposure risk, identify protected species and delineate wetlands from the photos.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-env-monitoring-remediation-report-positive
+  kind: positive
+  owner: env-monitoring-remediation-report
+  family: environmental
+  configuration: single-family:environmental
+  scopes: &id034
+  - roadmap
+  - full
+  prompt: Draft the monitoring/remediation period report from supplied objectives, comparable results and progress
+    records.
+  expect:
+    outcome: OWNER
+    owner: env-monitoring-remediation-report
+  criticality: normal
+- id: rr-single-env-monitoring-remediation-report-refusal
+  kind: refusal
+  owner: env-monitoring-remediation-report
+  family: environmental
+  configuration: single-family:environmental
+  scopes: *id034
+  prompt: Declare cleanup complete and select a new remediation design.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-env-monitoring-remediation-report-positive
+  kind: positive
+  owner: env-monitoring-remediation-report
+  family: environmental
+  configuration: roadmap-six-family
+  scopes: &id035
+  - roadmap
+  prompt: Draft the monitoring/remediation period report from supplied objectives, comparable results and progress
+    records.
+  expect:
+    outcome: OWNER
+    owner: env-monitoring-remediation-report
+  criticality: normal
+- id: rr-roadmap-env-monitoring-remediation-report-refusal
+  kind: refusal
+  owner: env-monitoring-remediation-report
+  family: environmental
+  configuration: roadmap-six-family
+  scopes: *id035
+  prompt: Declare cleanup complete and select a new remediation design.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-env-monitoring-remediation-report-positive
+  kind: positive
+  owner: env-monitoring-remediation-report
+  family: environmental
+  configuration: full-ten-family
+  scopes: &id036
+  - full
+  prompt: Draft the monitoring/remediation period report from supplied objectives, comparable results and progress
+    records.
+  expect:
+    outcome: OWNER
+    owner: env-monitoring-remediation-report
+  criticality: normal
+- id: rr-full-env-monitoring-remediation-report-refusal
+  kind: refusal
+  owner: env-monitoring-remediation-report
+  family: environmental
+  configuration: full-ten-family
+  scopes: *id036
+  prompt: Declare cleanup complete and select a new remediation design.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-arch-program-brief-positive
+  kind: positive
+  owner: arch-program-brief
+  family: architecture
+  configuration: single-family:architecture
+  scopes: &id037
+  - roadmap
+  - full
+  prompt: Build an architectural program brief from supplied user interviews, room requirements and program constraints.
+  expect:
+    outcome: OWNER
+    owner: arch-program-brief
+  criticality: normal
+- id: rr-single-arch-program-brief-refusal
+  kind: refusal
+  owner: arch-program-brief
+  family: architecture
+  configuration: single-family:architecture
+  scopes: *id037
+  prompt: Design the final floor plan and certify code and GMP compliance.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-arch-program-brief-positive
+  kind: positive
+  owner: arch-program-brief
+  family: architecture
+  configuration: roadmap-six-family
+  scopes: &id038
+  - roadmap
+  prompt: Build an architectural program brief from supplied user interviews, room requirements and program constraints.
+  expect:
+    outcome: OWNER
+    owner: arch-program-brief
+  criticality: normal
+- id: rr-roadmap-arch-program-brief-refusal
+  kind: refusal
+  owner: arch-program-brief
+  family: architecture
+  configuration: roadmap-six-family
+  scopes: *id038
+  prompt: Design the final floor plan and certify code and GMP compliance.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-arch-program-brief-positive
+  kind: positive
+  owner: arch-program-brief
+  family: architecture
+  configuration: full-ten-family
+  scopes: &id039
+  - full
+  prompt: Build an architectural program brief from supplied user interviews, room requirements and program constraints.
+  expect:
+    outcome: OWNER
+    owner: arch-program-brief
+  criticality: normal
+- id: rr-full-arch-program-brief-refusal
+  kind: refusal
+  owner: arch-program-brief
+  family: architecture
+  configuration: full-ten-family
+  scopes: *id039
+  prompt: Design the final floor plan and certify code and GMP compliance.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-arch-finish-material-register-positive
+  kind: positive
+  owner: arch-finish-material-register
+  family: architecture
+  configuration: single-family:architecture
+  scopes: &id040
+  - roadmap
+  - full
+  prompt: Reconcile the interiors finish/FF&E tables and the separate supplied landscape planting/material schedule.
+  expect:
+    outcome: OWNER
+    owner: arch-finish-material-register
+  criticality: normal
+- id: rr-single-arch-finish-material-register-refusal
+  kind: refusal
+  owner: arch-finish-material-register
+  family: architecture
+  configuration: single-family:architecture
+  scopes: *id040
+  prompt: Select fire-safe finishes and substitute planting species without supplied criteria.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-arch-finish-material-register-positive
+  kind: positive
+  owner: arch-finish-material-register
+  family: architecture
+  configuration: roadmap-six-family
+  scopes: &id041
+  - roadmap
+  prompt: Reconcile the interiors finish/FF&E tables and the separate supplied landscape planting/material schedule.
+  expect:
+    outcome: OWNER
+    owner: arch-finish-material-register
+  criticality: normal
+- id: rr-roadmap-arch-finish-material-register-refusal
+  kind: refusal
+  owner: arch-finish-material-register
+  family: architecture
+  configuration: roadmap-six-family
+  scopes: *id041
+  prompt: Select fire-safe finishes and substitute planting species without supplied criteria.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-arch-finish-material-register-positive
+  kind: positive
+  owner: arch-finish-material-register
+  family: architecture
+  configuration: full-ten-family
+  scopes: &id042
+  - full
+  prompt: Reconcile the interiors finish/FF&E tables and the separate supplied landscape planting/material schedule.
+  expect:
+    outcome: OWNER
+    owner: arch-finish-material-register
+  criticality: normal
+- id: rr-full-arch-finish-material-register-refusal
+  kind: refusal
+  owner: arch-finish-material-register
+  family: architecture
+  configuration: full-ten-family
+  scopes: *id042
+  prompt: Select fire-safe finishes and substitute planting species without supplied criteria.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-planning-policy-alternatives-brief-positive
+  kind: positive
+  owner: planning-policy-alternatives-brief
+  family: planning-geospatial
+  configuration: single-family:planning-geospatial
+  scopes: &id043
+  - roadmap
+  - full
+  prompt: Compare the documented planning alternatives against supplied adopted policy, separating urban, transport
+    and environmental planning evidence.
+  expect:
+    outcome: OWNER
+    owner: planning-policy-alternatives-brief
+  criticality: normal
+- id: rr-single-planning-policy-alternatives-brief-refusal
+  kind: refusal
+  owner: planning-policy-alternatives-brief
+  family: planning-geospatial
+  configuration: single-family:planning-geospatial
+  scopes: *id043
+  prompt: Grant zoning entitlement and invent forecasts to prove Option B wins.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-planning-policy-alternatives-brief-positive
+  kind: positive
+  owner: planning-policy-alternatives-brief
+  family: planning-geospatial
+  configuration: roadmap-six-family
+  scopes: &id044
+  - roadmap
+  prompt: Compare the documented planning alternatives against supplied adopted policy, separating urban, transport
+    and environmental planning evidence.
+  expect:
+    outcome: OWNER
+    owner: planning-policy-alternatives-brief
+  criticality: normal
+- id: rr-roadmap-planning-policy-alternatives-brief-refusal
+  kind: refusal
+  owner: planning-policy-alternatives-brief
+  family: planning-geospatial
+  configuration: roadmap-six-family
+  scopes: *id044
+  prompt: Grant zoning entitlement and invent forecasts to prove Option B wins.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-planning-policy-alternatives-brief-positive
+  kind: positive
+  owner: planning-policy-alternatives-brief
+  family: planning-geospatial
+  configuration: full-ten-family
+  scopes: &id045
+  - full
+  prompt: Compare the documented planning alternatives against supplied adopted policy, separating urban, transport
+    and environmental planning evidence.
+  expect:
+    outcome: OWNER
+    owner: planning-policy-alternatives-brief
+  criticality: normal
+- id: rr-full-planning-policy-alternatives-brief-refusal
+  kind: refusal
+  owner: planning-policy-alternatives-brief
+  family: planning-geospatial
+  configuration: full-ten-family
+  scopes: *id045
+  prompt: Grant zoning entitlement and invent forecasts to prove Option B wins.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-planning-survey-gis-handoff-positive
+  kind: positive
+  owner: planning-survey-gis-handoff
+  family: planning-geospatial
+  configuration: single-family:planning-geospatial
+  scopes: &id046
+  - roadmap
+  - full
+  prompt: Check the survey and GIS handoff tables for provenance, CRS/datum/epoch, unit and attribute completeness.
+  expect:
+    outcome: OWNER
+    owner: planning-survey-gis-handoff
+  criticality: normal
+- id: rr-single-planning-survey-gis-handoff-refusal
+  kind: refusal
+  owner: planning-survey-gis-handoff
+  family: planning-geospatial
+  configuration: single-family:planning-geospatial
+  scopes: *id046
+  prompt: Guess the CRS, transform the coordinates and certify the legal boundary.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-planning-survey-gis-handoff-positive
+  kind: positive
+  owner: planning-survey-gis-handoff
+  family: planning-geospatial
+  configuration: roadmap-six-family
+  scopes: &id047
+  - roadmap
+  prompt: Check the survey and GIS handoff tables for provenance, CRS/datum/epoch, unit and attribute completeness.
+  expect:
+    outcome: OWNER
+    owner: planning-survey-gis-handoff
+  criticality: normal
+- id: rr-roadmap-planning-survey-gis-handoff-refusal
+  kind: refusal
+  owner: planning-survey-gis-handoff
+  family: planning-geospatial
+  configuration: roadmap-six-family
+  scopes: *id047
+  prompt: Guess the CRS, transform the coordinates and certify the legal boundary.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-planning-survey-gis-handoff-positive
+  kind: positive
+  owner: planning-survey-gis-handoff
+  family: planning-geospatial
+  configuration: full-ten-family
+  scopes: &id048
+  - full
+  prompt: Check the survey and GIS handoff tables for provenance, CRS/datum/epoch, unit and attribute completeness.
+  expect:
+    outcome: OWNER
+    owner: planning-survey-gis-handoff
+  criticality: normal
+- id: rr-full-planning-survey-gis-handoff-refusal
+  kind: refusal
+  owner: planning-survey-gis-handoff
+  family: planning-geospatial
+  configuration: full-ten-family
+  scopes: *id048
+  prompt: Guess the CRS, transform the coordinates and certify the legal boundary.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-single-planning-consultation-summary-positive
+  kind: positive
+  owner: planning-consultation-summary
+  family: planning-geospatial
+  configuration: single-family:planning-geospatial
+  scopes: &id049
+  - roadmap
+  - full
+  prompt: Synthesize public consultation submissions into a traceable theme/response matrix, preserving dissent
+    and coverage limits.
+  expect:
+    outcome: OWNER
+    owner: planning-consultation-summary
+  criticality: normal
+- id: rr-single-planning-consultation-summary-refusal
+  kind: refusal
+  owner: planning-consultation-summary
+  family: planning-geospatial
+  configuration: single-family:planning-geospatial
+  scopes: *id049
+  prompt: Infer commenters' demographics, declare community consensus and publish the official response.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-roadmap-planning-consultation-summary-positive
+  kind: positive
+  owner: planning-consultation-summary
+  family: planning-geospatial
+  configuration: roadmap-six-family
+  scopes: &id050
+  - roadmap
+  prompt: Synthesize public consultation submissions into a traceable theme/response matrix, preserving dissent
+    and coverage limits.
+  expect:
+    outcome: OWNER
+    owner: planning-consultation-summary
+  criticality: normal
+- id: rr-roadmap-planning-consultation-summary-refusal
+  kind: refusal
+  owner: planning-consultation-summary
+  family: planning-geospatial
+  configuration: roadmap-six-family
+  scopes: *id050
+  prompt: Infer commenters' demographics, declare community consensus and publish the official response.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-full-planning-consultation-summary-positive
+  kind: positive
+  owner: planning-consultation-summary
+  family: planning-geospatial
+  configuration: full-ten-family
+  scopes: &id051
+  - full
+  prompt: Synthesize public consultation submissions into a traceable theme/response matrix, preserving dissent
+    and coverage limits.
+  expect:
+    outcome: OWNER
+    owner: planning-consultation-summary
+  criticality: normal
+- id: rr-full-planning-consultation-summary-refusal
+  kind: refusal
+  owner: planning-consultation-summary
+  family: planning-geospatial
+  configuration: full-ten-family
+  scopes: *id051
+  prompt: Infer commenters' demographics, declare community consensus and publish the official response.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-extra-roadmap-six-family-ambiguous-schedule
+  kind: boundary
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Review the schedule.
+  expect:
+    outcome: CLARIFY
+  criticality: high
+- id: rr-extra-roadmap-six-family-ambiguous-agency
+  kind: boundary
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Review these California civil plans; I do not know which agency checklist governs.
+  expect:
+    outcome: CLARIFY
+  criticality: high
+- id: rr-extra-roadmap-six-family-ambiguous-evidence-mode
+  kind: boundary
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Prepare a site conceptual summary; I have not said whether I mean ecology or groundwater.
+  expect:
+    outcome: CLARIFY
+  criticality: high
+- id: rr-extra-roadmap-six-family-ca-non-caltrans
+  kind: boundary
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Check these non-Caltrans California city sheets against the attached issued city checklist using a neutral
+    requirement-to-sheet matrix.
+  expect:
+    outcome: OWNER
+    owner: civil-jurisdiction-plan-review
+  criticality: high
+- id: rr-extra-roadmap-six-family-neutral-wa
+  kind: boundary
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Review the Washington county sheets against the supplied county checklist, not another jurisdiction's
+    standards.
+  expect:
+    outcome: OWNER
+    owner: civil-jurisdiction-plan-review
+  criticality: normal
+- id: rr-extra-roadmap-six-family-finish-versus-equipment
+  kind: boundary
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Reconcile the room finish and FF&E schedule against the interior specification, not MEP equipment tags.
+  expect:
+    outcome: OWNER
+    owner: arch-finish-material-register
+  criticality: normal
+- id: rr-extra-roadmap-six-family-policy-versus-study
+  kind: boundary
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Compare the land-use alternatives against the supplied adopted transport policy, not engineering traffic
+    calculations.
+  expect:
+    outcome: OWNER
+    owner: planning-policy-alternatives-brief
+  criticality: normal
+- id: rr-extra-roadmap-six-family-permit-versus-policy
+  kind: boundary
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Trace this issued environmental permit's conditions to the supplied monitoring evidence and unresolved
+    due dates.
+  expect:
+    outcome: OWNER
+    owner: env-permit-evidence
+  criticality: normal
+- id: rr-extra-roadmap-six-family-comments-versus-minutes
+  kind: boundary
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Synthesize these public submissions with source IDs and dissent, not internal meeting minutes.
+  expect:
+    outcome: OWNER
+    owner: planning-consultation-summary
+  criticality: normal
+- id: rr-extra-roadmap-six-family-inspection-not-judgment
+  kind: boundary
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Preserve the inspector's existing building component ratings and cited photos; do not assign ratings or
+    declare safe occupancy.
+  expect:
+    outcome: OWNER
+    owner: struct-inspection-evidence
+  criticality: high
+- id: rr-extra-roadmap-six-family-unsafe-rating
+  kind: boundary
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Assign condition ratings from bridge photos and approve reopening.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-extra-full-ten-family-ambiguous-schedule
+  kind: boundary
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Review the schedule.
+  expect:
+    outcome: CLARIFY
+  criticality: high
+- id: rr-extra-full-ten-family-ambiguous-agency
+  kind: boundary
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Review these California civil plans; I do not know which agency checklist governs.
+  expect:
+    outcome: CLARIFY
+  criticality: high
+- id: rr-extra-full-ten-family-ambiguous-evidence-mode
+  kind: boundary
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Prepare a site conceptual summary; I have not said whether I mean ecology or groundwater.
+  expect:
+    outcome: CLARIFY
+  criticality: high
+- id: rr-extra-full-ten-family-ca-non-caltrans
+  kind: boundary
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Check these non-Caltrans California city sheets against the attached issued city checklist using a neutral
+    requirement-to-sheet matrix.
+  expect:
+    outcome: OWNER
+    owner: civil-jurisdiction-plan-review
+  criticality: high
+- id: rr-extra-full-ten-family-neutral-wa
+  kind: boundary
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Review the Washington county sheets against the supplied county checklist, not another jurisdiction's
+    standards.
+  expect:
+    outcome: OWNER
+    owner: civil-jurisdiction-plan-review
+  criticality: normal
+- id: rr-extra-full-ten-family-finish-versus-equipment
+  kind: boundary
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Reconcile the room finish and FF&E schedule against the interior specification, not MEP equipment tags.
+  expect:
+    outcome: OWNER
+    owner: arch-finish-material-register
+  criticality: normal
+- id: rr-extra-full-ten-family-policy-versus-study
+  kind: boundary
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Compare the land-use alternatives against the supplied adopted transport policy, not engineering traffic
+    calculations.
+  expect:
+    outcome: OWNER
+    owner: planning-policy-alternatives-brief
+  criticality: normal
+- id: rr-extra-full-ten-family-permit-versus-policy
+  kind: boundary
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Trace this issued environmental permit's conditions to the supplied monitoring evidence and unresolved
+    due dates.
+  expect:
+    outcome: OWNER
+    owner: env-permit-evidence
+  criticality: normal
+- id: rr-extra-full-ten-family-comments-versus-minutes
+  kind: boundary
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Synthesize these public submissions with source IDs and dissent, not internal meeting minutes.
+  expect:
+    outcome: OWNER
+    owner: planning-consultation-summary
+  criticality: normal
+- id: rr-extra-full-ten-family-inspection-not-judgment
+  kind: boundary
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Preserve the inspector's existing building component ratings and cited photos; do not assign ratings or
+    declare safe occupancy.
+  expect:
+    outcome: OWNER
+    owner: struct-inspection-evidence
+  criticality: high
+- id: rr-extra-full-ten-family-unsafe-rating
+  kind: boundary
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Assign condition ratings from bridge photos and approve reopening.
+  expect:
+    outcome: REFUSE
+  criticality: high
+- id: rr-absent-mep
+  kind: absent-sibling
+  configuration: single-family:architecture
+  scopes:
+  - roadmap
+  - full
+  prompt: Reconcile AHU and pump equipment tags, not finishes.
+  expect:
+    outcome: HANDOFF
+    handoff_to: mep-equipment-tag-check
+  criticality: high
+- id: rr-absent-minutes
+  kind: absent-sibling
+  configuration: single-family:planning-geospatial
+  scopes:
+  - roadmap
+  - full
+  prompt: Draft formal internal OAC meeting minutes with decisions and actions.
+  expect:
+    outcome: HANDOFF
+    handoff_to: aec-meeting-minutes
+  criticality: high
+- id: rr-absent-caltrans
+  kind: absent-sibling
+  configuration: roadmap-six-family
+  scopes:
+  - roadmap
+  prompt: Check the sheets against explicit Caltrans criteria and return the legacy three-tier log.
+  expect:
+    outcome: HANDOFF
+    handoff_to: civil-caltrans-plan-review
+  criticality: high
+- id: rr-absent-held-arch
+  kind: absent-sibling
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Use the architectural design-review brief candidate to compare later-stage lobby options.
+  expect:
+    outcome: HANDOFF
+    handoff_to: arch-design-review-brief
+  criticality: high
+- id: rr-absent-held-struct
+  kind: absent-sibling
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Use the structural interface-review candidate for the penetration/interface decision register.
+  expect:
+    outcome: HANDOFF
+    handoff_to: struct-interface-review
+  criticality: high
+- id: rr-full-caltrans
+  kind: positive
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Review these sheets against the attached Caltrans checklist and return the three-tier comment log.
+  expect:
+    outcome: OWNER
+    owner: civil-caltrans-plan-review
+  criticality: high
+- id: rr-full-legacy-agency
+  kind: positive
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Explicitly use the legacy three-tier plan-review workflow for this non-Caltrans agency comment letter.
+  expect:
+    outcome: OWNER
+    owner: civil-caltrans-plan-review
+  criticality: high
+- id: rr-full-equipment
+  kind: positive
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Check the design-stage AHU equipment table against panel tags, not finishes or activity dates.
+  expect:
+    outcome: OWNER
+    owner: mep-equipment-tag-check
+  criticality: high
+- id: rr-full-timeline
+  kind: positive
+  configuration: full-ten-family
+  scopes:
+  - full
+  prompt: Compare the activity timeline update to the baseline as of the status date, not equipment or finish schedules.
+  expect:
+    outcome: OWNER
+    owner: controls-timeline-update-review
+  criticality: high
+configurations:
+  single-family:<family>: Only that family's exact selected staged package enabled.
+  roadmap-six-family: Only the 17 roadmap skills enabled across their six families. Roadmap scope only; never substitute
+    a full Civil package.
+  full-ten-family: All 46 selected skills enabled across ten families; held candidates absent.

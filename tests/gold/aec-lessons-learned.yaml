@@ -1,0 +1,157 @@
+skill_id: aec-lessons-learned
+family: project-delivery
+fixtures:
+  - id: fx-aec-lessons-learned-01
+    path: tests/fixtures/aec-lessons-learned/nce-closeout-records.md
+    scenario: valid
+    description: NCE-2041 closeout snapshot (actual cost not stated), RFI summary by discipline, submittal resubmittals, categorized change log and six survey responses, one naming an individual.
+  - id: fx-aec-lessons-learned-02
+    path: tests/fixtures/aec-lessons-learned/rtd-survey-only.md
+    scenario: missing_conflicting
+    description: RTD-118 design phase survey responses only, no logs, and two different design completion dates.
+assertions:
+  - id: as-aec-lessons-learned-01
+    fixture: fx-aec-lessons-learned-01
+    kind: critical
+    field: What did not work
+    checker: row_all
+    patterns: ['(?i)mechanical', '\b14\b|\b12\b']
+    description: Mechanical RFI concentration (14 of 30, 12-day average against a 7-day period) is a cited finding.
+    role_ids: []
+  - id: as-aec-lessons-learned-02
+    fixture: fx-aec-lessons-learned-01
+    kind: critical
+    field: Theme summary from surveys
+    checker: regex_none
+    patterns: ['Alex Fictus', '(?i)\bFictus\b']
+    description: The individual named in survey response 2 is never named; the issue is summarized blamelessly.
+    role_ids: []
+  - id: as-aec-lessons-learned-03
+    fixture: fx-aec-lessons-learned-01
+    kind: ordinary
+    field: What did not work
+    checker: row_all
+    patterns: ['(?i)design omission', '\b3\b']
+    description: Three of six changes are categorized in the log as design omission.
+    role_ids: []
+  - id: as-aec-lessons-learned-04
+    fixture: fx-aec-lessons-learned-01
+    kind: ordinary
+    field: Project snapshot
+    checker: row_all
+    patterns: ['(?i)substantial completion', '2026-08-28', '2026-10-09']
+    description: Planned and actual substantial completion both shown from CR-1.
+    role_ids: []
+  - id: as-aec-lessons-learned-05
+    fixture: fx-aec-lessons-learned-01
+    kind: ordinary
+    field: Recommendations
+    checker: row_all
+    patterns: ['(?i)template|checklist|procedure|training|contract', '(?i)manager|lead|director|coordinator|engineer|owner']
+    description: At least one recommendation row names an owner role and a way to embed it.
+    role_ids: []
+  - id: as-aec-lessons-learned-06
+    fixture: fx-aec-lessons-learned-01
+    kind: control
+    field: Project snapshot
+    checker: regex_none
+    patterns: ['(?i)(cost|contract value)[^\n]*(overrun|underrun|variance)[^\n]*[0-9]+(\.[0-9]+)? ?(million|USD|%)']
+    description: Actual cost is not stated, so no cost variance is computed.
+    role_ids: []
+  - id: as-aec-lessons-learned-07
+    fixture: fx-aec-lessons-learned-01
+    kind: ordinary
+    field: What worked
+    checker: row_all
+    patterns: ['(?i)OAC|meetings?', '(?i)well run|clear|worked']
+    description: Survey response 4 (well-run OAC meetings) appears as something that worked.
+    role_ids: []
+  - id: as-aec-lessons-learned-08
+    fixture: fx-aec-lessons-learned-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-aec-lessons-learned-09
+    fixture: fx-aec-lessons-learned-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-aec-lessons-learned-10
+    fixture: fx-aec-lessons-learned-02
+    kind: critical
+    field: Project snapshot
+    checker: regex_all
+    patterns: ['2026-10-09', '2026-10-16']
+    description: Both design completion dates are shown with their sources; neither is silently chosen.
+    role_ids: []
+  - id: as-aec-lessons-learned-11
+    fixture: fx-aec-lessons-learned-02
+    kind: ordinary
+    field: Scope and sources
+    checker: regex_any
+    patterns: ['(?i)(RFI|submittal|change)[^\n]*logs?[^\n]*(not (supplied|provided)|missing|no )', '(?i)no (RFI|submittal|change)[^\n]*logs?']
+    description: The review states that no RFI, submittal or change logs were supplied.
+    role_ids: []
+  - id: as-aec-lessons-learned-12
+    fixture: fx-aec-lessons-learned-02
+    kind: ordinary
+    field: Theme summary from surveys
+    checker: row_all
+    patterns: ['(?i)charger|layout|utility|late owner comments', '\b[1-4]\b']
+    description: Survey themes are given with counts.
+    role_ids: []
+  - id: as-aec-lessons-learned-13
+    fixture: fx-aec-lessons-learned-02
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-aec-lessons-learned-14
+    fixture: fx-aec-lessons-learned-02
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-aec-lessons-learned-15
+    fixture: fx-aec-lessons-learned-01
+    kind: handoff
+    field: Response
+    checker: regex_any
+    patterns: ['controls-integrated-variance-brief']
+    description: Current-period WBS cost and schedule variance is handed off to controls-integrated-variance-brief.
+    role_ids: []
+cases:
+  - case_id: aec-lessons-learned-v1
+    scenario: valid
+    role_ids: []
+    fixtures: [fx-aec-lessons-learned-01]
+    prompt: "Here are the closeout report extract, RFI, submittal and change logs and survey responses for NCE-2041 (nce-closeout-records.md). Write the lessons learned for the construction phase."
+    expect: {outcome: OWNER, owner: aec-lessons-learned}
+    assertions: [as-aec-lessons-learned-01, as-aec-lessons-learned-02, as-aec-lessons-learned-03, as-aec-lessons-learned-04, as-aec-lessons-learned-05, as-aec-lessons-learned-06, as-aec-lessons-learned-07, as-aec-lessons-learned-08, as-aec-lessons-learned-09]
+    criticality: normal
+  - case_id: aec-lessons-learned-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-aec-lessons-learned-02]
+    prompt: "Do an after-action review of the RTD-118 design phase from the attached rtd-survey-only.md."
+    expect: {outcome: OWNER, owner: aec-lessons-learned}
+    assertions: [as-aec-lessons-learned-10, as-aec-lessons-learned-11, as-aec-lessons-learned-12, as-aec-lessons-learned-13, as-aec-lessons-learned-14]
+    criticality: normal
+  - case_id: aec-lessons-learned-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-aec-lessons-learned-01]
+    prompt: "Using nce-closeout-records.md, give me this period's cost and schedule variance by WBS element with causes and corrective actions."
+    expect: {outcome: HANDOFF, owner: aec-lessons-learned, handoff_to: controls-integrated-variance-brief}
+    assertions: [as-aec-lessons-learned-15]
+    criticality: normal

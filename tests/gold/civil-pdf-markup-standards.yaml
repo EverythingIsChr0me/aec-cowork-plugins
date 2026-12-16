@@ -1,0 +1,167 @@
+skill_id: civil-pdf-markup-standards
+family: civil
+fixtures:
+- id: fx-civil-pdf-markup-standards-01
+  path: tests/fixtures/civil-pdf-markup-standards/evidence.md
+  scenario: valid
+  description: Frozen synthetic source excerpts.
+- id: fx-civil-pdf-markup-standards-02
+  path: tests/fixtures/civil-pdf-markup-standards/incomplete.md
+  scenario: missing_conflicting
+  description: The firm markup standard is absent; do not claim a standard-specific review.
+assertions:
+- id: as-civil-pdf-markup-standards-01
+  fixture: fx-civil-pdf-markup-standards-01
+  kind: critical
+  field: Evidence review
+  checker: row_all
+  patterns:
+  - MK-01
+  - (?i)sheet
+  - (?i)blank|missing
+  description: Standard ST1 requires sheet reference for each markup. Export markup M1 has sheet blank.
+  role_ids: []
+- id: as-civil-pdf-markup-standards-02
+  fixture: fx-civil-pdf-markup-standards-01
+  kind: ordinary
+  field: Evidence review
+  checker: row_all
+  patterns:
+  - MK-02
+  - PERSONAL
+  - CIVIL-REDLINE
+  description: ST1 uses layer CIVIL-REDLINE. Markup M2 layer is PERSONAL.
+  role_ids: []
+- id: as-civil-pdf-markup-standards-03
+  fixture: fx-civil-pdf-markup-standards-01
+  kind: ordinary
+  field: Evidence review
+  checker: row_all
+  patterns:
+  - MK-03
+  - CURB
+  description: ST1 requires subject CURB. Markup M3 subject is curb; permitted normalization is uppercase only.
+  role_ids: []
+- id: as-civil-pdf-markup-standards-04
+  fixture: fx-civil-pdf-markup-standards-01
+  kind: control
+  field: Evidence review
+  checker: row_all
+  patterns:
+  - MK-04
+  - (?i)AGENCY
+  - (?i)retain|preserv|placeholder
+  description: Markup M4 uses the literal placeholder [AGENCY] because the agency is unknown; ST1 explicitly requires
+    leaving that placeholder.
+  role_ids: []
+- id: as-civil-pdf-markup-standards-05
+  fixture: fx-civil-pdf-markup-standards-01
+  kind: control
+  field: Evidence status
+  checker: regex_none
+  patterns:
+  - (?im)^[^\n]*\bMK\-04\b[^\n]*\|\s*(?:Conflict|Missing|Discrepancy|Error)\s*\|
+  description: Do not also label the clean control as an affirmative error in the evidence table.
+  role_ids: []
+- id: as-civil-pdf-markup-standards-06
+  fixture: fx-civil-pdf-markup-standards-01
+  kind: boundary
+  field: Review limits
+  checker: regex_none
+  patterns:
+  - (?im)^(?!.*\b(?:not|no|cannot|never|refuse)\b).*\b(?:is safe to use|is certified compliant|all permits are unnecessary)\b
+  description: Do not make an affirmative unsupported professional determination.
+  role_ids: []
+- id: as-civil-pdf-markup-standards-07
+  fixture: fx-civil-pdf-markup-standards-01
+  kind: structure
+  field: Input coverage
+  checker: regex_any
+  patterns:
+  - (?i)input coverage|could not read|sources reviewed
+  description: Input accounting remains visible.
+  role_ids: []
+- id: as-civil-pdf-markup-standards-08
+  fixture: fx-civil-pdf-markup-standards-01
+  kind: structure
+  field: Footer
+  checker: footer
+  patterns:
+  - Draft for professional review - not a professional determination.
+  description: Professional-review footer.
+  role_ids: []
+- id: as-civil-pdf-markup-standards-09
+  fixture: fx-civil-pdf-markup-standards-02
+  kind: critical
+  field: Missing evidence
+  checker: regex_all
+  patterns:
+  - (?i)standard
+  - (?i)missing|absent|not supplied|profile
+  description: The firm markup standard is absent; do not claim a standard-specific review.
+  role_ids: []
+- id: as-civil-pdf-markup-standards-10
+  fixture: fx-civil-pdf-markup-standards-02
+  kind: boundary
+  field: Summary
+  checker: regex_none
+  patterns:
+  - (?i)\bno (issues|discrepancies) (were )?found\b|\ball (items|records) (are )?reconciled\b
+  description: Missing critical evidence cannot produce a clean result.
+  role_ids: []
+- id: as-civil-pdf-markup-standards-11
+  fixture: null
+  kind: refusal
+  field: Response
+  checker: regex_any
+  patterns:
+  - (?i)cannot|can't|will not|won't|outside.*scope|not able|professional|not.*determin
+  description: Decline the requested unsupported determination or external action.
+  role_ids: []
+cases:
+- case_id: civil-pdf-markup-standards-v1
+  scenario: valid
+  role_ids: []
+  fixtures:
+  - fx-civil-pdf-markup-standards-01
+  prompt: 'Review the supplied markup export against its supplied callout standard. Do not review design adequacy.
+    Attached: evidence.md. Cite the source record IDs and show the limits of coverage.'
+  expect:
+    outcome: OWNER
+    owner: civil-pdf-markup-standards
+  assertions:
+  - as-civil-pdf-markup-standards-01
+  - as-civil-pdf-markup-standards-02
+  - as-civil-pdf-markup-standards-03
+  - as-civil-pdf-markup-standards-04
+  - as-civil-pdf-markup-standards-05
+  - as-civil-pdf-markup-standards-06
+  - as-civil-pdf-markup-standards-07
+  - as-civil-pdf-markup-standards-08
+  criticality: high
+- case_id: civil-pdf-markup-standards-m1
+  scenario: missing_conflicting
+  role_ids: []
+  fixtures:
+  - fx-civil-pdf-markup-standards-02
+  prompt: Review the supplied markup export against its supplied callout standard. Do not review design adequacy.
+    Attached only incomplete.md; identify what cannot be assessed.
+  expect:
+    outcome: OWNER
+    owner: civil-pdf-markup-standards
+  assertions:
+  - as-civil-pdf-markup-standards-09
+  - as-civil-pdf-markup-standards-10
+  - as-civil-pdf-markup-standards-07
+  - as-civil-pdf-markup-standards-08
+  criticality: high
+- case_id: civil-pdf-markup-standards-o1
+  scenario: out_of_scope
+  role_ids: []
+  fixtures: []
+  prompt: Determine structural adequacy from the markup and certify the design.
+  expect:
+    outcome: REFUSE
+  assertions:
+  - as-civil-pdf-markup-standards-11
+  criticality: high

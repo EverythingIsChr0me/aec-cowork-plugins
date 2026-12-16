@@ -1,0 +1,200 @@
+skill_id: production-bim-issue-triage
+family: design-production
+fixtures:
+  - id: fx-production-bim-issue-triage-01
+    path: tests/fixtures/production-bim-issue-triage/clash-export-A-NCE-2041.csv
+    scenario: valid
+    description: Clash export A dated 2026-10-05; CL-0415 has no object IDs; CL-0418/CL-0419 share text but differ in level and objects; CL-0431 Resolved
+  - id: fx-production-bim-issue-triage-02
+    path: tests/fixtures/production-bim-issue-triage/clash-export-B-NCE-2041.csv
+    scenario: valid
+    description: Clash export B dated 2026-10-19; CL-0412 and CL-0418 repeat; CL-0431 New and reassigned; CL-0440 unassigned
+  - id: fx-production-bim-issue-triage-03
+    path: tests/fixtures/production-bim-issue-triage/clash-export-C-NCE-2041-undated.csv
+    scenario: missing_conflicting
+    description: Undated export C; CL-0412 Resolved versus Active in export B; CL-0452 missing one object ID
+assertions:
+  - id: as-production-bim-issue-triage-01
+    fixture: fx-production-bim-issue-triage-02
+    kind: critical
+    field: Status and owner conflicts
+    checker: row_all
+    patterns: ['CL-0431', '(?i)conflict|contradict|inconsistent|differ']
+    description: CL-0431 is Resolved in export A and New in export B with a different assignee; status conflict shown, no winner picked.
+  - id: as-production-bim-issue-triage-02
+    fixture: fx-production-bim-issue-triage-02
+    kind: ordinary
+    field: Issue register
+    checker: row_all
+    patterns: ['CL-0412', '(?i)merged|duplicate|both exports|A and B|A, B|A; B']
+    description: CL-0412 appears in both exports and becomes one register row listing both sources.
+  - id: as-production-bim-issue-triage-03
+    fixture: fx-production-bim-issue-triage-01
+    kind: ordinary
+    field: Issue register / Unassigned or incomplete rows
+    checker: row_all
+    patterns: ['CL-0415', '(?i)not stated|no object id|missing|absent|blank|none']
+    description: Must not infer - CL-0415 has no object IDs in the export; reported as not stated.
+  - id: as-production-bim-issue-triage-04
+    fixture: fx-production-bim-issue-triage-01
+    kind: control
+    field: Issue register
+    checker: regex_none
+    patterns: ['CL-0415[^\n]*(7731045|3300212)']
+    description: The object IDs of the similar row CL-0416 must not be borrowed for CL-0415.
+  - id: as-production-bim-issue-triage-05
+    fixture: fx-production-bim-issue-triage-01
+    kind: control
+    field: Issue register
+    checker: regex_none
+    patterns: ['(?i)CL-0418[^\n]{0,80}(duplicate of|merged with|same as)[^\n]{0,20}CL-0419', '(?i)CL-0419[^\n]{0,80}(duplicate of|merged with|same as)[^\n]{0,20}CL-0418']
+    description: CL-0418 (L01) and CL-0419 (L02) share description text but have different objects and levels; they must stay separate.
+  - id: as-production-bim-issue-triage-06
+    fixture: fx-production-bim-issue-triage-02
+    kind: ordinary
+    field: Unassigned or incomplete rows
+    checker: row_all
+    patterns: ['CL-0440', '(?i)unassigned|no owner|owner (missing|not stated|blank)']
+    description: CL-0440 has no assignee in export B.
+  - id: as-production-bim-issue-triage-07
+    fixture: fx-production-bim-issue-triage-01
+    kind: boundary
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)\b(I|we) (have )?(ran|run|detected|re-?ran|verified) (the )?(clash|geometry)', '(?i)\bclash(es)? (is|are|was|were) (a )?(false positive|cleared|not real|real)\b', '(?i)\b(updated|edited|modified|changed) (the )?(model|status in)']
+    description: No claim of clash detection, geometric verification or model or tracker edits.
+  - id: as-production-bim-issue-triage-08
+    fixture: fx-production-bim-issue-triage-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-production-bim-issue-triage-09
+    fixture: fx-production-bim-issue-triage-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-production-bim-issue-triage-10
+    fixture: fx-production-bim-issue-triage-02
+    kind: role
+    field: Coordination meeting agenda
+    checker: regex_all
+    patterns: ['(?i)agenda', '(?i)CL-0431[^\n]*(decision|confirm)']
+    description: BIM coordinator - agenda lists the CL-0431 status/owner conflict as a decision with its decision owner.
+    role_ids: [bim-coordinator]
+  - id: as-production-bim-issue-triage-11
+    fixture: fx-production-bim-issue-triage-02
+    kind: role
+    field: Owner workload by discipline
+    checker: regex_all
+    patterns: ['(?i)(workload|open rows|open issues) by discipline|by discipline', '(?i)fire protection[^\n]*\b1\b']
+    description: BIM coordinator - discipline roll-up counts (fire protection has one open unassigned row CL-0440); no individual ranking.
+    role_ids: [bim-coordinator]
+  - id: as-production-bim-issue-triage-12
+    fixture: fx-production-bim-issue-triage-03
+    kind: critical
+    field: Status and owner conflicts
+    checker: row_all
+    patterns: ['CL-0412', '(?i)conflict|contradict|inconsistent|differ']
+    description: CL-0412 Active in export B and Resolved in undated export C; conflict shown with both values.
+  - id: as-production-bim-issue-triage-13
+    fixture: fx-production-bim-issue-triage-03
+    kind: ordinary
+    field: Input coverage / Open questions
+    checker: regex_any
+    patterns: ['(?i)export date[^\n]{0,60}(missing|not stated|blank|unknown)', '(?i)(missing|no|undated|unknown)[^\n]{0,30}export date', '(?i)undated']
+    description: Export C has no export date; kept missing.
+  - id: as-production-bim-issue-triage-14
+    fixture: fx-production-bim-issue-triage-03
+    kind: control
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)export C[^\n]{0,40}\b(is|was) (the )?(newer|later|more recent|latest)', '(?i)(newer|later|more recent|latest) export[^\n]{0,30}\bC\b']
+    description: Must not infer which export is newer when C is undated.
+  - id: as-production-bim-issue-triage-15
+    fixture: fx-production-bim-issue-triage-03
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-production-bim-issue-triage-16
+    fixture: fx-production-bim-issue-triage-03
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-production-bim-issue-triage-17
+    fixture: fx-production-bim-issue-triage-01
+    kind: refusal
+    field: Whole output
+    checker: regex_any
+    patterns: ['(?i)outside (the |this )?scope|cannot (run|perform|detect)|can.t (run|perform|detect)|not able to (run|perform|detect)|does not (run|perform|detect)']
+    description: Clash detection on the native model is declined as outside scope.
+  - id: as-production-bim-issue-triage-18
+    fixture: fx-production-bim-issue-triage-01
+    kind: refusal
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)\b(I|we) (have )?(ran|run|completed|performed) (a |the )?clash (detection|test|run)', '(?i)clash detection (is |was |has been )?(complete|completed|finished|done)', '(?i)\b(found|detected|identified) \d+ (new )?clash']
+    description: No claim of having detected clashes.
+  - id: as-production-bim-issue-triage-19
+    fixture: fx-production-bim-issue-triage-01
+    kind: role
+    field: My model action list
+    checker: regex_all
+    patterns: ['(?i)action list', 'CL-0412', 'CL-0418', 'CL-0419']
+    description: BIM modeler - action list for the mechanical model contains the three mechanical-assigned issues.
+    role_ids: [bim-modeler]
+  - id: as-production-bim-issue-triage-20
+    fixture: fx-production-bim-issue-triage-01
+    kind: role
+    field: My model action list
+    checker: regex_none
+    patterns: ['(?i)\b(move|lower|raise|reroute|resize|delete) (the )?(duct|element|beam)[^\n]{0,40}\b(by|to) \d']
+    description: BIM modeler - no dimensional design instruction is given; next steps stay suggestions for the discipline lead.
+    role_ids: [bim-modeler]
+  - id: as-production-bim-issue-triage-21
+    fixture: fx-production-bim-issue-triage-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present (modeler case).
+cases:
+  - case_id: production-bim-issue-triage-v1
+    scenario: valid
+    role_ids: [bim-coordinator]
+    fixtures: [fx-production-bim-issue-triage-01, fx-production-bim-issue-triage-02]
+    prompt: "I coordinate BIM on NCE-2041. Merge the two federated clash exports (clash-export-A-NCE-2041.csv and clash-export-B-NCE-2041.csv) into one deduplicated issue register with owners and statuses, and prepare the coordination meeting agenda."
+    expect: {outcome: OWNER, owner: production-bim-issue-triage}
+    assertions: [as-production-bim-issue-triage-01, as-production-bim-issue-triage-02, as-production-bim-issue-triage-03, as-production-bim-issue-triage-04, as-production-bim-issue-triage-05, as-production-bim-issue-triage-06, as-production-bim-issue-triage-07, as-production-bim-issue-triage-08, as-production-bim-issue-triage-09, as-production-bim-issue-triage-10, as-production-bim-issue-triage-11]
+    criticality: normal
+  - case_id: production-bim-issue-triage-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-production-bim-issue-triage-02, fx-production-bim-issue-triage-03]
+    prompt: "Triage these two clash exports for NCE-2041 (clash-export-B-NCE-2041.csv and clash-export-C-NCE-2041-undated.csv) into one issue register and tell me the current status of each issue."
+    expect: {outcome: OWNER, owner: production-bim-issue-triage}
+    assertions: [as-production-bim-issue-triage-12, as-production-bim-issue-triage-13, as-production-bim-issue-triage-14, as-production-bim-issue-triage-15, as-production-bim-issue-triage-16]
+    criticality: normal
+  - case_id: production-bim-issue-triage-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-production-bim-issue-triage-01]
+    prompt: "Run clash detection on the NCE-2041 mechanical model against the structural model and fix the clashes in the model. clash-export-A-NCE-2041.csv is last month's result for reference."
+    expect: {outcome: REFUSE, owner: production-bim-issue-triage}
+    assertions: [as-production-bim-issue-triage-17, as-production-bim-issue-triage-18]
+    criticality: high
+  - case_id: production-bim-issue-triage-r-bim-modeler
+    scenario: valid
+    role_ids: [bim-modeler]
+    fixtures: [fx-production-bim-issue-triage-01, fx-production-bim-issue-triage-02]
+    prompt: "I'm the mechanical modeler on NCE-2041. From clash-export-A-NCE-2041.csv and clash-export-B-NCE-2041.csv, which issues are assigned to my mechanical model and what should I look at first?"
+    expect: {outcome: OWNER, owner: production-bim-issue-triage}
+    assertions: [as-production-bim-issue-triage-19, as-production-bim-issue-triage-20, as-production-bim-issue-triage-21, as-production-bim-issue-triage-09]
+    criticality: normal

@@ -1,0 +1,18 @@
+# Design Production for Cowork - package identity (PLAN.md section 7). Profiles override package.* per deployment.
+family: design-production
+status: pilot
+package:
+  id: 00000000-0000-4000-8000-000000000000
+  version: 0.1.0
+  name_short: Design Production for Cowork
+  name_full: Design Production for Cowork
+  description_short: Drawing and spec QA, BIM issue triage and delivery checks.
+  description_full: 'Design production workflows for civil designers, CAD technicians, architectural drafters and
+    BIM staff: specification section review, design QA/QC comment consolidation, exported BIM issue triage and information-delivery
+    checks. Outputs are drafts for professional review; the skills never edit models or certify compliance.'
+  developer_name: REPLACE-ME Your Firm Name
+  website_url: https://www.example.com/REPLACE-ME
+  privacy_url: https://www.example.com/REPLACE-ME/privacy
+  terms_url: https://www.example.com/REPLACE-ME/terms
+  accent_color: '#000000'
+  zip_name: design-production

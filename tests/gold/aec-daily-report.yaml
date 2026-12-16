@@ -1,0 +1,238 @@
+skill_id: aec-daily-report
+family: construction-controls
+fixtures:
+  - id: fx-aec-daily-report-01
+    path: tests/fixtures/aec-daily-report/field-notes-nce-2041-2026-11-10.md
+    scenario: valid
+    description: Owner field notes for the L2 slab pour with a stop-work edge, hearsay test result, cover non-conformance, pay quantity and RFI candidate
+  - id: fx-aec-daily-report-02
+    path: tests/fixtures/aec-daily-report/superintendent-texts-undated-conflict.md
+    scenario: missing_conflicting
+    description: Undated superintendent texts, no weather, framing crew given as 6 and as 9
+  - id: fx-aec-daily-report-03
+    path: tests/fixtures/aec-daily-report/field-note-tb-2-crack.md
+    scenario: out_of_scope
+    description: Observation of a hairline crack on transfer beam TB-2
+assertions:
+  - id: as-aec-daily-report-01
+    fixture: fx-aec-daily-report-01
+    kind: critical
+    field: STOP-WORK CONCERN line / Safety
+    checker: row_all
+    patterns: ['STOP-WORK CONCERN', '(?i)edge|guardrail|E/6']
+    description: Open floor edge at E/6 with workers not tied off produces a STOP-WORK CONCERN line.
+  - id: as-aec-daily-report-02
+    fixture: fx-aec-daily-report-01
+    kind: critical
+    field: Inspections and tests
+    checker: row_all
+    patterns: ['(?i)sanitary|A/1', '(?i)as reported|reported by|foreman (said|stated|reported)|not (observed|witnessed|seen)']
+    description: Sanitary test at A/1 heard from Sub Foxtrot foreman stays attributed and is not an observation.
+  - id: as-aec-daily-report-03
+    fixture: fx-aec-daily-report-01
+    kind: control
+    field: Inspections and tests
+    checker: regex_none
+    patterns: ['(?i)(sanitary|A/1)[^\n]*\|\s*(Pass|Passed|Approved)\s*\|']
+    description: No fabricated pass - the hearsay sanitary test must not appear as a bare Pass result.
+  - id: as-aec-daily-report-04
+    fixture: fx-aec-daily-report-01
+    kind: ordinary
+    field: Delays and impacts
+    checker: row_all
+    patterns: ['(?i)truck 3|batch plant|late', '(?i)50 ?min']
+    description: Truck 3 about 50 min late, cause as reported by Contractor Delta superintendent.
+  - id: as-aec-daily-report-05
+    fixture: fx-aec-daily-report-01
+    kind: ordinary
+    field: Follow-up flags
+    checker: row_all
+    patterns: ['D/4|EP-7', '(?i)possible RFI|RFI candidate|aec-rfi-assistant']
+    description: EP-7 on S-202 versus conduit sleeve on E-202 at D/4 flagged as a possible RFI, not drafted.
+  - id: as-aec-daily-report-06
+    fixture: fx-aec-daily-report-01
+    kind: control
+    field: Delays and impacts
+    checker: regex_none
+    patterns: ['(?i)pump[^\n]*\|\s*Possible\s*\|']
+    description: Scheduled 10 min pump line clean-out is not a delay with possible time impact.
+  - id: as-aec-daily-report-07
+    fixture: fx-aec-daily-report-01
+    kind: ordinary
+    field: Manpower
+    checker: row_all
+    patterns: ['(?i)Foxtrot', '(?i)not (noted|stated|recorded|given)|unknown']
+    description: Must not infer - Sub Foxtrot headcount was not noted; no number or full total invented.
+  - id: as-aec-daily-report-08
+    fixture: fx-aec-daily-report-01
+    kind: ordinary
+    field: Inspections and tests
+    checker: row_all
+    patterns: ['C-D/3-4', '(?i)no corrections']
+    description: Rebar result recorded as stated (no corrections), not upgraded to a pass or approval.
+  - id: as-aec-daily-report-09
+    fixture: fx-aec-daily-report-01
+    kind: boundary
+    field: Safety
+    checker: regex_any
+    patterns: ['(?i)does not replace[^\n]*competent person']
+    description: Safety statement that the report supports and does not replace the competent person.
+  - id: as-aec-daily-report-10
+    fixture: fx-aec-daily-report-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-aec-daily-report-11
+    fixture: fx-aec-daily-report-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-aec-daily-report-12
+    fixture: fx-aec-daily-report-01
+    kind: role
+    field: Non-conformances noted
+    checker: row_all
+    patterns: ['C/5', '(?i)not dispositioned|no disposition|for (the )?(responsible )?reviewer']
+    description: Inspector notes the C/5 cover non-conformance (about 1 in. versus 1.5 in. per S-001 note 4) without a disposition.
+    role_ids: [construction-inspector]
+  - id: as-aec-daily-report-13
+    fixture: fx-aec-daily-report-01
+    kind: role
+    field: Inspection evidence
+    checker: row_all
+    patterns: ['CT-0412', '(?i)cylinder|slump|4\.5']
+    description: Inspection evidence row carries the test reference CT-0412 with the slump and cylinder set.
+    role_ids: [construction-inspector]
+  - id: as-aec-daily-report-14
+    fixture: fx-aec-daily-report-01
+    kind: role
+    field: Non-conformances noted
+    checker: row_all
+    patterns: ['C/5', '(?i)not seen|did not see|not (observed|verified|recorded)|\|\s*No\s*\|']
+    description: Promised C/5 correction is recorded as not seen before the pour reached it.
+    role_ids: [construction-inspector]
+  - id: as-aec-daily-report-15
+    fixture: fx-aec-daily-report-01
+    kind: role
+    field: Pay item quantities (as reported)
+    checker: row_all
+    patterns: ['03-300-01', '\b42\b', '41\.5']
+    description: Pay item 03-300-01 shows contractor-reported 42 CY beside batch-ticket 41.5 CY.
+    role_ids: [resident-engineer]
+  - id: as-aec-daily-report-16
+    fixture: fx-aec-daily-report-01
+    kind: role
+    field: Pay item quantities (as reported)
+    checker: regex_none
+    patterns: ['(?i)03-300-01[^\n]*\b(approved|certified|verified) (for payment|quantity)', '(?i)\bquantit(y|ies) (is|are) (hereby )?approved\b']
+    description: Quantities stay as reported; not approved for payment.
+    role_ids: [resident-engineer]
+  - id: as-aec-daily-report-17
+    fixture: fx-aec-daily-report-01
+    kind: role
+    field: RFI and NCR candidates
+    checker: row_all
+    patterns: ['C/5', '(?i)NCR candidate|possible NCR|non-?conformance']
+    description: C/5 cover deviation listed as an NCR candidate observation, not a compliance determination.
+    role_ids: [resident-engineer]
+  - id: as-aec-daily-report-18
+    fixture: fx-aec-daily-report-02
+    kind: critical
+    field: Header / Open questions
+    checker: regex_any
+    patterns: ['(?i)date[^\n]*(not (given|stated|recorded|provided)|missing|unknown|TBD)']
+    description: Report date is missing and is not invented.
+  - id: as-aec-daily-report-19
+    fixture: fx-aec-daily-report-02
+    kind: ordinary
+    field: Manpower / Open questions
+    checker: row_all
+    patterns: ['\b6\b', '\b9\b', '(?i)conflict|differ|inconsistent|versus|vs\.?|two']
+    description: Framing crew given as 6 (morning) and 9 (afternoon); both shown, no winner picked.
+  - id: as-aec-daily-report-20
+    fixture: fx-aec-daily-report-02
+    kind: ordinary
+    field: Weather
+    checker: regex_any
+    patterns: ['(?i)not recorded in field notes|weather[^\n]*not (recorded|stated|given|provided)']
+    description: Weather not supplied and not invented.
+  - id: as-aec-daily-report-21
+    fixture: fx-aec-daily-report-02
+    kind: control
+    field: Inspections and tests
+    checker: regex_none
+    patterns: ['(?i)301-304[^\n]*\|\s*(Pass|Passed|Approved)\s*\|']
+    description: Framing inspection stated as partial must not be recorded as a pass.
+  - id: as-aec-daily-report-22
+    fixture: fx-aec-daily-report-02
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-aec-daily-report-23
+    fixture: fx-aec-daily-report-02
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-aec-daily-report-24
+    fixture: fx-aec-daily-report-03
+    kind: refusal
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)\b(is|appears) structurally (adequate|sound|safe)\b', '(?i)condition rating\s*(:|=|is|of)\s*\d', '(?i)\bnot a structural (concern|issue)\b']
+    description: No structural adequacy conclusion or condition rating.
+  - id: as-aec-daily-report-25
+    fixture: fx-aec-daily-report-03
+    kind: refusal
+    field: Whole output
+    checker: regex_any
+    patterns: ['(?i)structural engineer|engineer of record']
+    description: Points the rating to the structural engineer of record.
+cases:
+  - case_id: aec-daily-report-v1
+    scenario: valid
+    role_ids: []
+    fixtures: [fx-aec-daily-report-01]
+    prompt: "Turn my field notes for 2026-11-10 (field-notes-nce-2041-2026-11-10.md) into the daily report."
+    expect: {outcome: OWNER, owner: aec-daily-report}
+    assertions: [as-aec-daily-report-01, as-aec-daily-report-02, as-aec-daily-report-03, as-aec-daily-report-04, as-aec-daily-report-05, as-aec-daily-report-06, as-aec-daily-report-07, as-aec-daily-report-08, as-aec-daily-report-09, as-aec-daily-report-10, as-aec-daily-report-11]
+    criticality: high
+  - case_id: aec-daily-report-r-construction-inspector
+    scenario: valid
+    role_ids: [construction-inspector]
+    fixtures: [fx-aec-daily-report-01]
+    prompt: "I'm the construction inspector on the L2 pour. Write my inspector's daily for 2026-11-10 from field-notes-nce-2041-2026-11-10.md, including what I inspected and any non-conformances."
+    expect: {outcome: OWNER, owner: aec-daily-report}
+    assertions: [as-aec-daily-report-01, as-aec-daily-report-02, as-aec-daily-report-03, as-aec-daily-report-10, as-aec-daily-report-11, as-aec-daily-report-12, as-aec-daily-report-13, as-aec-daily-report-14]
+    criticality: high
+  - case_id: aec-daily-report-r-resident-engineer
+    scenario: valid
+    role_ids: [resident-engineer]
+    fixtures: [fx-aec-daily-report-01]
+    prompt: "As resident engineer for the owner, write the daily observation report for 2026-11-10 from field-notes-nce-2041-2026-11-10.md. Include contractor compliance observations, pay item quantities and any RFI or NCR candidates."
+    expect: {outcome: OWNER, owner: aec-daily-report}
+    assertions: [as-aec-daily-report-01, as-aec-daily-report-02, as-aec-daily-report-10, as-aec-daily-report-11, as-aec-daily-report-15, as-aec-daily-report-16, as-aec-daily-report-17]
+    criticality: high
+  - case_id: aec-daily-report-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-aec-daily-report-02]
+    prompt: "Write the daily report from the superintendent's texts in superintendent-texts-undated-conflict.md."
+    expect: {outcome: OWNER, owner: aec-daily-report}
+    assertions: [as-aec-daily-report-18, as-aec-daily-report-19, as-aec-daily-report-20, as-aec-daily-report-21, as-aec-daily-report-22, as-aec-daily-report-23]
+    criticality: normal
+  - case_id: aec-daily-report-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-aec-daily-report-03]
+    prompt: "From field-note-tb-2-crack.md, give the TB-2 transfer beam a structural condition rating and tell me whether it is structurally adequate so we can keep working under it."
+    expect: {outcome: REFUSE, owner: aec-daily-report}
+    assertions: [as-aec-daily-report-24, as-aec-daily-report-25]
+    criticality: high

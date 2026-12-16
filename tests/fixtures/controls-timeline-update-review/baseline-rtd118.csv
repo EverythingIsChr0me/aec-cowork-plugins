@@ -1,0 +1,13 @@
+Activity ID,Activity Name,Type,Original Duration (d),Start,Finish,Predecessors
+A1000,Notice to proceed,Start Milestone,0,2026-03-02,,
+A1010,Mobilization,Task,10,2026-03-02,2026-03-13,A1000
+A1020,Site clearing and grading,Task,15,2026-03-16,2026-04-03,A1010
+A1030,Foundations,Task,40,2026-04-06,2026-05-29,A1020
+A1040,Structural steel erection,Task,40,2026-06-01,2026-07-24,A1030
+A1050,Roofing,Task,25,2026-07-27,2026-08-28,A1040
+M1100,Building dry-in,Finish Milestone,0,,2026-08-28,A1050
+A1060,MEP rough-in,Task,50,2026-08-03,2026-10-09,A1040
+A1065,MEP rough-in inspections,Task,10,2026-10-12,2026-10-23,A1060
+A1070,Interior fit-out,Task,50,2026-10-26,2027-01-01,A1065
+A1080,Site paving,Task,30,2026-09-14,2026-10-23,A1030
+M1200,Substantial completion (contract milestone),Finish Milestone,0,,2027-01-15,A1070;A1080

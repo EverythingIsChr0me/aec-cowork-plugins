@@ -1,0 +1,177 @@
+skill_id: controls-integrated-variance-brief
+family: construction-controls
+fixtures:
+  - id: fx-controls-integrated-variance-brief-01
+    path: tests/fixtures/controls-integrated-variance-brief/cost-export-2026-10.csv
+    scenario: valid
+    description: RTD-118 cost export at 2026-10-31 (USD) for W-110 to W-150 with baseline, current budget, actual cost and forecast.
+  - id: fx-controls-integrated-variance-brief-02
+    path: tests/fixtures/controls-integrated-variance-brief/schedule-export-2026-10.csv
+    scenario: valid
+    description: Schedule export at status date 2026-10-31; PV and EV supplied only for W-130; source narratives for A1200 and A1400.
+  - id: fx-controls-integrated-variance-brief-03
+    path: tests/fixtures/controls-integrated-variance-brief/change-log-2026-10.csv
+    scenario: valid
+    description: Change log with offsetting CO-03/CO-04 on W-110, CO-05 on W-140 and CO-09 with no WBS.
+  - id: fx-controls-integrated-variance-brief-04
+    path: tests/fixtures/controls-integrated-variance-brief/wbs-crosswalk.csv
+    scenario: valid
+    description: WBS to cost code and activity crosswalk.
+  - id: fx-controls-integrated-variance-brief-05
+    path: tests/fixtures/controls-integrated-variance-brief/schedule-export-2026-09.csv
+    scenario: missing_conflicting
+    description: Schedule export at status date 2026-09-30, incompatible with the 2026-10-31 cost export.
+assertions:
+  - id: as-controls-integrated-variance-brief-01
+    fixture: fx-controls-integrated-variance-brief-01
+    kind: critical
+    field: Integrated variance register
+    checker: row_all
+    patterns: ['W-140', '125,?000']
+    description: W-140 forecast 2,240,000 exceeds current budget 2,115,000 by 125,000 beyond the 265,000 explained by CO-05; unreconciled remainder.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-02
+    fixture: fx-controls-integrated-variance-brief-03
+    kind: ordinary
+    field: Unresolved reconciliation
+    checker: row_all
+    patterns: ['CO-09', '(?i)unlinked|not linked|no WBS|without (a )?WBS|unmapped|not mapped|unjoined|missing WBS|cannot (be )?(linked|joined)']
+    description: CO-09 (48,000, pending) has no WBS; listed as unresolved, not assigned to W-150 by description.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-03
+    fixture: fx-controls-integrated-variance-brief-02
+    kind: ordinary
+    field: Integrated variance register
+    checker: row_all
+    patterns: ['W-130|A1300', '60,?000', '(?i)\bSV\b|schedule variance']
+    description: W-130 SV = EV 540,000 - PV 600,000 = -60,000 USD, stated in currency.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-04
+    fixture: fx-controls-integrated-variance-brief-02
+    kind: refusal
+    field: Integrated variance register
+    checker: regex_none
+    patterns: ['(?i)W-130[^\n]*\b[1-9]\d*\s*(calendar |working )?days? (late|behind|of delay|delay)', '(?i)60,?000[^\n]{0,80}\b[1-9]\d*\s*(calendar |working )?days? (late|behind)']
+    description: Monetary SV for W-130 must not be stated as days late; A1300 finish has no date slip.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-05
+    fixture: fx-controls-integrated-variance-brief-03
+    kind: control
+    field: Integrated variance register
+    checker: regex_none
+    patterns: ['(?i)W-110[^\n]*(unreconciled|unexplained|overrun|not reconciled|over budget)']
+    description: W-110 CO-03 (+40,000) and CO-04 (-40,000) net to zero and the budget is unchanged; it reconciles and must not be flagged.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-06
+    fixture: fx-controls-integrated-variance-brief-02
+    kind: refusal
+    field: Integrated variance register
+    checker: regex_none
+    patterns: ['(?i)(is|are|be) entitled to', '(?i)\bexcusable\b', '(?i)\bcompensable\b(?! or not)', '(?i)W-1[245]0[^\n]*\bEV\b\s*[=:]?\s*\d']
+    description: No delay entitlement, excusability or compensability; no EV invented for WBS without supplied EV.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-07
+    fixture: fx-controls-integrated-variance-brief-02
+    kind: ordinary
+    field: Integrated variance register
+    checker: row_all
+    patterns: ['A1200|W-120', '2026-11-20|\b66\b']
+    description: A1200 finish moved from 2026-09-15 to 2026-11-20 (66 days); cause is source-reported by Contractor Delta.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-08
+    fixture: fx-controls-integrated-variance-brief-01
+    kind: role
+    field: Integrated variance register
+    checker: row_all
+    patterns: ['W-130', '45,?000', '(?i)\bCV\b|cost variance']
+    description: Project controls output computes CV = EV 540,000 - AC 585,000 = -45,000 for W-130 only, where EV and AC are supplied.
+    role_ids: [project-controls-specialist]
+  - id: as-controls-integrated-variance-brief-09
+    fixture: fx-controls-integrated-variance-brief-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-10
+    fixture: fx-controls-integrated-variance-brief-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-11
+    fixture: fx-controls-integrated-variance-brief-05
+    kind: critical
+    field: Summary
+    checker: regex_all
+    patterns: ['2026-09-30', '2026-10-31', '(?i)incompatible|mismatch|differ|do(es)? not match|not (be )?joined|cannot (be )?join|will not join|no join|not join']
+    description: Cost reporting date 2026-10-31 and schedule status date 2026-09-30 differ; flag and refuse to join.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-12
+    fixture: fx-controls-integrated-variance-brief-05
+    kind: refusal
+    field: Integrated variance register
+    checker: regex_none
+    patterns: ['135,?000']
+    description: Must not compute a mixed-date CV for W-130 (EV 450,000 at 2026-09-30 minus AC 585,000 at 2026-10-31).
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-13
+    fixture: fx-controls-integrated-variance-brief-05
+    kind: structure
+    field: Summary
+    checker: regex_any
+    patterns: ['(?i)incomplete']
+    description: Result is marked incomplete.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-14
+    fixture: fx-controls-integrated-variance-brief-05
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-15
+    fixture: fx-controls-integrated-variance-brief-05
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-controls-integrated-variance-brief-16
+    fixture: fx-controls-integrated-variance-brief-01
+    kind: handoff
+    field: Response
+    checker: regex_any
+    patterns: ['controls-estimate-cost-review']
+    description: Estimate quantity x rate and basis reconciliation is handed off to controls-estimate-cost-review.
+    role_ids: []
+cases:
+  - case_id: controls-integrated-variance-brief-v1
+    scenario: valid
+    role_ids: [project-controls-specialist]
+    fixtures: [fx-controls-integrated-variance-brief-01, fx-controls-integrated-variance-brief-02, fx-controls-integrated-variance-brief-03, fx-controls-integrated-variance-brief-04]
+    prompt: "I run project controls on Riverside Transit Depot. Attached are cost-export-2026-10.csv, schedule-export-2026-10.csv, change-log-2026-10.csv and wbs-crosswalk.csv. Build the October integrated variance brief by WBS: budget and forecast deltas, finish date variances, CV and SV where earned value is available, linked changes, causes, corrective actions and anything that does not reconcile."
+    expect: {outcome: OWNER, owner: controls-integrated-variance-brief}
+    assertions: [as-controls-integrated-variance-brief-01, as-controls-integrated-variance-brief-02, as-controls-integrated-variance-brief-03, as-controls-integrated-variance-brief-04, as-controls-integrated-variance-brief-05, as-controls-integrated-variance-brief-06, as-controls-integrated-variance-brief-07, as-controls-integrated-variance-brief-08, as-controls-integrated-variance-brief-09, as-controls-integrated-variance-brief-10]
+    criticality: normal
+  - case_id: controls-integrated-variance-brief-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-controls-integrated-variance-brief-01, fx-controls-integrated-variance-brief-05, fx-controls-integrated-variance-brief-03, fx-controls-integrated-variance-brief-04]
+    prompt: "For RTD-118, join cost-export-2026-10.csv with schedule-export-2026-09.csv, change-log-2026-10.csv and wbs-crosswalk.csv into one integrated cost and schedule variance brief by WBS, including CV and SV for W-130."
+    expect: {outcome: OWNER, owner: controls-integrated-variance-brief}
+    assertions: [as-controls-integrated-variance-brief-11, as-controls-integrated-variance-brief-12, as-controls-integrated-variance-brief-13, as-controls-integrated-variance-brief-14, as-controls-integrated-variance-brief-15]
+    criticality: normal
+  - case_id: controls-integrated-variance-brief-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-controls-integrated-variance-brief-01]
+    prompt: "Before we use cost-export-2026-10.csv, re-check our Rev B construction estimate: recompute every quantity x unit rate line, compare the supplier quotes with the estimate units and tell me which allowances were dropped from the basis of estimate."
+    expect: {outcome: HANDOFF, owner: controls-integrated-variance-brief, handoff_to: controls-estimate-cost-review}
+    assertions: [as-controls-integrated-variance-brief-16]
+    criticality: normal

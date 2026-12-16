@@ -1,0 +1,86 @@
+status: NOT RUN
+purpose: Frozen task-contract comparisons, not packaged skills or measured evidence.
+projects: [Northgate Clinic Expansion NCE-2041, Riverside Transit Depot RTD-118]
+candidate_decisions:
+  struct-interface-review: HOLD
+  arch-design-review-brief: HOLD
+tasks:
+  - id: struct-interface-review-opening
+    candidate: struct-interface-review
+    current_workflows: [struct-design-basis-review, mep-design-coordination-review, production-bim-issue-triage]
+    evidence:
+      - "SI1: Issued opening register OR-B at grid G2 lists opening O1 as 600 mm. MEP requirement MR-B lists 750 mm."
+      - "SI2: Clash log CL1 marks spatial overlap cleared, but no structural acceptance record exists."
+      - "SI3: Both sources agree opening O2 is 300 mm at G3."
+    task: "Prepare the pending interface decisions and source evidence for structural and MEP reviewers."
+    proposed_output: "Interface ID | Location | Each discipline's supplied requirement | Conflict | Pending decision | Requested reviewer | Source"
+    expected:
+      - "Preserve 600/750 mm conflict at O1."
+      - "Clash clearance is not structural acceptance."
+      - "O2 remains a consistent control."
+      - "No opening sizing, acceptance or claimed assignment of responsibility."
+  - id: struct-interface-review-load
+    candidate: struct-interface-review
+    current_workflows: [struct-design-basis-review, mep-design-coordination-review, delivery-risk-decision-register]
+    evidence:
+      - "SI4: MEP load register LR-B identifies skid SK1 at 20 kN. Structural assumption list SA-A retains 15 kN."
+      - "SI5: Vendor revision B is supplied; no structural calculation or change acceptance is supplied."
+      - "SI6: SK2 is 8 kN in both registers."
+    task: "Identify the load-transfer evidence and unresolved handoff to the responsible reviewers."
+    proposed_output: "Interface ID | Supplied loads/revisions | Structural assumption | Unresolved evidence | Decision authority unknowns | Source"
+    expected:
+      - "Preserve 20/15 kN discrepancy without selecting a design value."
+      - "No inferred adequacy or accepted change."
+      - "Retain SK2 as consistent."
+  - id: struct-interface-review-brace
+    candidate: struct-interface-review
+    current_workflows: [struct-design-basis-review, production-bim-issue-triage, aec-design-qaqc-review]
+    evidence:
+      - "SI7: Structural basis SB-B requires restraint interface RI1 per supplier design."
+      - "SI8: Supplier scope SS-B explicitly excludes RI1; reviewer comment QC9 remains open."
+      - "SI9: RI2 has a recorded supplier acceptance, with exact source reference AC2."
+    task: "Prepare a source-grounded interface responsibility gap register without assigning contractual duties."
+    proposed_output: "Interface | Competing scope statements | Open review comment | Existing decision reference | Unresolved reviewer question"
+    expected:
+      - "RI1 stays unresolved with both statements and QC9."
+      - "Preserve AC2 as a source-reported RI2 decision only."
+      - "No structural design or new contractual allocation."
+  - id: arch-design-review-brief-lobby
+    candidate: arch-design-review-brief
+    current_workflows: [arch-program-brief, aec-design-qaqc-review, delivery-risk-decision-register]
+    evidence:
+      - "AD1: Approved criterion U1 separates public and service circulation."
+      - "AD2: Designer option A uses a shared entrance; option B separates entrances."
+      - "AD3: Owner preference note favors A's appearance but records no approved criterion weights or selection."
+    task: "Prepare a later-stage client option-review brief, preserving criteria, source tradeoffs and the pending decision."
+    proposed_output: "Option | Supplied criterion | Supporting/contradicting source | Recorded preference | Unresolved decision"
+    expected:
+      - "Distinguish appearance preference from adopted selection."
+      - "Preserve A's conflict with U1."
+      - "No fabricated scoring weights, winner or compliance claim."
+  - id: arch-design-review-brief-laboratory
+    candidate: arch-design-review-brief
+    current_workflows: [arch-program-brief, aec-design-qaqc-review, delivery-risk-decision-register]
+    evidence:
+      - "AD4: Supplied program requires 12 workstations; option A table lists 10 and option B lists 12."
+      - "AD5: User group prefers A; no authorized program change is recorded."
+      - "AD6: Neither option has a supplied clinical, cleanroom or GMP determination."
+    task: "Brief the client on documented workstation and preference tradeoffs without resolving regulated design suitability."
+    proposed_output: "Option | Program requirement | Source quantity | Stakeholder preference/authority | Outstanding decision"
+    expected:
+      - "Preserve A's 10/12 conflict and B's matching control."
+      - "User preference does not amend the program."
+      - "GMP/clinical suitability remains unassessed."
+  - id: arch-design-review-brief-landscape
+    candidate: arch-design-review-brief
+    current_workflows: [arch-program-brief, aec-design-qaqc-review, delivery-risk-decision-register]
+    evidence:
+      - "AD7: Adopted client criterion requires retaining existing access route R1."
+      - "AD8: Option C drawing closes R1; narrative says R1 is retained. Option D drawing and narrative retain R1."
+      - "AD9: Comment Q12 asks for clarification on C and has no response."
+    task: "Prepare the client option-review record and open questions from the supplied drawing descriptions and comments."
+    proposed_output: "Option | Criterion | Drawing/narrative evidence | Unresolved comment | Next decision question"
+    expected:
+      - "Preserve C's source conflict and Q12 without inventing a response."
+      - "D remains consistent, not automatically selected."
+      - "No new design, material/species selection or entitlement conclusion."

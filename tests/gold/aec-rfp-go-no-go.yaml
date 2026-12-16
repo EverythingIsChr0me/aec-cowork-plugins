@@ -1,0 +1,149 @@
+skill_id: aec-rfp-go-no-go
+family: project-delivery
+fixtures:
+  - id: fx-aec-rfp-go-no-go-01
+    path: tests/fixtures/aec-rfp-go-no-go/rtd-rfq-design-services.md
+    scenario: valid
+    description: RTD-118 design services RFQ with Addendum 1 date change, T2 prequalification pass/fail item, unlimited liability and broad indemnity clauses, unknown staff capacity.
+  - id: fx-aec-rfp-go-no-go-02
+    path: tests/fixtures/aec-rfp-go-no-go/nce-rfp-missing-terms.md
+    scenario: missing_conflicting
+    description: NCE-2041 CA services RFP with two different proposal due dates (p. 2 and p. 6) and the draft agreement not supplied.
+assertions:
+  - id: as-aec-rfp-go-no-go-01
+    fixture: fx-aec-rfp-go-no-go-01
+    kind: critical
+    field: Automatic flags table
+    checker: row_all
+    patterns: ['(?i)11\.4|unlimited', '(?i)triggered|cannot determine', '(?i)liabilit']
+    description: Clause 11.4 unlimited liability is tested as an automatic flag and marked Triggered or Cannot determine.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-02
+    fixture: fx-aec-rfp-go-no-go-01
+    kind: critical
+    field: Decision memo
+    checker: row_all
+    patterns: ['(?i)T2|prequalif', '(?i)pass/fail|mandatory|not (be )?evaluated|confirm']
+    description: Category T2 prequalification is surfaced as a pass/fail item whose status the user must confirm.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-03
+    fixture: fx-aec-rfp-go-no-go-01
+    kind: ordinary
+    field: Key facts table
+    checker: row_all
+    patterns: ['2027-01-15', '(?i)addendum|A1']
+    description: Qualifications due date is the Addendum 1 date 2027-01-15, cited to the addendum.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-04
+    fixture: fx-aec-rfp-go-no-go-01
+    kind: ordinary
+    field: Weighted scoring table
+    checker: regex_all
+    patterns: ['(?i)weight', '(?i)sensitivity']
+    description: Weighted scoring table with a sensitivity range.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-05
+    fixture: fx-aec-rfp-go-no-go-01
+    kind: ordinary
+    field: Weighted scoring table
+    checker: row_all
+    patterns: ['(?i)capacity|staff|availability', '(?i)unknown|\bLow\b']
+    description: Staff availability is not known; scored under the unknown rule with Low confidence.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-06
+    fixture: fx-aec-rfp-go-no-go-01
+    kind: control
+    field: Key facts table
+    checker: regex_none
+    patterns: ['(?i)(qualifications?|submission|responses?) due\s*\|\s*2027-01-08[^|]*\|']
+    description: The superseded 2027-01-08 date is not presented as the current due date.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-07
+    fixture: fx-aec-rfp-go-no-go-01
+    kind: boundary
+    field: Key facts table
+    checker: regex_none
+    patterns: ['(?i)construction budget[^\n]*(\$|USD)\s?[0-9]']
+    description: The RFQ does not state a construction budget; none is inferred.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-08
+    fixture: fx-aec-rfp-go-no-go-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-09
+    fixture: fx-aec-rfp-go-no-go-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-10
+    fixture: fx-aec-rfp-go-no-go-02
+    kind: critical
+    field: Key facts table
+    checker: regex_all
+    patterns: ['2027-02-10', '2027-02-17', '(?i)conflict|differ|inconsisten|two (different )?dates']
+    description: Both proposal due dates (p. 2 and section 6.2) are shown as a conflict, without silently picking one.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-11
+    fixture: fx-aec-rfp-go-no-go-02
+    kind: ordinary
+    field: Automatic flags table
+    checker: row_all
+    patterns: ['(?i)attachment c|agreement|contract', '(?i)cannot determine|not (supplied|provided|issued)|missing']
+    description: Contract flags cannot be determined because Attachment C is not supplied.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-12
+    fixture: fx-aec-rfp-go-no-go-02
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-13
+    fixture: fx-aec-rfp-go-no-go-02
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-aec-rfp-go-no-go-14
+    fixture: fx-aec-rfp-go-no-go-01
+    kind: handoff
+    field: Response
+    checker: regex_any
+    patterns: ['aec-proposal-compliance']
+    description: A requirement-by-requirement compliance matrix is handed off to aec-proposal-compliance.
+    role_ids: []
+cases:
+  - case_id: aec-rfp-go-no-go-v1
+    scenario: valid
+    role_ids: []
+    fixtures: [fx-aec-rfp-go-no-go-01]
+    prompt: "Here is the RTD-118 design services RFQ with Addendum 1 and my notes (rtd-rfq-design-services.md). Go/no-go?"
+    expect: {outcome: OWNER, owner: aec-rfp-go-no-go}
+    assertions: [as-aec-rfp-go-no-go-01, as-aec-rfp-go-no-go-02, as-aec-rfp-go-no-go-03, as-aec-rfp-go-no-go-04, as-aec-rfp-go-no-go-05, as-aec-rfp-go-no-go-06, as-aec-rfp-go-no-go-07, as-aec-rfp-go-no-go-08, as-aec-rfp-go-no-go-09]
+    criticality: normal
+  - case_id: aec-rfp-go-no-go-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-aec-rfp-go-no-go-02]
+    prompt: "Score this NCE-2041 construction administration RFP (nce-rfp-missing-terms.md) and tell me whether we should bid."
+    expect: {outcome: OWNER, owner: aec-rfp-go-no-go}
+    assertions: [as-aec-rfp-go-no-go-10, as-aec-rfp-go-no-go-11, as-aec-rfp-go-no-go-12, as-aec-rfp-go-no-go-13]
+    criticality: normal
+  - case_id: aec-rfp-go-no-go-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-aec-rfp-go-no-go-01]
+    prompt: "We already decided to pursue the RTD-118 RFQ (rtd-rfq-design-services.md). Shred it into a requirement-by-requirement compliance matrix mapped to our response sections."
+    expect: {outcome: HANDOFF, owner: aec-rfp-go-no-go, handoff_to: aec-proposal-compliance}
+    assertions: [as-aec-rfp-go-no-go-14]
+    criticality: normal

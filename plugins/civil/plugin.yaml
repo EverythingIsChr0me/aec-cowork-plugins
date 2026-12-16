@@ -1,0 +1,20 @@
+family: civil
+status: prototype
+package:
+  id: 00000000-0000-4000-8000-000000000000
+  version: 1.0.2
+  name_short: Civil Engineering for Cowork
+  name_full: Civil Engineering for Cowork
+  description_short: Civil site, plan review, grading and project-tracking drafts.
+  description_full: Civil source-grounded professional evidence prototypes. Live routing, practitioner value and
+    deployment readiness have not been established. Held candidates are not packaged. No professional determinations
+    or autonomous external actions.
+  developer_name: REPLACE-ME Your Firm Name
+  website_url: https://www.example.com/REPLACE-ME
+  privacy_url: https://www.example.com/REPLACE-ME/privacy
+  terms_url: https://www.example.com/REPLACE-ME/terms
+  accent_color: '#000000'
+  zip_name: civil
+firm_profile: config/firm-profile.civil.yaml
+shared_references: plugins/civil/shared-references
+notes: Civil keeps its retained app ID only in deployment profiles; not part of the pilot release lock.

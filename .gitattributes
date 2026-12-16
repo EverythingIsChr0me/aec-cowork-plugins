@@ -1,0 +1,6 @@
+# Keep LF everywhere: the build and evaluation hash fixture bytes.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+*.woff2 binary

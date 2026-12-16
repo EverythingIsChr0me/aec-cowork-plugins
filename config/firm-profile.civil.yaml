@@ -1,0 +1,176 @@
+# Civil Engineering for Cowork - firm profile (neutral default)
+#
+# This is the ONE file most firms edit. scripts\build.ps1 renders it into
+# references\firm-profile.md inside every skill, so the skills apply your
+# conventions without anyone pasting them into a prompt.
+#
+# Rules:
+#   - Keep values factual and short. Skills read this verbatim.
+#   - Never put secrets, personal data, or client-confidential details here.
+#   - The `package:` block controls the app identity and is NOT rendered into
+#     the skills. Replace every REPLACE-ME value before deploying.
+#   - A profile overlay (config\profiles\<name>.yaml) can override any key.
+#     Lists are replaced, not appended.
+#   - Quote any flow-map value that contains a comma.
+
+package:
+  id: 00000000-0000-4000-8000-000000000000   # REPLACE-ME: New-Guid
+  version: 1.0.0
+  name_short: Civil Engineering for Cowork
+  name_full: Civil Engineering for Cowork
+  description_short: Cowork apps and reviews for civil engineers, site to timesheet.
+  description_full: >-
+    Seven skills that turn Cowork into a civil engineer's workbench: a daily
+    project dashboard built from your mail, meetings and Teams; standardized
+    PDF markup; AHJ screening for proposals; a 3D site grading and drainage
+    viewer from survey points; utilization planning; an evidence-based
+    timesheet helper; and a Caltrans-style plan sheet reviewer that sorts
+    comments into must-address, should-review and minor. Inspired by working
+    civil engineers' Cowork apps. Every output is a draft or screening aid for
+    review by a licensed professional; the toolkit never certifies compliance
+    or replaces engineering judgment.
+  developer_name: REPLACE-ME Your Firm Name
+  website_url: https://www.example.com/REPLACE-ME
+  privacy_url: https://www.example.com/REPLACE-ME/privacy
+  terms_url: https://www.example.com/REPLACE-ME/terms
+  accent_color: "#000000"
+  zip_name: civil-engineering-for-cowork
+
+firm:
+  name: "[Your Firm]"
+  perspective: >-
+    Consultant. The user is a civil engineer, designer or project manager at a
+    civil engineering consulting firm working for public and private clients.
+    If the request or documents show a different role (agency reviewer, owner,
+    contractor), adapt the framing and say so once.
+  services:
+    - Site development and land development civil design
+    - Grading, drainage and stormwater management
+    - Roadway, transportation and traffic engineering
+    - Utilities (water, sewer, storm, dry utility coordination)
+    - Entitlements and permitting support
+    - Construction phase services
+  regions: United States; home state California (edit for your firm)
+  home_state: California
+  units: US customary (feet, acres, square feet, cubic yards, inches of rainfall)
+  date_format: YYYY-MM-DD
+  currency: USD
+
+standards:
+  note: >-
+    Name the standard and edition only as the user, the project documents or
+    the agency checklist supply it. Never invent a standard plan number, spec
+    section or code section.
+  state_dot: Caltrans (California Department of Transportation)
+  state_dot_documents:
+    - Caltrans Standard Plans (edition per project)
+    - Caltrans Standard Specifications (edition per project)
+    - Caltrans Plans Preparation Manual (current edition)
+    - Caltrans Highway Design Manual (current edition)
+    - Caltrans Encroachment Permits Manual (for work in the state right of way)
+  local_documents:
+    - Agency or city public works standard plans and details
+    - Agency grading ordinance and stormwater / LID manual
+    - Fire department access and hydrant standards
+  accessibility: 2010 ADA Standards for Accessible Design, plus state accessibility code where applicable
+
+plan_review:
+  categories:
+    - { label: Must address, meaning: "Conflicts with a cited standard, checklist item or agency comment; missing required information; safety, access or constructability problem. Resolve before submittal." }
+    - { label: Should review, meaning: "Likely issue or inconsistency that needs an engineer's judgment; coordination between sheets or disciplines." }
+    - { label: Recommendation / minor, meaning: "Drafting, labeling, clarity or best-practice suggestion with low impact." }
+  sheet_order_hint: Title, layout, profiles, grading, drainage, utilities, details, traffic handling, erosion control, quantities
+  comment_id: "{sheet}-{###}"
+
+markup:
+  tool_reference: Bluebeam Revu-style markup (the generated app imitates common conventions; it is not Bluebeam)
+  color_conventions:
+    - { color: Red, use: "Delete, revise or correct" }
+    - { color: Green, use: "Add or accept" }
+    - { color: Blue, use: "Question or clarification for the designer" }
+    - { color: Magenta, use: "Reviewer note; not for the client" }
+  layer_names: [Review-Civil, Review-Utility, Review-Traffic, Review-QA]
+  standard_callouts:
+    - { name: 6-inch curb, text: "CONSTRUCT 6\" CURB PER [AGENCY] STD PLAN [no.]", category: Hardscape }
+    - { name: 6-inch curb and gutter, text: "CONSTRUCT 6\" CURB AND GUTTER PER [AGENCY] STD PLAN [no.]", category: Hardscape }
+    - { name: Curb ramp, text: "CONSTRUCT CURB RAMP, CASE [x], PER [AGENCY] STD PLAN [no.]", category: Accessibility }
+    - { name: Sidewalk, text: "CONSTRUCT [x]\" PCC SIDEWALK PER [AGENCY] STD PLAN [no.]", category: Hardscape }
+    - { name: Driveway, text: "CONSTRUCT DRIVEWAY PER [AGENCY] STD PLAN [no.]", category: Hardscape }
+    - { name: Storm drain inlet, text: "CONSTRUCT [type] INLET, TG=[elev], INV=[elev]", category: Drainage }
+    - { name: Storm drain pipe, text: "[size]\" [material] SD @ S=[x.xx]%", category: Drainage }
+    - { name: Spot elevation, text: "FS=[elev] / TC=[elev] / FL=[elev]", category: Grading }
+    - { name: Slope arrow, text: "[x.x]% (direction of flow)", category: Grading }
+    - { name: Match existing, text: "SAWCUT AND MATCH EXISTING", category: General }
+    - { name: Protect in place, text: "PROTECT IN PLACE", category: General }
+    - { name: Remove, text: "REMOVE AND DISPOSE", category: Demolition }
+  placeholder_rule: Fill [AGENCY] and [no.] only from the project's agency standards; leave the brackets if unknown.
+
+ahj_screening:
+  scope: Screening aid for proposals and early due diligence. Not an entitlement determination.
+  inputs: [Jurisdiction, Project type, Site acreage, Disturbed acreage, Existing building SF, Proposed building SF, New or replaced impervious SF, Frontage on a state highway (Y/N)]
+  compare_max: 3
+  source_priority:
+    - Current municipal or county code and the agency's published checklists (cite URL and access date)
+    - Agency stormwater, grading and public works standards
+    - State requirements (state stormwater construction permit, environmental review, state DOT encroachment)
+    - Firm experience notes supplied by the user (label as firm knowledge, not code)
+  must_flag_for_human_check: [Thresholds read from a source older than 12 months, Conflicting sources, Any number not found in a cited source]
+
+site_grading:
+  input_formats: [CSV point file (PNEZD or PENZD), LandXML surface or points, DXF with 3D points or polylines, Excel point table]
+  vertical_datum_note: State the vertical datum and units from the survey; if not stated, ask.
+  check_thresholds:
+    - { check: Accessible route running slope max, value: "5.0% (1:20)", source: "2010 ADA Standards 403.3" }
+    - { check: Accessible route cross slope max, value: "2.08% (1:48)", source: "2010 ADA Standards 403.3" }
+    - { check: Paved area minimum slope (firm default), value: "1.0%", source: "Firm practice - confirm per agency" }
+    - { check: Landscape minimum slope away from building (firm default), value: "2.0%", source: "Firm practice - confirm per agency" }
+  rainfall_note: Rainfall animation is illustrative only and is not a hydrologic or hydraulic calculation.
+
+dashboard:
+  refresh_time: "07:00 local"
+  sources: [Outlook mail, Outlook calendar, Teams chats and channels, OneDrive and SharePoint files, Planner or To Do tasks]
+  sections: [Today, Pipeline and proposals, Action items, Decisions and dates, Waiting on others, Archive]
+  archive_rule: Completed items move to Archive with the completion date and the evidence link; never delete.
+
+utilization:
+  target_percent: 80
+  standard_hours_per_week: 40
+  fiscal_year: January-December
+  period: Semi-monthly
+  holidays_source: Firm holiday calendar supplied by the user (do not assume)
+  chargeable_definition: Hours to client project numbers; overhead, proposal, training and PTO are non-chargeable.
+
+timesheet:
+  increment_hours: 0.25
+  project_number_pattern: "{YY}{####}.{##} (project.phase)"
+  phases:
+    - { code: "01", name: Project management }
+    - { code: "02", name: Survey and base mapping }
+    - { code: "03", name: Preliminary design }
+    - { code: "04", name: Final design and PS&E }
+    - { code: "05", name: Permitting and agency coordination }
+    - { code: "06", name: Construction phase services }
+  overhead_codes: [General administration, Proposal / business development, Training, Professional development, PTO, Holiday]
+  principles:
+    - Self-check aid for the user's own time; never a monitoring tool for others
+    - The user confirms every line; the skill never submits a timesheet
+    - Evidence is a hint, not proof of time worked
+
+numbering:
+  plan_review_comment: "{sheet}-{###}"
+  file_name: "{project}_{artifact}_{YYYY-MM-DD}_v{#}"
+
+glossary:
+  AHJ: Authority having jurisdiction
+  CEQA: California Environmental Quality Act
+  CGP: Construction General Permit (state stormwater permit for construction)
+  FL: Flow line
+  FS: Finished surface
+  LID: Low impact development
+  MS4: Municipal separate storm sewer system
+  PS&E: Plans, specifications and estimate
+  ROW: Right of way
+  SWPPP: Storm water pollution prevention plan
+  TC: Top of curb
+  TIN: Triangulated irregular network
+  UT: Utilization

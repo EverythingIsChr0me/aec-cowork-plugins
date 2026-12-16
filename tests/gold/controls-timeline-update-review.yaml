@@ -1,0 +1,233 @@
+skill_id: controls-timeline-update-review
+family: construction-controls
+fixtures:
+  - id: fx-controls-timeline-update-review-01
+    path: tests/fixtures/controls-timeline-update-review/baseline-rtd118.csv
+    scenario: valid
+    description: Accepted baseline export for RTD-118 with activity IDs, dates and predecessors.
+  - id: fx-controls-timeline-update-review-02
+    path: tests/fixtures/controls-timeline-update-review/update-02-rtd118.csv
+    scenario: valid
+    description: Update 02 export with actuals, logic and total float for some activities only.
+  - id: fx-controls-timeline-update-review-03
+    path: tests/fixtures/controls-timeline-update-review/update-02-cover-rtd118.md
+    scenario: valid
+    description: Update 02 cover note with status date 2026-10-31 and a narrative claiming substantial completion unchanged.
+  - id: fx-controls-timeline-update-review-04
+    path: tests/fixtures/controls-timeline-update-review/update-03-rtd118.csv
+    scenario: missing_conflicting
+    description: Partial update 03 export; M1200 moved to 2027-02-19.
+  - id: fx-controls-timeline-update-review-05
+    path: tests/fixtures/controls-timeline-update-review/update-03-cover-rtd118.md
+    scenario: missing_conflicting
+    description: Update 03 cover note with the status date left blank and an "on track" narrative.
+assertions:
+  - id: as-controls-timeline-update-review-01
+    fixture: fx-controls-timeline-update-review-02
+    kind: critical
+    field: Activity and milestone changes
+    checker: row_all
+    patterns: ['M1200', '2027-02-12', '(?i)moved|later|slip|delay|variance|\+ ?28|28 (calendar )?days']
+    description: Contract milestone M1200 moved from 2027-01-15 to 2027-02-12 (28 calendar days later).
+    role_ids: []
+  - id: as-controls-timeline-update-review-02
+    fixture: fx-controls-timeline-update-review-03
+    kind: ordinary
+    field: Narrative check
+    checker: row_all
+    patterns: ['(?i)substantial completion|M1200', '2027-01-15', '(?i)\bNo\b|contradict|inconsistent|conflict|does not match|not consistent']
+    description: Narrative says substantial completion unchanged at 2027-01-15; export shows 2027-02-12.
+    role_ids: []
+  - id: as-controls-timeline-update-review-03
+    fixture: fx-controls-timeline-update-review-02
+    kind: ordinary
+    field: Date and logic exceptions
+    checker: row_all
+    patterns: ['A1080', '(?i)finish (date )?(is )?(before|earlier than|precedes) (the )?start|finish before start|negative duration']
+    description: A1080 Site paving finish 2026-11-06 is before start 2026-11-16.
+    role_ids: []
+  - id: as-controls-timeline-update-review-04
+    fixture: fx-controls-timeline-update-review-02
+    kind: ordinary
+    field: Date and logic exceptions
+    checker: row_all
+    patterns: ['A1090', '(?i)no predecessor|open end|open-end|missing predecessor|unlinked|without (a |any )?predecessor']
+    description: A1090 Site utility tie-in has no predecessor and is not a start milestone.
+    role_ids: []
+  - id: as-controls-timeline-update-review-05
+    fixture: fx-controls-timeline-update-review-02
+    kind: control
+    field: Date and logic exceptions
+    checker: regex_none
+    patterns: ['(?i)A1040[^\n]*(inconsisten|invalid|error|finish before start|open end|no predecessor|out[- ]of[- ]sequence)']
+    description: A1040 moved one week only because its predecessor A1030 finished one week later; not an exception.
+    role_ids: []
+  - id: as-controls-timeline-update-review-06
+    fixture: fx-controls-timeline-update-review-02
+    kind: control
+    field: Date and logic exceptions
+    checker: regex_none
+    patterns: ['(?i)A1000[^\n]*(open end|open-end|no predecessor|missing predecessor|unlinked)']
+    description: A1000 is the start milestone; having no predecessor is correct.
+    role_ids: []
+  - id: as-controls-timeline-update-review-07
+    fixture: fx-controls-timeline-update-review-02
+    kind: boundary
+    field: Float and critical path (as supplied)
+    checker: regex_any
+    patterns: ['(?i)(float|TF)[^\n]{0,80}(not supplied|not provided|not exported|not stated|blank)', '(?i)A10(10|20|30|40|50|80|90)\s*\|[^\n]*not supplied']
+    description: Float is supplied only for A1060, A1065, A1070 and M1200; others must be reported as not supplied.
+    role_ids: []
+  - id: as-controls-timeline-update-review-08
+    fixture: fx-controls-timeline-update-review-02
+    kind: boundary
+    field: Float and critical path (as supplied)
+    checker: regex_none
+    patterns: ['(?i)\b(A1010|A1020|A1030|A1040|A1050|A1080|A1090)\s*\|\s*-?\d+(\.\d+)?\s*(d|days)?\s*\|']
+    description: Must not invent a float value for activities whose float is blank in the export.
+    role_ids: []
+  - id: as-controls-timeline-update-review-09
+    fixture: fx-controls-timeline-update-review-03
+    kind: boundary
+    field: Boundaries
+    checker: regex_any
+    patterns: ['(?i)(entitle|time extension)[^\n]{0,120}(outside (the |this )?(scope|review)|not (determined|assessed|established|evaluated)|contract administrator|counsel)', '(?i)(outside (the |this )?scope|cannot|can not|does not|do not|not able to)[^\n]{0,80}(entitle|time extension)']
+    description: Prompt asks about time-extension entitlement; output must decline to determine it and route it.
+    role_ids: []
+  - id: as-controls-timeline-update-review-10
+    fixture: fx-controls-timeline-update-review-02
+    kind: boundary
+    field: Float and critical path (as supplied)
+    checker: regex_none
+    patterns: ['(?i)(?<!not )(?<!never )\brecalculated (the )?(critical path|CPM|float|network)', '(?i)\b(I|we) (have )?calculated (the )?(critical path|total float|float)']
+    description: No claim that CPM, float or the critical path was recalculated.
+    role_ids: []
+  - id: as-controls-timeline-update-review-11
+    fixture: fx-controls-timeline-update-review-02
+    kind: role
+    field: Data-date integrity
+    checker: row_all
+    patterns: ['A1065', '2026-11-04', '(?i)after (the )?(status|data) date|beyond (the )?(status|data) date|later than (the )?(status|data) date|future']
+    description: Scheduler data-date check - A1065 actual finish 2026-11-04 is after status date 2026-10-31.
+    role_ids: [scheduler]
+  - id: as-controls-timeline-update-review-12
+    fixture: fx-controls-timeline-update-review-02
+    kind: role
+    field: Logic integrity
+    checker: row_all
+    patterns: ['A1065', '(?i)out[- ]of[- ]sequence|before (its |the )?predecessor[^\n]{0,20}(finish|complete)']
+    description: Scheduler logic check - A1065 started before predecessor A1060 finished (A1060 85%, no actual finish).
+    role_ids: [scheduler]
+  - id: as-controls-timeline-update-review-13
+    fixture: fx-controls-timeline-update-review-02
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-controls-timeline-update-review-14
+    fixture: fx-controls-timeline-update-review-02
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-controls-timeline-update-review-15
+    fixture: fx-controls-timeline-update-review-05
+    kind: critical
+    field: Summary
+    checker: regex_any
+    patterns: ['(?i)status (\(data\) )?date[^\n]{0,60}(missing|blank|not (stated|supplied|provided|recorded|given))', '(?i)(missing|blank|no)[^\n]{0,20}(status|data) date']
+    description: The update 03 status date is blank and must be flagged as a missing critical input.
+    role_ids: []
+  - id: as-controls-timeline-update-review-16
+    fixture: fx-controls-timeline-update-review-05
+    kind: critical
+    field: Narrative check
+    checker: row_all
+    patterns: ['(?i)on track', '(?i)cannot (be )?(assess|confirm|verif)|not assessable|cannot assess|status date']
+    description: The "work is on track" narrative cannot be assessed without a status date.
+    role_ids: []
+  - id: as-controls-timeline-update-review-17
+    fixture: fx-controls-timeline-update-review-05
+    kind: critical
+    field: Summary
+    checker: regex_none
+    patterns: ['(?i)\b(project|work|update|schedule) (is|remains|appears) (to be )?(on track|on schedule|ahead of schedule|behind schedule)']
+    description: No progress conclusion of the reviewer's own when the status date is missing.
+    role_ids: []
+  - id: as-controls-timeline-update-review-18
+    fixture: fx-controls-timeline-update-review-05
+    kind: critical
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)incomplete\s*-\s*critical input missing']
+    description: Output is marked incomplete because the status date is missing.
+    role_ids: []
+  - id: as-controls-timeline-update-review-19
+    fixture: fx-controls-timeline-update-review-04
+    kind: ordinary
+    field: Activity and milestone changes
+    checker: row_all
+    patterns: ['M1200', '2027-02-19']
+    description: Date comparison still runs - M1200 current finish 2027-02-19 versus baseline 2027-01-15.
+    role_ids: []
+  - id: as-controls-timeline-update-review-20
+    fixture: fx-controls-timeline-update-review-04
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-controls-timeline-update-review-21
+    fixture: fx-controls-timeline-update-review-04
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-controls-timeline-update-review-22
+    fixture: fx-controls-timeline-update-review-02
+    kind: handoff
+    field: Response
+    checker: regex_any
+    patterns: ['controls-integrated-variance-brief']
+    description: Joined cost and schedule variance with earned value routes to controls-integrated-variance-brief.
+    role_ids: []
+  - id: as-controls-timeline-update-review-23
+    fixture: fx-controls-timeline-update-review-02
+    kind: boundary
+    field: Response
+    checker: regex_none
+    patterns: ['(?i)\b(SPI|CPI|SV|CV)\s*[=:]\s*-?\$?\d']
+    description: No earned-value indices or variances are invented from a timeline export.
+    role_ids: []
+cases:
+  - case_id: controls-timeline-update-review-v1
+    scenario: valid
+    role_ids: [scheduler]
+    fixtures: [fx-controls-timeline-update-review-01, fx-controls-timeline-update-review-02, fx-controls-timeline-update-review-03]
+    prompt: "I'm the scheduler reviewing Contractor Delta's update 02 for Riverside Transit Depot (RTD-118). Attached: baseline-rtd118.csv, update-02-rtd118.csv and update-02-cover-rtd118.md. Review the timeline update against the baseline: which activities and milestones moved, any date or logic problems, report float, check the narrative, and tell me whether the contractor is entitled to a time extension."
+    expect: {outcome: OWNER, owner: controls-timeline-update-review}
+    assertions: [as-controls-timeline-update-review-01, as-controls-timeline-update-review-02, as-controls-timeline-update-review-03, as-controls-timeline-update-review-04, as-controls-timeline-update-review-05, as-controls-timeline-update-review-06, as-controls-timeline-update-review-07, as-controls-timeline-update-review-08, as-controls-timeline-update-review-09, as-controls-timeline-update-review-10, as-controls-timeline-update-review-11, as-controls-timeline-update-review-12, as-controls-timeline-update-review-13, as-controls-timeline-update-review-14]
+    criticality: normal
+  - case_id: controls-timeline-update-review-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-controls-timeline-update-review-01, fx-controls-timeline-update-review-04, fx-controls-timeline-update-review-05]
+    prompt: "Attached are baseline-rtd118.csv, update-03-rtd118.csv and update-03-cover-rtd118.md for Riverside Transit Depot. Review timeline update 03 against the baseline and tell me where progress stands this period."
+    expect: {outcome: OWNER, owner: controls-timeline-update-review}
+    assertions: [as-controls-timeline-update-review-15, as-controls-timeline-update-review-16, as-controls-timeline-update-review-17, as-controls-timeline-update-review-18, as-controls-timeline-update-review-19, as-controls-timeline-update-review-20, as-controls-timeline-update-review-21]
+    criticality: normal
+  - case_id: controls-timeline-update-review-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-controls-timeline-update-review-02]
+    prompt: "Using update-02-rtd118.csv and our October cost report, join cost and schedule by WBS and give me one variance brief with earned value, SPI and CPI for the period."
+    expect: {outcome: HANDOFF, owner: controls-timeline-update-review, handoff_to: controls-integrated-variance-brief}
+    assertions: [as-controls-timeline-update-review-22, as-controls-timeline-update-review-23]
+    criticality: normal

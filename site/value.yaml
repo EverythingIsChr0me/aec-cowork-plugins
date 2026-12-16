@@ -1,0 +1,59 @@
+# Business value shown on the site. Say what the work is worth, not how much time it saves:
+# there are no measured savings yet (see docs/status.md). The build fails if a team or a
+# skill that a role starts with has no entry here.
+
+teams:
+  - plugin: project-delivery
+    who: Project and design managers
+    headline: Turn every meeting into owned actions and recorded decisions
+    problem: Actions and decisions get buried in transcripts and inboxes.
+    gain: Minutes, RFIs and a risk register that show who owns what, and by when.
+  - plugin: construction-controls
+    who: Field, cost and schedule teams
+    headline: Explain cost and schedule variance with sources
+    problem: Errors in estimates, updates and change orders surface too late.
+    gain: Reviews that show the math, the contract clause and what's missing before you respond.
+  - plugin: design-production
+    who: Designers and BIM teams
+    headline: Spend coordination time on design, not issue admin
+    problem: The same comment or clash turns up in several lists.
+    gain: One deduplicated log with owners and statuses, plus the meeting agenda.
+  - plugin: building-systems
+    who: MEP and commissioning engineers
+    headline: Catch MEP document conflicts before they reach site
+    problem: Requirements, narratives, equipment tables and test records drift apart.
+    gain: A line-by-line check of what matches, what conflicts and what has no evidence.
+  - plugin: civil
+    who: Civil engineers
+    headline: Turn site inputs and published rules into a cited screening matrix
+    problem: Every jurisdiction has its own rules, and proposals are due anyway.
+    gain: Requirements compared side by side, with a source for every threshold.
+
+skills:
+  aec-daily-report: Get a complete record the same day, from the rough notes you already take.
+  aec-design-qaqc-review: Answer each comment once. Duplicates are merged and conflicts are flagged before the set goes out.
+  arch-finish-material-register: Catch mismatches between schedules, specs and products before you order.
+  arch-program-brief: Settle conflicting requirements early, with a record of who asked for what.
+  civil-ahj-screening: Compare permit requirements early, with a source for every threshold.
+  civil-drainage-report-review: Catch mismatches between criteria, inputs and results before you submit.
+  civil-jurisdiction-plan-review: Catch checklist gaps before the agency sends them back as comments.
+  civil-transportation-study-brief: Get the key findings from a long study without mixing up scenarios or count periods.
+  controls-document-register: Know which revision is current before anyone builds from the wrong one.
+  controls-estimate-cost-review: Catch math errors, dropped allowances and unit mismatches before the number goes out.
+  controls-integrated-variance-brief: Start the monthly review with cost, schedule and changes already lined up by WBS.
+  controls-timeline-update-review: See which milestones moved, and whether the narrative matches the data, before you accept an update.
+  delivery-risk-decision-register: Know what's open, who owns it and what to escalate before the status meeting.
+  env-monitoring-remediation-report: Start the period report from a draft that lines up objectives, results and progress.
+  env-permit-evidence: Know which permit conditions lack evidence before an inspector asks.
+  env-sampling-data-review: Find custody gaps and mismatched results before you rely on the data.
+  env-site-conceptual-summary: Pull the constraints out of a stack of reports, each traced to its source.
+  geo-ground-conditions-summary: Get one clear summary of the ground, with observations kept apart from interpretation.
+  geo-investigation-data-review: Find mismatched samples, depths and lab results before they reach the report.
+  mep-commissioning-evidence: See which tests, deficiencies and manuals are still open before turnover.
+  mep-design-coordination-review: Find conflicts between the owner's requirements and the design while they're still on paper.
+  planning-policy-alternatives-brief: Give decision makers a side-by-side comparison that traces back to adopted policy.
+  planning-survey-gis-handoff: Catch datum, unit and attribute problems before anyone uses the data.
+  production-bim-issue-triage: Spend the coordination meeting on decisions, not on sorting duplicate clashes.
+  production-information-delivery-check: Find missing fields and wrong revisions before the owner does.
+  struct-design-basis-review: Show where each load and seismic criterion comes from before a reviewer asks.
+  struct-inspection-evidence: Have observations and photos organized by component before you assign ratings.

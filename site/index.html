@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEC plugins for Cowork: what your team gets and how to start</title>
+<meta name="description" content="Plugins that help Microsoft 365 Copilot Cowork draft the minutes, logs and reviews that architecture, engineering and construction projects run on. See what your team gets and run a first task.">
+<meta name="theme-color" content="#101316">
+<link rel="canonical" href="{{site}}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AEC plugins for Cowork">
+<meta property="og:description" content="Let Copilot Cowork draft the minutes, logs and reviews your projects run on. See what your team gets and run a first task.">
+<meta property="og:url" content="{{site}}/">
+<meta property="og:image" content="{{site}}/assets/images/share.jpg">
+<meta property="og:image:alt" content="A concrete bridge pier under construction at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/league-gothic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <picture>
+    <source srcset="assets/images/bridge-pier.avif" type="image/avif">
+    <img class="hero-photo" src="assets/images/bridge-pier.webp" width="1536" height="1024" alt="" fetchpriority="high">
+  </picture>
+  <p class="hero-note">Independent community project, in pilot</p>
+  <div class="hero-copy">
+    <h1>AEC plugins for&nbsp;Cowork</h1>
+    <p>Let Copilot Cowork draft the minutes, logs and reviews your projects run on. You check the sources and make the call.</p>
+    <div class="actions">
+      <a class="btn" href="#value">See what your team gets
+        <svg viewBox="0 0 20 14" width="18" height="13" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1.5 7H18M12.2 1.5 18 7l-5.8 5.5"/></svg>
+      </a>
+      <a class="btn btn-quiet" href="#walkthrough">Run your first task</a>
+    </div>
+  </div>
+  <div class="hero-axis" aria-hidden="true"><i></i></div>
+  <div class="hero-datum" aria-hidden="true"></div>
+</header>
+
+<nav class="bar" aria-label="Page sections">
+  <div class="wrap bar-inner">
+    <a class="bar-brand" href="#top">AEC plugins for Cowork</a>
+    <ul class="bar-links">
+      <li><a href="#value">Why use them</a></li>
+      <li><a href="#role">Your role</a></li>
+      <li><a href="#walkthrough">First task</a></li>
+      <li><a href="#plugins">Plugins</a></li>
+      <li><a href="#limits">Limits</a></li>
+      <li><a href="#start">Get started</a></li>
+    </ul>
+    <a class="bar-repo" href="{{repo}}">GitHub</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<section class="band band-slate" id="value" aria-labelledby="value-h">
+  <div class="wrap">
+    <h2 id="value-h">What your team gets</h2>
+    <p class="lead">Project teams lose time turning meetings, exports and markups into documents other people can act on. These plugins draft those documents in a consistent format, with sources. Your time goes into checking and deciding.</p>
+    <ul class="teams">
+{{teams}}
+    </ul>
+    <p class="aside">We don't have measured savings to quote yet. Time one task with and without the plugin to see what it's worth to your team.</p>
+  </div>
+</section>
+
+<section class="band band-graphite" id="role" aria-labelledby="role-h">
+  <div class="wrap">
+    <h2 id="role-h">Start with your role</h2>
+    <p class="lead">Pick your role to see a good first task and what it does for you.</p>
+
+    <div class="role-finder js-only">
+      <div class="role-ask">
+        <label for="role-select">I'm a</label>
+        <span class="role-select-wrap">
+          <select id="role-select">
+{{role_options}}
+          </select>
+          <svg viewBox="0 0 16 10" width="20" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1.5 1.5 6.5 6.5 6.5-6.5"/></svg>
+        </span>
+      </div>
+
+      <div class="role-sheet" id="role-sheet" aria-live="polite">
+        <div class="role-what">
+          <h3 id="role-skill"></h3>
+          <p class="role-where"><span id="role-status" class="tag"></span> <span id="role-plugin"></span></p>
+          <p id="role-value" class="role-value"></p>
+          <p id="role-use"></p>
+          <p class="role-links">
+            <a id="role-samples" href="#">Get sample files</a>
+            <a id="role-more" href="#plugins"></a>
+          </p>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head">
+            <h4>Ask Cowork</h4>
+            <button type="button" class="btn-small" data-copy="#role-prompt">Copy prompt</button>
+          </div>
+          <p id="role-prompt"></p>
+        </div>
+      </div>
+      <p class="aside">Not listed? <a href="#plugins">Browse all {{skill_count}} skills</a>.</p>
+    </div>
+    <p class="no-js-only">The role picker needs JavaScript. <a href="#plugins">Browse every skill below</a> instead.</p>
+  </div>
+</section>
+
+<section class="band band-slate" id="walkthrough" aria-labelledby="walk-h">
+  <div class="wrap">
+    <h2 id="walk-h">Run your first task</h2>
+    <p class="lead">Review a construction estimate that has mistakes planted in it. Allow about five minutes. The project is fictional.</p>
+
+    <ol class="steps" id="steps">
+      <li class="step">
+        <div class="step-copy">
+          <h3>Switch on the plugin</h3>
+          <p>In <a href="https://copilot.cloud.microsoft">Copilot</a>, select <strong>Plugins</strong>, then <strong>Manage all</strong> on the <strong>Cowork</strong> tab. Switch on <strong>Construction Ops for Cowork</strong>.</p>
+          <p>Not in the list? <a href="#start">Ask your admin to deploy it</a>.</p>
+        </div>
+        <figure class="step-show shot">
+          <a href="assets/images/step-switch-on.webp"><picture>
+            <source srcset="assets/images/step-switch-on.avif" type="image/avif">
+            <img src="assets/images/step-switch-on.webp" width="1010" height="314" loading="lazy" alt="The plugin list in Copilot with Civil Engineering, Design Production, Construction Ops and Project Delivery switched on">
+          </picture></a>
+        </figure>
+      </li>
+
+      <li class="step">
+        <div class="step-copy">
+          <h3>Attach the files</h3>
+          <p>Select <strong>New</strong> and make sure <strong>Cowork</strong> is selected, not <strong>Chat</strong>. Use <strong>+</strong> to attach all four files.</p>
+        </div>
+        <div class="step-show sheet">
+          <ul class="files">
+{{files}}
+          </ul>
+          <p class="sheet-foot"><a class="btn" href="samples/estimate-review.zip" download>Download all four
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 2v9M4.5 7.5 8 11l3.5-3.5M2.5 13.5h11"/></svg></a></p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-copy">
+          <h3>Paste the prompt</h3>
+          <p>A good request has four parts: your role, the files, what to check and the result you want. Use the same four for your own work.</p>
+        </div>
+        <div class="step-show sheet">
+          <dl class="prompt-parts" id="walk-prompt">
+            <div><dt>Your role</dt><dd data-prompt-part>I'm the estimator on Northgate Clinic Expansion.</dd></div>
+            <div><dt>The files</dt><dd data-prompt-part>Attached are estimate-revA-revB.csv, basis-of-estimate-revB.md, quote-q-echo-311.txt and budget-actuals-2026-10.csv.</dd></div>
+            <div><dt>What to check</dt><dd data-prompt-part>Check the Rev B estimate math and rate basis, compare it with Rev A and the quote, track allowances and exclusions, summarize escalation and contingency from the basis of estimate,</dd></div>
+            <div><dt>The result</dt><dd data-prompt-part>and give me a cost variance brief against the budget.</dd></div>
+          </dl>
+          <p class="sheet-foot js-only"><button type="button" class="btn" data-copy="#walk-prompt">Copy the whole prompt</button></p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-copy">
+          <h3>Read the open questions</h3>
+          <p>They show what Cowork couldn't confirm and who should answer. The sources come next, and the <strong>Workspace</strong> pane shows which plugin it used.</p>
+          <p>Our run took about two minutes.</p>
+        </div>
+        <figure class="step-show shot shot-result">
+          <a href="assets/images/step-result.webp"><picture>
+            <source srcset="assets/images/step-result.avif" type="image/avif">
+            <img src="assets/images/step-result.webp" width="755" height="660" loading="lazy" alt="Cowork's result, listing six open questions about the estimate, each with the person who should answer, followed by the four source files it reviewed">
+          </picture></a>
+          <a class="shot-inset" href="assets/images/step-workspace.webp"><picture>
+            <source srcset="assets/images/step-workspace.avif" type="image/avif">
+            <img src="assets/images/step-workspace.webp" width="388" height="290" loading="lazy" alt="The Workspace pane, listing the four attached files and the Construction Ops plugin">
+          </picture></a>
+        </figure>
+      </li>
+
+      <li class="step">
+        <div class="step-copy">
+          <h3>Check the result</h3>
+          <p>Tick off what your draft caught. The wording will vary, but the findings should match.</p>
+          <p>On real work, compare numbers, dates and names with your source files before you use them.</p>
+        </div>
+        <div class="step-show sheet">
+          <div class="catch">
+            <p class="catch-label">Line E-07, slab on grade</p>
+            <p class="catch-math"><span>420 CY &times; $185</span> <span>= $77,700</span></p>
+            <p class="catch-note">Rev B carries <s>$82,700</s>. That's $5,000 too much.</p>
+          </div>
+          <ul class="checks" id="checks">
+{{checks}}
+          </ul>
+          <p class="sheet-foot checks-count js-only" id="checks-count" role="status">0 of {{check_count}} found</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="more-examples">
+      <h3>More examples to run</h3>
+      <ul class="examples">
+{{examples}}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band band-graphite" id="plugins" aria-labelledby="plugins-h">
+  <div class="wrap">
+    <h2 id="plugins-h">All ten plugins</h2>
+    <p class="lead">Switch on only the ones your team needs, because Cowork picks the right skill more reliably that way. You don't have to name a skill. Just ask.</p>
+
+    <div class="browser" id="browser">
+      <div class="browser-list">
+        <h3 id="list-main">Start with these</h3>
+        <div class="plugin-tabs">
+{{main_tabs}}
+        </div>
+        <h3 id="list-proto">Prototypes</h3>
+        <p>Not yet run in live Cowork. Use them with sample files only.</p>
+        <div class="plugin-tabs">
+{{prototype_tabs}}
+        </div>
+      </div>
+      <div class="browser-panels">
+{{panels}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="limits" aria-labelledby="limits-h">
+  <div class="photo">
+    <picture>
+      <source srcset="assets/images/site-office.avif" type="image/avif">
+      <img src="assets/images/site-office.webp" width="1536" height="1024" loading="lazy" alt="">
+    </picture>
+    <div class="wrap photo-copy">
+      <h2 id="limits-h">You decide what leaves your&nbsp;desk</h2>
+      <p>Every result is a draft for the responsible professional to review.</p>
+    </div>
+  </div>
+  <div class="band band-slate band-tight">
+    <div class="wrap split">
+      <div>
+        <h3>What the plugins never do</h3>
+        <ul class="ruled">
+          <li>Approve, certify, seal or stamp anything</li>
+          <li>Give legal opinions or decide who is owed time or money</li>
+          <li>Send, file or issue anything for you</li>
+          <li>Size structures, systems or drainage</li>
+          <li>Read other people's mail, timesheets or utilization</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What happens to your files</h3>
+        <ul class="ruled">
+          <li>They stay in your Microsoft 365 tenant</li>
+          <li>The plugins are instructions only, with no connectors or outside services</li>
+          <li>Cowork sees only what you attach or can already open</li>
+        </ul>
+        <h3>Where the pilot stands</h3>
+        <p>Every skill has been checked against fictional projects. Only a few have been run live, and practitioners haven't reviewed the results yet. See <a href="{{repo}}/blob/main/docs/status.md">what's been tested</a> and <a href="{{repo}}/blob/main/docs/limitations.md">known issues</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start" aria-labelledby="start-h">
+  <div class="photo">
+    <picture>
+      <source srcset="assets/images/steel-frame.avif" type="image/avif">
+      <img src="assets/images/steel-frame.webp" width="1536" height="1024" loading="lazy" alt="">
+    </picture>
+    <div class="wrap photo-copy">
+      <h2 id="start-h">Bring it to your team</h2>
+      <p>Start with one team and one task it repeats every week, like meeting minutes or the daily report.</p>
+    </div>
+  </div>
+  <div class="band band-slate band-tight">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h3>If you use Cowork</h3>
+        <p>You need a Microsoft 365 Copilot license with Cowork and at least one plugin deployed by your admin.</p>
+        <ul class="links">
+          <li><a href="{{repo}}/blob/main/docs/getting-started.md">Getting started</a><span>Switch plugins on and write a good request</span></li>
+          <li><a href="{{repo}}/blob/main/docs/prompts.md">Prompt library</a><span>Starter prompts to copy and adapt</span></li>
+          <li><a href="{{repo}}/issues/new/choose">Give feedback</a><span>What worked, what didn't and what to add. Don't attach real project files.</span></li>
+        </ul>
+        <div class="note js-only">
+          <p id="admin-note">Could you look at deploying the AEC plugins for Copilot Cowork to a small pilot group? The setup guide covers tailoring, building and uploading them: {{repo}}/blob/main/docs/admin-setup.md</p>
+          <button type="button" class="btn-small" data-copy="#admin-note">Copy this note for your admin</button>
+        </div>
+      </div>
+      <div>
+        <h3>If you're the admin</h3>
+        <p>Start with a small group and the plugins that group needs.</p>
+        <dl class="schedule">
+          <div><dt>Tailor the firm profile</dt><dd>Half a day</dd></div>
+          <div><dt>Build one package per plugin</dt><dd>A few minutes</dd></div>
+          <div><dt>Upload and assign</dt><dd>About 2 minutes each</dd></div>
+          <div><dt>Wait for it to reach users</dt><dd>Up to 2 hours</dd></div>
+          <div><dt>Each user switches it on</dt><dd>1 minute</dd></div>
+        </dl>
+        <a class="btn" href="{{repo}}/blob/main/docs/admin-setup.md">Open the setup guide</a>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>This is an independent community project. It isn't affiliated with, endorsed by or supported by Microsoft. Microsoft, Microsoft 365, Copilot and Teams are trademarks of the Microsoft group of companies.</p>
+    <p>The construction photos are AI-generated illustrations, not real projects. Every project, firm and person in the examples is fictional.</p>
+    <ul>
+      <li><a href="{{repo}}">Source on GitHub</a></li>
+      <li><a href="{{repo}}/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="{{repo}}/blob/main/SUPPORT.md">Support</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script type="application/json" id="role-data">{{role_data}}</script>
+<script src="app.js" defer></script>
+</body>
+</html>

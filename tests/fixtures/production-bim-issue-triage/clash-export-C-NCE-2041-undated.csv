@@ -1,0 +1,4 @@
+IssueID,ClashTest,ObjectID_1,ObjectID_2,Level,Grid,Discipline,AssignedTo,Status,Priority,Description,ExportDate
+CL-0412,MEP vs STR,7731001,5520410,L02,C/4,Mechanical,Mechanical Modeler,Resolved,High,Supply duct clashes with beam,
+CL-0440,FP vs MEP,9910003,7731120,L02,E/5,Fire protection,Fire Protection Modeler,New,High,Sprinkler main clashes with duct,
+CL-0452,ARC vs STR,,5520611,L02,G/1,Architectural,Architectural Modeler,Active,Low,Partition head meets beam soffit,

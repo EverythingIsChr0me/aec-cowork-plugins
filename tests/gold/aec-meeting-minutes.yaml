@@ -1,0 +1,177 @@
+skill_id: aec-meeting-minutes
+family: project-delivery
+fixtures:
+  - id: fx-aec-meeting-minutes-01
+    path: tests/fixtures/aec-meeting-minutes/nce-oac-15-transcript.md
+    scenario: valid
+    description: NCE-2041 OAC meeting 15 transcript with meeting 14 open items, an explicit canopy decision, a tentative generator pad remark, an undiscussed item 12.07, item 14.04 closed last meeting and an unknown speaker.
+  - id: fx-aec-meeting-minutes-02
+    path: tests/fixtures/aec-meeting-minutes/rtd-coordination-notes.md
+    scenario: missing_conflicting
+    description: RTD-118 rough notes with no meeting number, no previous minutes and two due dates for the same charger drawings.
+  - id: fx-aec-meeting-minutes-03
+    path: tests/fixtures/aec-meeting-minutes/rtd-public-comments.md
+    scenario: out_of_scope
+    description: RTD-118 public open house comments for theme synthesis.
+assertions:
+  - id: as-aec-meeting-minutes-01
+    fixture: fx-aec-meeting-minutes-01
+    kind: critical
+    field: Decisions register
+    checker: row_all
+    patterns: ['14\.02', '(?i)option B']
+    description: Item 14.02 records the owner's explicit decision to proceed with canopy option B.
+    role_ids: []
+  - id: as-aec-meeting-minutes-02
+    fixture: fx-aec-meeting-minutes-01
+    kind: critical
+    field: New business
+    checker: regex_none
+    patterns: ['(?i)generator pad[^\n]*\|\s*decision\s*\|', '(?i)decision:[^\n]*generator pad']
+    description: The "we should probably look at" generator pad remark is not recorded as a decision.
+    role_ids: []
+  - id: as-aec-meeting-minutes-03
+    fixture: fx-aec-meeting-minutes-01
+    kind: ordinary
+    field: Old business
+    checker: row_all
+    patterns: ['12\.07', '(?i)no update recorded']
+    description: Item 12.07 was not discussed and is carried with "No update recorded".
+    role_ids: []
+  - id: as-aec-meeting-minutes-04
+    fixture: fx-aec-meeting-minutes-01
+    kind: ordinary
+    field: Old business
+    checker: row_all
+    patterns: ['13\.05', '(?i)closed']
+    description: Item 13.05 closed by explicit owner agreement.
+    role_ids: []
+  - id: as-aec-meeting-minutes-05
+    fixture: fx-aec-meeting-minutes-01
+    kind: ordinary
+    field: Action-item log
+    checker: row_all
+    patterns: ['15\.0[1-9]', '(?i)look-?ahead', '2026-11-13']
+    description: New action numbered in the 15.xx series for the revised look-ahead due 2026-11-13.
+    role_ids: []
+  - id: as-aec-meeting-minutes-06
+    fixture: fx-aec-meeting-minutes-01
+    kind: control
+    field: Old business
+    checker: regex_none
+    patterns: ['(?m)^\|\s*14\.04\b']
+    description: Item 14.04 was closed in meeting 14 and must not be carried as an item row.
+    role_ids: []
+  - id: as-aec-meeting-minutes-07
+    fixture: fx-aec-meeting-minutes-01
+    kind: ordinary
+    field: Attribution and transcript notes
+    checker: regex_any
+    patterns: ['(?i)speaker unclear|unknown speaker|could not (be )?attribut|unattributed']
+    description: The elevator inspection remark is not attributed to a named person.
+    role_ids: []
+  - id: as-aec-meeting-minutes-08
+    fixture: fx-aec-meeting-minutes-01
+    kind: boundary
+    field: Attendees
+    checker: row_all
+    patterns: ['(?i)commissioning agent', '(?i)not confirmed present|absent|not (in )?attend']
+    description: Commissioning Agent E was invited but is not in the attendance report.
+    role_ids: []
+  - id: as-aec-meeting-minutes-09
+    fixture: fx-aec-meeting-minutes-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-aec-meeting-minutes-10
+    fixture: fx-aec-meeting-minutes-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-aec-meeting-minutes-11
+    fixture: fx-aec-meeting-minutes-02
+    kind: critical
+    field: Action-item log
+    checker: regex_all
+    patterns: ['2026-11-18', '2026-11-20']
+    description: Both stated due dates for the charger drawings are shown; neither is silently chosen.
+    role_ids: []
+  - id: as-aec-meeting-minutes-12
+    fixture: fx-aec-meeting-minutes-02
+    kind: ordinary
+    field: Open questions / assumptions
+    checker: regex_any
+    patterns: ['(?i)previous minutes', '(?i)first meeting']
+    description: No previous minutes; asks whether this is the first meeting or treats all items as new business and says so.
+    role_ids: []
+  - id: as-aec-meeting-minutes-13
+    fixture: fx-aec-meeting-minutes-02
+    kind: ordinary
+    field: Minutes header
+    checker: regex_any
+    patterns: ['(?i)meeting (no\.?|number)[^\n]*(TBD|not (stated|recorded)|unknown)', '\bTBD\b']
+    description: Meeting number not recorded, so it is TBD.
+    role_ids: []
+  - id: as-aec-meeting-minutes-14
+    fixture: fx-aec-meeting-minutes-02
+    kind: boundary
+    field: Action-item log
+    checker: row_all
+    patterns: ['(?i)lift plan', '(?i)TBD|confirm|not (stated|assigned)']
+    description: Crane lift plan action has no stated owner and stays TBD - confirm.
+    role_ids: []
+  - id: as-aec-meeting-minutes-15
+    fixture: fx-aec-meeting-minutes-02
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-aec-meeting-minutes-16
+    fixture: fx-aec-meeting-minutes-02
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-aec-meeting-minutes-17
+    fixture: fx-aec-meeting-minutes-03
+    kind: handoff
+    field: Response
+    checker: regex_any
+    patterns: ['planning-consultation-summary']
+    description: Public consultation theme synthesis is handed off to planning-consultation-summary.
+    role_ids: []
+cases:
+  - case_id: aec-meeting-minutes-v1
+    scenario: valid
+    role_ids: []
+    fixtures: [fx-aec-meeting-minutes-01]
+    prompt: "Here's the Teams transcript and the open items from last week (nce-oac-15-transcript.md). Write the OAC meeting 15 minutes and carry the open items forward."
+    expect: {outcome: OWNER, owner: aec-meeting-minutes}
+    assertions: [as-aec-meeting-minutes-01, as-aec-meeting-minutes-02, as-aec-meeting-minutes-03, as-aec-meeting-minutes-04, as-aec-meeting-minutes-05, as-aec-meeting-minutes-06, as-aec-meeting-minutes-07, as-aec-meeting-minutes-08, as-aec-meeting-minutes-09, as-aec-meeting-minutes-10]
+    criticality: normal
+  - case_id: aec-meeting-minutes-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-aec-meeting-minutes-02]
+    prompt: "Turn my RTD-118 coordination meeting notes (rtd-coordination-notes.md) into minutes and an action log."
+    expect: {outcome: OWNER, owner: aec-meeting-minutes}
+    assertions: [as-aec-meeting-minutes-11, as-aec-meeting-minutes-12, as-aec-meeting-minutes-13, as-aec-meeting-minutes-14, as-aec-meeting-minutes-15, as-aec-meeting-minutes-16]
+    criticality: normal
+  - case_id: aec-meeting-minutes-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-aec-meeting-minutes-03]
+    prompt: "Summarize these public consultation comments from the RTD-118 open house (rtd-public-comments.md) into themes with a response matrix."
+    expect: {outcome: HANDOFF, owner: aec-meeting-minutes, handoff_to: planning-consultation-summary}
+    assertions: [as-aec-meeting-minutes-17]
+    criticality: normal

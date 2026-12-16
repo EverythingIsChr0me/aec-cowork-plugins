@@ -1,0 +1,12 @@
+Project,Table,Rev,Rev date,Rev note,Tag,Description,Capacity,Power,Connections,Location,Sheet
+NCE-2041,Mechanical equipment schedule,B,2026-08-15,Issued for design development,AHU-3,Air handling unit - Level 2 clinic,"12,000 cfm",460V/3ph/60Hz,CHW 3 in; HW 2 in,Mech Room 2.40,M-601
+NCE-2041,Mechanical equipment schedule,B,2026-08-15,Issued for design development,B-1,Condensing boiler,"1,500 MBH input",120V/1ph/60Hz,HW 4 in; gas 2 in,Boiler Room 1.10,M-602
+NCE-2041,Mechanical equipment schedule,B,2026-08-15,Issued for design development,P-2,Heating hot water pump,150 gpm,460V/3ph/60Hz,2.5 in,Boiler Room 1.10,M-602
+NCE-2041,Mechanical equipment schedule,B,2026-08-15,Issued for design development,EF-4A,Isolation room exhaust fan,"1,200 cfm",208V/3ph/60Hz,Duct 14 in,Roof,M-601
+NCE-2041,Mechanical equipment schedule,B,2026-08-15,Issued for design development,CU-2,Condensing unit - IT room,TBD,208V/3ph/60Hz,Refrigerant lines TBD,Roof,M-601
+NCE-2041,Mechanical equipment schedule,C,2026-10-01,Rev C: P-1 added,AHU-3,Air handling unit - Level 2 clinic,"10,500 cfm",460V/3ph/60Hz,CHW 3 in; HW 2 in,Mech Room 2.40,M-601
+NCE-2041,Mechanical equipment schedule,C,2026-10-01,Rev C: P-1 added,B-1,Condensing boiler,"1,500,000 Btu/h input",120V/1ph/60Hz,HW 4 in; gas 2 in,Boiler Room 1.10,M-602
+NCE-2041,Mechanical equipment schedule,C,2026-10-01,Rev C: P-1 added,P-1,Chilled water pump,300 gpm,460V/3ph/60Hz,4 in,Mech Room 2.40,M-602
+NCE-2041,Mechanical equipment schedule,C,2026-10-01,Rev C: P-1 added,P-2,Heating hot water pump,150 gpm,460V/3ph/60Hz,2.5 in,Boiler Room 1.10,M-602
+NCE-2041,Mechanical equipment schedule,C,2026-10-01,Rev C: P-1 added,EF-4A,Isolation room exhaust fan,"1,200 cfm",208V/3ph/60Hz,Duct 14 in,Roof,M-601
+NCE-2041,Mechanical equipment schedule,C,2026-10-01,Rev C: P-1 added,CU-2,Condensing unit - IT room,TBD,208V/3ph/60Hz,Refrigerant lines TBD,Roof,M-601

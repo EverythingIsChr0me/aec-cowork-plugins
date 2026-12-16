@@ -1,0 +1,8 @@
+Activity ID,Activity Name,Type,Start,Finish,Actual Start,Actual Finish,% Complete,Predecessors,Total Float (d)
+A1000,Notice to proceed,Start Milestone,2026-03-02,,2026-03-02,,100,,
+A1030,Foundations,Task,2026-04-13,2026-06-05,2026-04-13,2026-06-05,100,A1020,
+A1040,Structural steel erection,Task,2026-06-08,2026-07-31,2026-06-08,2026-07-31,100,A1030,
+A1060,MEP rough-in,Task,2026-08-10,2026-11-13,2026-08-10,,92,A1040,
+A1065,MEP rough-in inspections,Task,2026-11-16,2026-11-27,,,0,A1060,
+A1070,Interior fit-out,Task,2026-11-30,2027-02-05,,,0,A1065,
+M1200,Substantial completion (contract milestone),Finish Milestone,,2027-02-19,,,0,A1070;A1080,

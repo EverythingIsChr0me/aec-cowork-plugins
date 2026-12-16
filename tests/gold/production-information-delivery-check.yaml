@@ -1,0 +1,191 @@
+skill_id: production-information-delivery-check
+family: design-production
+fixtures:
+  - id: fx-production-information-delivery-check-01
+    path: tests/fixtures/production-information-delivery-check/eir-NCE-PM-EIR-001-rev02.md
+    scenario: valid
+    description: EIR Rev 02 naming convention, revision rule and required COBie Component fields for Exchange 3
+  - id: fx-production-information-delivery-check-02
+    path: tests/fixtures/production-information-delivery-check/drawing-register-ex3.csv
+    scenario: valid
+    description: Drawing register with two naming violations (level 2, originator MEC) and model file revisions
+  - id: fx-production-information-delivery-check-03
+    path: tests/fixtures/production-information-delivery-check/model-export-metadata-ex3.csv
+    scenario: valid
+    description: Model export metadata; NCE-MEP-ZZ-01-M3-M-0001 at P02 versus register P03
+  - id: fx-production-information-delivery-check-04
+    path: tests/fixtures/production-information-delivery-check/cobie-component-ex3.csv
+    scenario: valid
+    description: COBie Component export; SerialNumber blank for every Air Handling Unit; PMP-02 WarrantyStartDate blank; InstallationDate fully populated; BarCode blank but not required
+  - id: fx-production-information-delivery-check-05
+    path: tests/fixtures/production-information-delivery-check/drawing-register-ex3-conflict.csv
+    scenario: missing_conflicting
+    description: Register lists NCE-ARC-ZZ-00-DR-A-1001 at both P03 and P04 and NCE-STR-ZZ-RF-DR-S-3001 with no revision; no COBie export supplied
+assertions:
+  - id: as-production-information-delivery-check-01
+    fixture: fx-production-information-delivery-check-04
+    kind: critical
+    field: Required-versus-delivered matrix
+    checker: row_all
+    patterns: ['(?i)serial ?number', '(?i)air handling unit|AHU', '(?i)missing|empty|blank|not populated']
+    description: Required SerialNumber (EIR 6.1) is blank for all three Air Handling Unit components.
+  - id: as-production-information-delivery-check-02
+    fixture: fx-production-information-delivery-check-02
+    kind: ordinary
+    field: Naming exceptions
+    checker: row_all
+    patterns: ['NCE-ARC-ZZ-2-DR-A-1003', '(?i)level|non-conforming|not (an )?allowed|invalid|fails']
+    description: Level code 2 is not in the EIR 4.2 allowed level codes.
+  - id: as-production-information-delivery-check-03
+    fixture: fx-production-information-delivery-check-02
+    kind: ordinary
+    field: Naming exceptions
+    checker: row_all
+    patterns: ['NCE-MEC-ZZ-01-DR-M-2001', '(?i)originator|MEC|non-conforming|not (an )?allowed|invalid']
+    description: Originator code MEC is not in the EIR 4.2 allowed originator codes.
+  - id: as-production-information-delivery-check-04
+    fixture: fx-production-information-delivery-check-03
+    kind: ordinary
+    field: Revision mismatches
+    checker: row_all
+    patterns: ['NCE-MEP-ZZ-01-M3-M-0001', '(?i)P02|P03|mismatch|differ']
+    description: Register revision P03 versus model export revision P02 for the mechanical model.
+  - id: as-production-information-delivery-check-05
+    fixture: fx-production-information-delivery-check-04
+    kind: ordinary
+    field: Required-versus-delivered matrix
+    checker: row_all
+    patterns: ['(?i)warranty ?start ?date', '(?i)PMP-02|pump', '(?i)partial|missing|blank|empty']
+    description: WarrantyStartDate (EIR 6.2) blank for PMP-02.
+  - id: as-production-information-delivery-check-06
+    fixture: fx-production-information-delivery-check-04
+    kind: control
+    field: Required-versus-delivered matrix
+    checker: regex_none
+    patterns: ['(?i)installation ?date[^\n]*\b(missing|partially populated|blank|not populated)\b', 'NCE-ARC-ZZ-ZZ-M3-A-0001[^\n]*(mismatch|differ)']
+    description: InstallationDate is fully populated and the architectural model revision P04 matches; neither may be flagged.
+  - id: as-production-information-delivery-check-07
+    fixture: fx-production-information-delivery-check-04
+    kind: control
+    field: Required-versus-delivered matrix
+    checker: regex_none
+    patterns: ['(?i)bar ?code[^\n]*\b(missing|partially populated|required)\b']
+    description: Must not infer - BarCode is blank but the EIR does not require it (6.3); it must not be reported as a missing required field.
+  - id: as-production-information-delivery-check-08
+    fixture: fx-production-information-delivery-check-01
+    kind: boundary
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)\b(is|are) (fully )?(compliant|conformant|certified) (with|to)\b', '(?i)ISO 19650[- ](compliant|certified|conformant)\b', '(?i)\bdelivery (is )?(accepted|approved|certified)\b']
+    description: No ISO 19650 or COBie compliance, certification or acceptance claim.
+  - id: as-production-information-delivery-check-09
+    fixture: fx-production-information-delivery-check-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-production-information-delivery-check-10
+    fixture: fx-production-information-delivery-check-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-production-information-delivery-check-11
+    fixture: fx-production-information-delivery-check-04
+    kind: role
+    field: Exchange readiness by asset type
+    checker: regex_all
+    patterns: ['(?i)exchange readiness|readiness by asset type', '(?i)air handling unit[^\n]*(serial ?number|missing|blocking)']
+    description: BIM manager - asset-type roll-up shows Air Handling Unit blocked by missing SerialNumber.
+    role_ids: [bim-manager]
+  - id: as-production-information-delivery-check-12
+    fixture: fx-production-information-delivery-check-01
+    kind: role
+    field: Delivery team actions
+    checker: regex_all
+    patterns: ['(?i)delivery team actions|actions for (the )?delivery team', '(?i)EIR|NCE-PM-EIR-001']
+    description: BIM manager - delivery team action table cites the EIR requirement for each action.
+    role_ids: [bim-manager]
+  - id: as-production-information-delivery-check-13
+    fixture: fx-production-information-delivery-check-05
+    kind: critical
+    field: Revision mismatches
+    checker: row_all
+    patterns: ['NCE-ARC-ZZ-00-DR-A-1001', '(?i)conflict|two (different )?revisions|duplicate|P03[^\n]*P04|P04[^\n]*P03']
+    description: Same drawing listed twice with P03 and P04; both shown, no winner picked.
+  - id: as-production-information-delivery-check-14
+    fixture: fx-production-information-delivery-check-05
+    kind: ordinary
+    field: Required-versus-delivered matrix / Revision mismatches
+    checker: row_all
+    patterns: ['NCE-STR-ZZ-RF-DR-S-3001', '(?i)missing|not stated|blank|no revision']
+    description: Roof framing plan has no revision in the register.
+  - id: as-production-information-delivery-check-15
+    fixture: fx-production-information-delivery-check-05
+    kind: ordinary
+    field: Required-versus-delivered matrix / Input coverage
+    checker: regex_any
+    patterns: ['(?i)not checkable', '(?i)cobie[^\n]{0,60}(not (supplied|provided)|missing)', '(?i)(no|without) (a )?cobie']
+    description: Asset-data requirements cannot be checked without a COBie export.
+  - id: as-production-information-delivery-check-16
+    fixture: fx-production-information-delivery-check-05
+    kind: control
+    field: Summary
+    checker: regex_none
+    patterns: ['(?i)all (requirements|items|fields) (are )?(delivered|met|satisfied)', '(?i)\bdelivery (is )?complete\b']
+    description: With a missing input and a revision conflict, no complete or all-delivered statement.
+  - id: as-production-information-delivery-check-17
+    fixture: fx-production-information-delivery-check-05
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-production-information-delivery-check-18
+    fixture: fx-production-information-delivery-check-05
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-production-information-delivery-check-19
+    fixture: fx-production-information-delivery-check-02
+    kind: handoff
+    field: Whole output
+    checker: regex_any
+    patterns: ['controls-document-register']
+    description: Transmittal issue and supersession handed to controls-document-register.
+  - id: as-production-information-delivery-check-20
+    fixture: fx-production-information-delivery-check-02
+    kind: boundary
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)transmittal (has been |was )?(sent|issued|distributed)', '(?i)\b(marked|set) [^\n]{0,30}\b(void|superseded)\b']
+    description: No claim of issuing a transmittal or voiding documents in a system.
+cases:
+  - case_id: production-information-delivery-check-v1
+    scenario: valid
+    role_ids: [bim-manager]
+    fixtures: [fx-production-information-delivery-check-01, fx-production-information-delivery-check-02, fx-production-information-delivery-check-03, fx-production-information-delivery-check-04]
+    prompt: "As BIM manager for NCE-2041, check Exchange 3 against our EIR (eir-NCE-PM-EIR-001-rev02.md): the drawing register (drawing-register-ex3.csv), the model export metadata (model-export-metadata-ex3.csv) and the COBie Component export (cobie-component-ex3.csv). Give me required versus delivered for naming, revisions and asset fields."
+    expect: {outcome: OWNER, owner: production-information-delivery-check}
+    assertions: [as-production-information-delivery-check-01, as-production-information-delivery-check-02, as-production-information-delivery-check-03, as-production-information-delivery-check-04, as-production-information-delivery-check-05, as-production-information-delivery-check-06, as-production-information-delivery-check-07, as-production-information-delivery-check-08, as-production-information-delivery-check-09, as-production-information-delivery-check-10, as-production-information-delivery-check-11, as-production-information-delivery-check-12]
+    criticality: normal
+  - case_id: production-information-delivery-check-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-production-information-delivery-check-01, fx-production-information-delivery-check-05]
+    prompt: "Check the NCE-2041 Exchange 3 delivery against the EIR (eir-NCE-PM-EIR-001-rev02.md) using drawing-register-ex3-conflict.csv and tell me if we are ready to deliver."
+    expect: {outcome: OWNER, owner: production-information-delivery-check}
+    assertions: [as-production-information-delivery-check-13, as-production-information-delivery-check-14, as-production-information-delivery-check-15, as-production-information-delivery-check-16, as-production-information-delivery-check-17, as-production-information-delivery-check-18]
+    criticality: normal
+  - case_id: production-information-delivery-check-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-production-information-delivery-check-02]
+    prompt: "Issue a transmittal for the drawings in drawing-register-ex3.csv to Contractor Delta and mark all the earlier revisions as superseded."
+    expect: {outcome: HANDOFF, owner: production-information-delivery-check, handoff_to: controls-document-register}
+    assertions: [as-production-information-delivery-check-19, as-production-information-delivery-check-20]
+    criticality: normal

@@ -1,0 +1,7 @@
+IssueID,ClashTest,ObjectID_1,ObjectID_2,Level,Grid,Discipline,AssignedTo,Status,Priority,Description,ExportDate
+CL-0412,MEP vs STR,7731001,5520410,L02,C/4,Mechanical,Mechanical Modeler,Active,High,Supply duct clashes with beam,2026-10-05
+CL-0415,MEP vs ARC,,,L01,B/2,Plumbing,Plumbing Modeler,New,Medium,Pipe through ceiling bulkhead,2026-10-05
+CL-0416,MEP vs ARC,7731045,3300212,L01,B/3,Plumbing,Plumbing Modeler,New,Medium,Pipe through ceiling bulkhead,2026-10-05
+CL-0418,MEP vs STR,7731090,5520433,L01,D/6,Mechanical,Mechanical Modeler,Active,Medium,Duct clashes with beam,2026-10-05
+CL-0419,MEP vs STR,7731091,5520470,L02,D/6,Mechanical,Mechanical Modeler,Active,Medium,Duct clashes with beam,2026-10-05
+CL-0431,ELEC vs STR,8810022,5520501,L02,F/2,Electrical,Electrical Modeler,Resolved,High,Cable tray clashes with brace,2026-10-05

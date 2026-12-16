@@ -1,0 +1,6 @@
+Project,Rev,Line,CostCode,Description,Qty,Unit,UnitRate,Extended,RateBasis
+NCE-2041,C,E-03,31.20,Mass excavation and backfill,2850,CY,14.20,40470.00,Historical - NCE cost database 2025
+NCE-2041,C,E-07,03.10,Slab on grade 6 in,420,CY,185.00,77700.00,Quote Q-CON-207
+NCE-2041,C,E-07,03.10,Slab on grade 6 in,465,CY,185.00,86025.00,Quote Q-CON-207
+NCE-2041,C,E-09,03.20,Reinforcing steel,38.5,TON,2140.00,82390.00,Historical - NCE cost database 2025
+NCE-2041,C,E-31,07.10,Below-grade waterproofing,6200,SF,,,Not stated

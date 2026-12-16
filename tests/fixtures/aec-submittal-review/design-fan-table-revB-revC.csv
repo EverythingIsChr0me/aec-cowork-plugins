@@ -1,0 +1,6 @@
+project,sheet,revision,tag,service,airflow_cfm,static_in_wg,volts_ph_hz
+NCE-2041,M-601,B,EF-1,Toilet rooms L1,1200,0.75,208/1/60
+NCE-2041,M-601,B,EF-2,Janitor and storage L2,600,0.50,115/1/60
+NCE-2041,M-601,C,EF-1,Toilet rooms L1,1350,0.75,208/1/60
+NCE-2041,M-601,C,EF-2,Janitor and storage L2,600,0.50,115/1/60
+NCE-2041,M-601,C,EF-4,Electrical room L1,800,0.40,115/1/60

@@ -1,0 +1,16 @@
+Project,Rev,Line,CostCode,Description,Qty,Unit,UnitRate,Extended,RateBasis,Note
+NCE-2041,A,E-03,31.20,Mass excavation and backfill,2850,CY,14.20,40470.00,Historical - NCE cost database 2025,
+NCE-2041,A,E-07,03.10,Slab on grade 6 in,410,CY,180.00,73800.00,Historical - NCE cost database 2025,
+NCE-2041,A,E-09,03.20,Reinforcing steel,38.5,TON,2140.00,82390.00,Historical - NCE cost database 2025,
+NCE-2041,A,E-12,05.31,Metal floor deck 1.5 in,9800,SF,4.10,40180.00,Quote Q-ECHO-311,
+NCE-2041,A,E-15,01.51,Temporary heating,1,LS,0.00,0.00,See BoE s3.2,Carried in general conditions line GC-04
+NCE-2041,A,E-20,33.40,Storm drainage piping 12 in,,LF,,,Unpriced,Quantity pending - sheet C-301 scan illegible
+NCE-2041,A,AL-01,01.21,Allowance - hazardous material abatement,1,LS,15000.00,15000.00,Allowance,BoE s4
+NCE-2041,A,AL-02,01.21,Allowance - unforeseen rock excavation,1,LS,25000.00,25000.00,Allowance,BoE s4
+NCE-2041,B,E-03,31.20,Mass excavation and backfill,2850,CY,14.20,40470.00,Historical - NCE cost database 2025,
+NCE-2041,B,E-07,03.10,Slab on grade 6 in,420,CY,185.00,82700.00,Quote Q-CON-207,
+NCE-2041,B,E-09,03.20,Reinforcing steel,38.5,TON,2140.00,82390.00,Historical - NCE cost database 2025,
+NCE-2041,B,E-12,05.31,Metal floor deck 1.5 in,9800,SF,4.10,40180.00,Quote Q-ECHO-311,
+NCE-2041,B,E-15,01.51,Temporary heating,1,LS,0.00,0.00,See BoE s3.2,Carried in general conditions line GC-04
+NCE-2041,B,E-20,33.40,Storm drainage piping 12 in,,LF,,,Unpriced,Quantity pending - sheet C-301 scan illegible
+NCE-2041,B,AL-01,01.21,Allowance - hazardous material abatement,1,LS,15000.00,15000.00,Allowance,BoE s4

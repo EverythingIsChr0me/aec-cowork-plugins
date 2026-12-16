@@ -1,0 +1,4 @@
+Project,Selection ID,Selection date,Tag,Selected by,Basis,Capacity selected,Power
+NCE-2041,S-07,2026-08-10,B-1,Manufacturer A (fictional) selection report,Rev B schedule,"1,500 MBH input",120V/1ph/60Hz
+NCE-2041,S-12,2026-09-20,AHU-3,Manufacturer B (fictional) selection report,Rev C draft,"10,500 cfm",460V/3ph/60Hz
+NCE-2041,S-15,2026-09-22,P-2,Manufacturer C (fictional) selection report,Rev C draft,150 gpm,460V/3ph/60Hz

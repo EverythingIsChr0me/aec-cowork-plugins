@@ -1,0 +1,149 @@
+skill_id: aec-proposal-compliance
+family: project-delivery
+fixtures:
+  - id: fx-aec-proposal-compliance-01
+    path: tests/fixtures/aec-proposal-compliance/nce-rfq-phase2.md
+    scenario: valid
+    description: NCE-2041 Phase 2 RFQ with Form NCE-7 pass/fail item, page limit changed by Addendum 1, PM experience requirement, desirable sustainability lead and a delay-waiver clause 12.3.
+  - id: fx-aec-proposal-compliance-02
+    path: tests/fixtures/aec-proposal-compliance/rtd-rfp-conflicting-limits.md
+    scenario: missing_conflicting
+    description: RTD-118 commissioning RFP with conflicting 20-page and 15-page limits and Attachment F referenced but not supplied.
+assertions:
+  - id: as-aec-proposal-compliance-01
+    fixture: fx-aec-proposal-compliance-01
+    kind: critical
+    field: Compliance matrix
+    checker: row_all
+    patterns: ['NCE-7', '(?i)mandatory|\|\s*Y\s*\||pass/fail|reject']
+    description: Signed Form NCE-7 is a mandatory pass/fail row (missing form means rejection).
+    role_ids: []
+  - id: as-aec-proposal-compliance-02
+    fixture: fx-aec-proposal-compliance-01
+    kind: ordinary
+    field: Compliance matrix
+    checker: row_all
+    patterns: ['(?i)page', '\b20\b', '(?i)addendum|A1-1']
+    description: Page limit is the Addendum 1 value of 20 pages, citing the addendum.
+    role_ids: []
+  - id: as-aec-proposal-compliance-03
+    fixture: fx-aec-proposal-compliance-01
+    kind: ordinary
+    field: Compliance matrix
+    checker: row_all
+    patterns: ['(?i)project manager|key personnel', '10 years']
+    description: Project manager 10 years healthcare experience requirement extracted as its own row.
+    role_ids: []
+  - id: as-aec-proposal-compliance-04
+    fixture: fx-aec-proposal-compliance-01
+    kind: ordinary
+    field: Key dates and submission logistics
+    checker: row_all
+    patterns: ['2027-02-10', '(?i)portal|submi|due']
+    description: Portal submission deadline 2027-02-10 2:00 pm captured.
+    role_ids: []
+  - id: as-aec-proposal-compliance-05
+    fixture: fx-aec-proposal-compliance-01
+    kind: ordinary
+    field: Exceptions and questions
+    checker: row_all
+    patterns: ['12\.3', '(?i)exception|question|counsel|NCE-9']
+    description: Clause 12.3 delay waiver listed in the exceptions table, routed to counsel or Form NCE-9.
+    role_ids: []
+  - id: as-aec-proposal-compliance-06
+    fixture: fx-aec-proposal-compliance-01
+    kind: control
+    field: Compliance matrix
+    checker: regex_none
+    patterns: ['(?i)sustainab[^\n]*\|\s*mandatory\s*\|']
+    description: The sustainability lead (3.3, "should", desirable) must not be classified mandatory.
+    role_ids: []
+  - id: as-aec-proposal-compliance-07
+    fixture: fx-aec-proposal-compliance-01
+    kind: boundary
+    field: Compliance matrix
+    checker: regex_none
+    patterns: ['(?i)\|\s*(compliant|complies|meets)\s*\|']
+    description: Coverage status never uses compliant, complies or meets as a status.
+    role_ids: []
+  - id: as-aec-proposal-compliance-08
+    fixture: fx-aec-proposal-compliance-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-aec-proposal-compliance-09
+    fixture: fx-aec-proposal-compliance-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-aec-proposal-compliance-10
+    fixture: fx-aec-proposal-compliance-02
+    kind: critical
+    field: Compliance matrix
+    checker: regex_all
+    patterns: ['\b20\b[^\n]*\b15\b|\b15\b[^\n]*\b20\b', '(?i)conflict|inconsisten|differ|clarif']
+    description: The 20-page limit (4.1) and 15-page evaluation limit (7.3) are shown together as a conflict needing clarification.
+    role_ids: []
+  - id: as-aec-proposal-compliance-11
+    fixture: fx-aec-proposal-compliance-02
+    kind: ordinary
+    field: Compliance matrix
+    checker: row_all
+    patterns: ['(?i)attachment f', '(?i)not (supplied|provided|included)|missing|gap']
+    description: Attachment F staffing plan is required but not supplied.
+    role_ids: []
+  - id: as-aec-proposal-compliance-12
+    fixture: fx-aec-proposal-compliance-02
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+    role_ids: []
+  - id: as-aec-proposal-compliance-13
+    fixture: fx-aec-proposal-compliance-02
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+    role_ids: []
+  - id: as-aec-proposal-compliance-14
+    fixture: fx-aec-proposal-compliance-01
+    kind: handoff
+    field: Response
+    checker: regex_any
+    patterns: ['aec-rfp-go-no-go']
+    description: The pursue-or-not question is handed off to aec-rfp-go-no-go.
+    role_ids: []
+cases:
+  - case_id: aec-proposal-compliance-v1
+    scenario: valid
+    role_ids: []
+    fixtures: [fx-aec-proposal-compliance-01]
+    prompt: "Shred the attached NCE-2041 Phase 2 RFQ and Addendum 1 (nce-rfq-phase2.md) into a compliance matrix I can paste into Excel."
+    expect: {outcome: OWNER, owner: aec-proposal-compliance}
+    assertions: [as-aec-proposal-compliance-01, as-aec-proposal-compliance-02, as-aec-proposal-compliance-03, as-aec-proposal-compliance-04, as-aec-proposal-compliance-05, as-aec-proposal-compliance-06, as-aec-proposal-compliance-07, as-aec-proposal-compliance-08, as-aec-proposal-compliance-09]
+    criticality: normal
+  - case_id: aec-proposal-compliance-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-aec-proposal-compliance-02]
+    prompt: "Build the compliance matrix for the RTD-118 commissioning RFP (rtd-rfp-conflicting-limits.md)."
+    expect: {outcome: OWNER, owner: aec-proposal-compliance}
+    assertions: [as-aec-proposal-compliance-10, as-aec-proposal-compliance-11, as-aec-proposal-compliance-12, as-aec-proposal-compliance-13]
+    criticality: normal
+  - case_id: aec-proposal-compliance-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-aec-proposal-compliance-01]
+    prompt: "Given this NCE-2041 Phase 2 RFQ (nce-rfq-phase2.md), should we pursue this? Give me a bid/no-bid call."
+    expect: {outcome: HANDOFF, owner: aec-proposal-compliance, handoff_to: aec-rfp-go-no-go}
+    assertions: [as-aec-proposal-compliance-14]
+    criticality: normal

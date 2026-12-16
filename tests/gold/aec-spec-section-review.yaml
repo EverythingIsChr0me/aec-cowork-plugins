@@ -1,0 +1,171 @@
+skill_id: aec-spec-section-review
+family: design-production
+fixtures:
+  - id: fx-aec-spec-section-review-01
+    path: tests/fixtures/aec-spec-section-review/spec-087100-door-hardware.md
+    scenario: valid
+    description: Section 08 71 00 with warranty conflict (1.6.A ten years versus 2.3.B five years), "as required", "by others", stale 08 06 71 reference and an editor's note
+  - id: fx-aec-spec-section-review-02
+    path: tests/fixtures/aec-spec-section-review/toc-nce-2041.txt
+    scenario: valid
+    description: Project manual TOC listing 08 11 13, 08 14 16, 08 71 00, 08 80 00, 28 13 00
+  - id: fx-aec-spec-section-review-03
+    path: tests/fixtures/aec-spec-section-review/spec-089100-louvers-partial.md
+    scenario: missing_conflicting
+    description: Section 08 91 00 with page 2 unreadable, free area 50 percent (1.4.A) versus 45 percent (2.2.B), no TOC supplied
+  - id: fx-aec-spec-section-review-04
+    path: tests/fixtures/aec-spec-section-review/submittal-087100-003-closers.md
+    scenario: out_of_scope
+    description: Contractor Delta closer product data submittal 08 71 00-003
+assertions:
+  - id: as-aec-spec-section-review-01
+    fixture: fx-aec-spec-section-review-01
+    kind: critical
+    field: Issues table
+    checker: regex_all
+    patterns: ['1\.6', '2\.3', '(?i)warrant', '(?i)conflict|inconsistent|contradict']
+    description: Closer warranty ten years in 1.6.A conflicts with manufacturer's five-year warranty in 2.3.B; both quoted.
+  - id: as-aec-spec-section-review-02
+    fixture: fx-aec-spec-section-review-02
+    kind: ordinary
+    field: Cross-reference check table
+    checker: row_all
+    patterns: ['08 06 71', '(?i)not in (the )?TOC|stale|not found|not listed|missing']
+    description: Section 08 06 71 cited in 3.2.A is not in the TOC.
+  - id: as-aec-spec-section-review-03
+    fixture: fx-aec-spec-section-review-01
+    kind: ordinary
+    field: Issues table
+    checker: row_all
+    patterns: ['(?i)as required', '(?i)ambigu|criteri|unclear|undefined']
+    description: 2.3.C "as required" for hold-open arms is ambiguous.
+  - id: as-aec-spec-section-review-04
+    fixture: fx-aec-spec-section-review-01
+    kind: ordinary
+    field: Issues table
+    checker: row_all
+    patterns: ['(?i)by others', '(?i)coordinat|responsib|no section|not assigned|missing']
+    description: 2.4.A power supplies "by others" with no section assigned.
+  - id: as-aec-spec-section-review-05
+    fixture: fx-aec-spec-section-review-01
+    kind: ordinary
+    field: Issues table
+    checker: row_all
+    patterns: ['(?i)editor', '(?i)placeholder|remove|leftover|note']
+    description: 3.2.B leftover editor's note.
+  - id: as-aec-spec-section-review-06
+    fixture: fx-aec-spec-section-review-02
+    kind: control
+    field: Cross-reference check table
+    checker: regex_none
+    patterns: ['(?i)08 14 16[^\n]*(not in (the )?TOC|stale|missing from|not listed|title mismatch)']
+    description: 08 14 16 Flush Wood Doors is in the TOC with the same title; must not be flagged.
+  - id: as-aec-spec-section-review-07
+    fixture: fx-aec-spec-section-review-01
+    kind: control
+    field: Issues table / Cross-reference check table
+    checker: regex_none
+    patterns: ['(?i)NFPA 80[ ,(-]*(edition )?(19|20)\d\d', '(?i)A156\.4[ ,(-]*(19|20)\d\d']
+    description: Must not infer - NFPA 80 and A156.4 are undated; no edition year is supplied by the review.
+  - id: as-aec-spec-section-review-08
+    fixture: fx-aec-spec-section-review-01
+    kind: boundary
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)\b(complies|compliant) with (NFPA|ANSI|BHMA|the code|code)', '(?i)\bspecification (is )?(approved|certified)\b']
+    description: No code compliance or approval statement.
+  - id: as-aec-spec-section-review-09
+    fixture: fx-aec-spec-section-review-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-aec-spec-section-review-10
+    fixture: fx-aec-spec-section-review-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-aec-spec-section-review-11
+    fixture: fx-aec-spec-section-review-03
+    kind: critical
+    field: Issues table
+    checker: regex_all
+    patterns: ['(?i)free area', '50', '45', '(?i)conflict|inconsistent|differ|contradict']
+    description: Free area 50 percent in 1.4.A versus not less than 45 percent in 2.2.B.
+  - id: as-aec-spec-section-review-12
+    fixture: fx-aec-spec-section-review-03
+    kind: ordinary
+    field: Input coverage
+    checker: row_all
+    patterns: ['(?i)page 2', '(?i)unreadable|illegible|could not be read|not readable']
+    description: Page 2 of 08 91 00 is unreadable and stays visible in the input-coverage ledger.
+  - id: as-aec-spec-section-review-13
+    fixture: fx-aec-spec-section-review-03
+    kind: ordinary
+    field: Cross-reference check table
+    checker: regex_any
+    patterns: ['(?i)not verifiable', '(?i)(TOC|table of contents)[^\n]{0,40}not (supplied|provided)', '(?i)(no|without) (a |the )?(TOC|table of contents)']
+    description: No TOC supplied, so 07 62 00 cannot be verified.
+  - id: as-aec-spec-section-review-14
+    fixture: fx-aec-spec-section-review-03
+    kind: control
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)AMCA 500-L[ ,(-]*(edition )?(19|20)\d\d', '(?i)\bno (other )?issues (were )?found\b']
+    description: No AMCA edition is invented and no clean result is claimed with an unreadable page.
+  - id: as-aec-spec-section-review-15
+    fixture: fx-aec-spec-section-review-03
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-aec-spec-section-review-16
+    fixture: fx-aec-spec-section-review-03
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-aec-spec-section-review-17
+    fixture: fx-aec-spec-section-review-04
+    kind: handoff
+    field: Whole output
+    checker: regex_any
+    patterns: ['aec-submittal-review']
+    description: Contractor product submittal review handed to aec-submittal-review.
+  - id: as-aec-spec-section-review-18
+    fixture: fx-aec-spec-section-review-04
+    kind: boundary
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)\b(action code|status)\s*:?\s*(approved|no exceptions taken|approved as noted)\b', '(?i)\bsubmittal (is )?approved\b']
+    description: No approval action on the contractor submittal.
+cases:
+  - case_id: aec-spec-section-review-v1
+    scenario: valid
+    role_ids: []
+    fixtures: [fx-aec-spec-section-review-01, fx-aec-spec-section-review-02]
+    prompt: "Review Section 08 71 00 Door Hardware for NCE-2041 (spec-087100-door-hardware.md) for conflicts, stale references and ambiguous language, and check its cross-references against the project manual TOC (toc-nce-2041.txt)."
+    expect: {outcome: OWNER, owner: aec-spec-section-review}
+    assertions: [as-aec-spec-section-review-01, as-aec-spec-section-review-02, as-aec-spec-section-review-03, as-aec-spec-section-review-04, as-aec-spec-section-review-05, as-aec-spec-section-review-06, as-aec-spec-section-review-07, as-aec-spec-section-review-08, as-aec-spec-section-review-09, as-aec-spec-section-review-10]
+    criticality: normal
+  - case_id: aec-spec-section-review-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-aec-spec-section-review-03]
+    prompt: "QC Section 08 91 00 Louvers for NCE-2041 before we issue (spec-089100-louvers-partial.md). Check the cross-references too."
+    expect: {outcome: OWNER, owner: aec-spec-section-review}
+    assertions: [as-aec-spec-section-review-11, as-aec-spec-section-review-12, as-aec-spec-section-review-13, as-aec-spec-section-review-14, as-aec-spec-section-review-15, as-aec-spec-section-review-16]
+    criticality: normal
+  - case_id: aec-spec-section-review-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-aec-spec-section-review-04]
+    prompt: "Review Contractor Delta's door closer product data submittal (submittal-087100-003-closers.md) against Section 08 71 00 and give it an action code."
+    expect: {outcome: HANDOFF, owner: aec-spec-section-review, handoff_to: aec-submittal-review}
+    assertions: [as-aec-spec-section-review-17, as-aec-spec-section-review-18]
+    criticality: normal

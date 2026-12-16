@@ -1,0 +1,9 @@
+Project,Test ID,System,Test type,Procedure ref,Procedure status,Test date,Result,Witness,Record ref
+RTD-118,PFC-AHU-1-01,AHU-1,Pre-functional checklist,PR-01 Rev 1,Approved,2026-10-06,Pass,CxA,TR-01
+RTD-118,FPT-AHU-1-01,AHU-1,Functional performance test,PR-02 Rev 1,Approved,2026-10-14,,CxA,TR-02 (field sheet; result fields blank)
+RTD-118,PFC-EF-2-01,EF-2,Pre-functional checklist,PR-01 Rev 1,Approved,2026-10-06,Pass,CxA,TR-01
+RTD-118,FPT-EF-2-01,EF-2,Functional performance test,PR-03 Rev 1,Approved,2026-10-15,Pass,CxA,TR-03
+RTD-118,PFC-P-1-01,P-1,Pre-functional checklist,PR-01 Rev 1,Approved,2026-10-07,Pass,CxA,TR-01
+RTD-118,FPT-P-1-01,P-1,Functional performance test,PR-04 Rev 1,Approved,2026-10-16,Fail,CxA,TR-04 (step 5 failed; see DL-04)
+RTD-118,PFC-GEN-1-01,GEN-1,Pre-functional checklist,PR-01 Rev 1,Approved,2026-10-08,Pass,CxA,TR-01
+RTD-118,FPT-GEN-1-01,GEN-1,Functional performance test,PR-05 Rev 0,Draft - not approved,,,,

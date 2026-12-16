@@ -1,0 +1,10 @@
+QUOTE Q-ECHO-311  (synthetic)
+From: Supplier Echo (metal deck supplier)
+To: Contractor Delta preconstruction
+Project: Northgate Clinic Expansion, NCE-2041
+Date: 2026-07-28   Valid for 60 days
+Item: 1.5 in composite metal floor deck, galvanized, delivered
+Quantity: 98 SQ   (1 SQ = 100 SF)
+Unit price: 395.00 USD per SQ
+Extended: 38,710.00 USD
+Excludes: installation, shoring, edge closures

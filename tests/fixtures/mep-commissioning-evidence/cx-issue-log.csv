@@ -1,0 +1,5 @@
+Project,Issue ID,System,Description,Raised,Status,Closed date,Back-check evidence
+RTD-118,DL-02,EF-2,Belt guard missing at pre-functional check,2026-10-06,Closed,2026-10-15,TR-03 back-check by CxA
+RTD-118,DL-03,AHU-1,Outside air damper actuator wiring not labeled,2026-10-06,Closed,2026-10-12,Closed per Contractor Delta email; no back-check recorded
+RTD-118,DL-04,P-1,Lead/lag changeover failed at FPT step 5,2026-10-16,Open,,
+RTD-118,DL-05,AHU-1,Supply air temperature sensor calibration record not provided,2026-10-14,Open,,

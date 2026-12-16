@@ -1,0 +1,6 @@
+Project,ReportingDate,Currency,CostCode,Description,CurrentBudget,Committed,ActualToDate
+NCE-2041,2026-10-31,USD,31.20,Earthwork,45000,40470,12600
+NCE-2041,2026-10-31,USD,03.10,Concrete slab on grade,80000,0,0
+NCE-2041,2026-10-31,USD,03.20,Reinforcing steel,85000,0,0
+NCE-2041,2026-10-31,USD,05.31,Metal deck,42000,38710,0
+NCE-2041,2026-10-31,USD,33.40,Storm drainage,60000,0,0

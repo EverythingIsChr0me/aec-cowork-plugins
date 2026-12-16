@@ -1,0 +1,11 @@
+# Generated outputs
+build/
+dist/
+tests/runs/*
+!tests/runs/README.md
+__pycache__/
+*.pyc
+
+# Private state: tenant assignment snapshots, probe credentials, real test artifacts
+private/*
+!private/README.md

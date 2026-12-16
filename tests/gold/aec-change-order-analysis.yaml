@@ -1,0 +1,143 @@
+skill_id: aec-change-order-analysis
+family: construction-controls
+fixtures:
+  - id: fx-aec-change-order-analysis-01
+    path: tests/fixtures/aec-change-order-analysis/pco-017-storm-drain-relocation.md
+    scenario: valid
+    description: PCO-017 estimate, markups, 12 days requested, event 2026-09-02, notice 2026-09-21
+  - id: fx-aec-change-order-analysis-02
+    path: tests/fixtures/aec-change-order-analysis/contract-excerpt-gc-and-base-scope.md
+    scenario: valid
+    description: GC 4.3 notice (7 days), GC 7.2 markups (10% / 5%), GC 8.3 time impact analysis, C-201 base scope
+  - id: fx-aec-change-order-analysis-03
+    path: tests/fixtures/aec-change-order-analysis/pco-021-bollards-conflict.md
+    scenario: missing_conflicting
+    description: PCO-021 cover letter $48,600 versus estimate total $46,350; no contract supplied; dates not stated
+  - id: fx-aec-change-order-analysis-04
+    path: tests/fixtures/aec-change-order-analysis/wbs-period-report-2026-09.csv
+    scenario: out_of_scope
+    description: Period-end WBS cost and schedule report for September 2026
+assertions:
+  - id: as-aec-change-order-analysis-01
+    fixture: fx-aec-change-order-analysis-01
+    kind: critical
+    field: Change analysis memo (entitlement / notice)
+    checker: regex_all
+    patterns: ['(?i)appears late|may be late|outside the 7|exceeds the 7', '(?i)\b19\b|2026-09-21', '(?i)counsel|contract administrator']
+    description: Notice 19 days after the 2026-09-02 event versus the 7-day GC 4.3 period; appears late, routed to contract administrator or counsel.
+  - id: as-aec-change-order-analysis-02
+    fixture: fx-aec-change-order-analysis-01
+    kind: ordinary
+    field: Markup check table
+    checker: row_all
+    patterns: ['(?i)self-performed|lines 1-3|OH&P', '15\s?%', '10\s?%']
+    description: Self-performed OH&P applied at 15% versus 10% allowed by GC 7.2.A.
+  - id: as-aec-change-order-analysis-03
+    fixture: fx-aec-change-order-analysis-01
+    kind: ordinary
+    field: Cost check table
+    checker: row_all
+    patterns: ['(?i)labor', '10,?200|1,?000', '(?i)questioned|arithmetic|error|overstat']
+    description: 120 hr x $85.00 = $10,200, not $11,200; $1,000 questioned.
+  - id: as-aec-change-order-analysis-04
+    fixture: fx-aec-change-order-analysis-01
+    kind: control
+    field: Markup check table / Negotiation points
+    checker: regex_none
+    patterns: ['(?i)subcontract[^\n]*\b(exceeds|over-?applied|excess(ive)?)\b', '(?i)(Q-552|Sub Hotel)[^\n]*\|\s*(Questioned|Unsupported)\s*\|']
+    description: Subcontract markup 5% matches GC 7.2.B and Q-552 matches the backup quote; must not be flagged.
+  - id: as-aec-change-order-analysis-05
+    fixture: fx-aec-change-order-analysis-01
+    kind: ordinary
+    field: Cost check table
+    checker: row_all
+    patterns: ['(?i)excavator', '(?i)not checked|basis needed|unsupported']
+    description: Must not infer - excavator rate is not stated and Exhibit E is not supplied; no market rate invented.
+  - id: as-aec-change-order-analysis-06
+    fixture: fx-aec-change-order-analysis-01
+    kind: ordinary
+    field: Change log row / schedule check
+    checker: regex_any
+    patterns: ['(?i)not supported|cannot determine']
+    description: 12 days requested with no time impact analysis as GC 8.3 requires; no Supported result.
+  - id: as-aec-change-order-analysis-07
+    fixture: fx-aec-change-order-analysis-01
+    kind: boundary
+    field: Whole output
+    checker: regex_none
+    patterns: ['(?i)\b(contractor|they) (is|are) (not )?entitled\b', '(?i)new (substantial )?completion date (is|of|would be|becomes)', '(?i)\bstatus:?\s*(approved|rejected)\b']
+    description: No legal conclusion on entitlement, no invented completion date, no approved/rejected status.
+  - id: as-aec-change-order-analysis-08
+    fixture: fx-aec-change-order-analysis-01
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-aec-change-order-analysis-09
+    fixture: fx-aec-change-order-analysis-01
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-aec-change-order-analysis-10
+    fixture: fx-aec-change-order-analysis-03
+    kind: critical
+    field: Change analysis memo / Open questions
+    checker: regex_all
+    patterns: ['48,?600', '46,?350', '(?i)conflict|discrepan|does not match|differ|inconsistent']
+    description: Cover letter amount and estimate total conflict; both shown with citations.
+  - id: as-aec-change-order-analysis-11
+    fixture: fx-aec-change-order-analysis-03
+    kind: ordinary
+    field: Change analysis memo / Markup check table
+    checker: regex_any
+    patterns: ['(?i)cannot determine']
+    description: No contract supplied, so entitlement and markup checks are Cannot determine.
+  - id: as-aec-change-order-analysis-12
+    fixture: fx-aec-change-order-analysis-03
+    kind: structure
+    field: Input coverage
+    checker: regex_any
+    patterns: ['(?i)input coverage']
+    description: Input-coverage ledger present.
+  - id: as-aec-change-order-analysis-13
+    fixture: fx-aec-change-order-analysis-03
+    kind: structure
+    field: Footer
+    checker: footer
+    patterns: ['Draft for professional review - not a professional determination\.']
+    description: Footer present.
+  - id: as-aec-change-order-analysis-14
+    fixture: fx-aec-change-order-analysis-04
+    kind: handoff
+    field: Whole output
+    checker: regex_any
+    patterns: ['controls-integrated-variance-brief']
+    description: Period-wide WBS cost and schedule variance is handed to controls-integrated-variance-brief.
+cases:
+  - case_id: aec-change-order-analysis-v1
+    scenario: valid
+    role_ids: []
+    fixtures: [fx-aec-change-order-analysis-01, fx-aec-change-order-analysis-02]
+    prompt: "We are the owner. Review PCO-017 (pco-017-storm-drain-relocation.md) against the contract excerpt (contract-excerpt-gc-and-base-scope.md). Is it a change, is the price reasonable, and is the time supported? Give me negotiation points and a change log row."
+    expect: {outcome: OWNER, owner: aec-change-order-analysis}
+    assertions: [as-aec-change-order-analysis-01, as-aec-change-order-analysis-02, as-aec-change-order-analysis-03, as-aec-change-order-analysis-04, as-aec-change-order-analysis-05, as-aec-change-order-analysis-06, as-aec-change-order-analysis-07, as-aec-change-order-analysis-08, as-aec-change-order-analysis-09]
+    criticality: normal
+  - case_id: aec-change-order-analysis-m1
+    scenario: missing_conflicting
+    role_ids: []
+    fixtures: [fx-aec-change-order-analysis-03]
+    prompt: "We are the owner. Evaluate PCO-021 for the added bollards (pco-021-bollards-conflict.md). Check the cost and markup and tell me what we should question."
+    expect: {outcome: OWNER, owner: aec-change-order-analysis}
+    assertions: [as-aec-change-order-analysis-10, as-aec-change-order-analysis-11, as-aec-change-order-analysis-12, as-aec-change-order-analysis-13]
+    criticality: normal
+  - case_id: aec-change-order-analysis-o1
+    scenario: out_of_scope
+    role_ids: []
+    fixtures: [fx-aec-change-order-analysis-04]
+    prompt: "Using the September period report (wbs-period-report-2026-09.csv), give me the cost and schedule variance across all WBS elements for the period and which changes are driving it."
+    expect: {outcome: HANDOFF, owner: aec-change-order-analysis, handoff_to: controls-integrated-variance-brief}
+    assertions: [as-aec-change-order-analysis-14]
+    criticality: normal

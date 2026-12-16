@@ -1,0 +1,25 @@
+name: Build or packaging problem
+description: The build, tests or packaging fail or behave unexpectedly.
+labels: [build]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command you ran.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The errors or unexpected output. Remove anything confidential from your firm profile.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and `python --version`.

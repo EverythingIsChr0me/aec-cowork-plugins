@@ -1,0 +1,6 @@
+Project,Table,Tag,Description,Capacity,Power,Connections,Location
+NCE-2041,Equipment list (issue not stated),AHU-3,Air handling unit - Level 2 clinic,"12,000 cfm",460V/3ph/60Hz,CHW 3 in; HW 2 in,Mech Room 2.40
+NCE-2041,Equipment list (issue not stated),AHU-3,Air handling unit - Level 2 clinic,"10,500 cfm",460V/3ph/60Hz,CHW 3 in; HW 2 in,Mech Room 2.40
+NCE-2041,Equipment list (issue not stated),P-1,Chilled water pump,300 gpm,,4 in,Mech Room 2.40
+NCE-2041,Equipment list (issue not stated),P-2,Heating hot water pump,150 gpm,460V/3ph/60Hz,2.5 in,Boiler Room 1.10
+NCE-2041,Equipment list (issue not stated),EF-4A,Isolation room exhaust fan,"1,200 cfm",208V/3ph/60Hz,Duct 14 in,Roof

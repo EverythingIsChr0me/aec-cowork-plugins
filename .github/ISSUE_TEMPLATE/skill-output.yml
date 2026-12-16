@@ -1,0 +1,51 @@
+name: Skill output problem
+description: A skill gave a wrong, unsafe or unhelpful result, or wasn't picked when it should have been.
+labels: [skill-output]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Don't attach real project documents, client data or anything confidential.** Use the synthetic files in `tests/fixtures` or `examples`, or make up your own.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: The skill ID, for example `aec-meeting-minutes`. Leave blank if the wrong skill (or none) ran.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong
+      options:
+        - Wrong or missing findings
+        - Invented a source, value or approval
+        - Crossed a boundary (approved, certified, sized, gave an opinion)
+        - Wrong skill picked, or no skill picked
+        - Output format or usability
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt and inputs
+      description: The exact prompt, and which synthetic files you attached.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What you got
+      description: Paste the relevant part of the output. Remove anything confidential.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: From the plugin details in Copilot, or `plugin.yaml`.
